@@ -1,0 +1,438 @@
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Mail, MessageCircle, PhoneCall, Radio, X } from 'lucide-react'
+import {
+  EMAIL,
+  LOCATION_CORRIDORS,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  SERVICES,
+  WHATSAPP,
+  img,
+} from '../data/content'
+import { useRouter } from '../hooks/useRouter'
+
+const PRIMARY_LINKS = [
+  { num: '01', label: 'Home', to: '/', panel: 'default' as const },
+  { num: '02', label: 'About Us', to: '/about', panel: 'default' as const },
+  { num: '03', label: 'Services', to: '/services', panel: 'services' as const },
+  { num: '04', label: 'Our Locations', to: '/#coverage', panel: 'locations' as const },
+  { num: '05', label: 'Flying Doctors', to: '/doctors', panel: 'default' as const },
+  { num: '06', label: 'ICU Equipment', to: '/equipment', panel: 'default' as const },
+  { num: '07', label: 'Pay Online', to: '/pay-online', panel: 'default' as const },
+  { num: '08', label: 'Contact Us', to: '/contact', panel: 'default' as const },
+]
+
+const CHAPTERS = [
+  { id: 'top', label: '01 PORTAL' },
+  { id: 'services', label: '02 SERVICES' },
+  { id: 'equipment', label: '03 ICU' },
+  { id: 'fleet', label: '04 FLEET' },
+  { id: 'coverage', label: '05 GLOBAL' },
+  { id: 'contact', label: '06 DISPATCH' },
+]
+
+export function BrandLockup({ dark = false }: { dark?: boolean }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-ink/10 bg-white p-0.5 shadow-sm sm:h-9 sm:w-9">
+        <img
+          src={img('react-air-ambulance-logo.png')}
+          alt="REACT Air Ambulance emblem"
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <div className="text-left leading-none">
+        <div
+          className={`font-display text-sm font-extrabold tracking-[0.14em] sm:text-base ${
+            dark ? 'text-white' : 'text-ink'
+          }`}
+        >
+          RE<span className="text-crimson">A</span>CT
+        </div>
+        <div
+          className={`mt-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.2em] sm:text-[8.5px] ${
+            dark ? 'text-silver' : 'text-warmgrey'
+          }`}
+        >
+          AIR AMBULANCE
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function LuxuryNav() {
+  const { path, navigate } = useRouter()
+  const [open, setOpen] = useState(false)
+  const [rightPanel, setRightPanel] = useState<'default' | 'services' | 'locations'>('default')
+  const [regionTab, setRegionTab] = useState(LOCATION_CORRIDORS[0].id)
+  const [activeChapter, setActiveChapter] = useState('top')
+
+  useEffect(() => {
+    if (path !== '/') return
+    const onScroll = () => {
+      const y = window.scrollY + window.innerHeight * 0.4
+      let current = 'top'
+      for (const ch of CHAPTERS) {
+        const el = document.getElementById(ch.id)
+        if (el && el.offsetTop <= y) current = ch.id
+      }
+      setActiveChapter(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [path])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const go = (to: string) => {
+    setOpen(false)
+    navigate(to)
+  }
+
+  const activeRegion =
+    LOCATION_CORRIDORS.find((c) => c.id === regionTab) ?? LOCATION_CORRIDORS[0]
+
+  return (
+    <>
+      {/* Floating Minimal Perimeter Bar — Solid 95% Frost Pill Always Legible Over Light & Obsidian */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[120]">
+        <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4">
+          <button
+            onClick={() => go('/')}
+            data-cursor="HOME"
+            className="pointer-events-auto flex shrink-0 items-center rounded-full border border-ink/15 bg-white/95 py-1 pl-1.5 pr-3 shadow-[0_8px_28px_rgba(17,17,19,0.12)] backdrop-blur-md transition hover:border-ink/35 sm:py-1.5 sm:pl-2 sm:pr-4"
+            aria-label="REACT Air Ambulance home"
+          >
+            <BrandLockup />
+          </button>
+
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <a
+              href={PHONE_TEL}
+              data-cursor="CALL"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/95 px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink shadow-[0_8px_28px_rgba(17,17,19,0.12)] backdrop-blur-md transition hover:border-crimson hover:bg-crimson hover:text-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
+            >
+              <span className="h-2 w-2 rounded-full bg-crimson pulse-crimson" />
+              <PhoneCall size={12} />
+              <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
+              <span className="sm:hidden">Call</span>
+            </a>
+
+            <button
+              onClick={() => setOpen((v) => !v)}
+              data-cursor={open ? 'CLOSE' : 'MENU'}
+              aria-label={open ? 'Close navigation drawer' : 'Open navigation drawer'}
+              aria-expanded={open}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] shadow-[0_8px_28px_rgba(17,17,19,0.12)] backdrop-blur-md transition sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.18em] ${
+                open
+                  ? 'border-white/25 bg-obsidian text-white'
+                  : 'border-ink/15 bg-white/95 text-ink hover:border-ink'
+              }`}
+            >
+              {open ? (
+                <>
+                  <span>CLOSE</span>
+                  <X size={14} />
+                </>
+              ) : (
+                <>
+                  <span className="flex flex-col gap-1">
+                    <span className="block h-[1.5px] w-3.5 bg-current sm:w-4" />
+                    <span className="block h-[1.5px] w-3.5 bg-current sm:w-4" />
+                  </span>
+                  <span>MENU</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Non-intrusive Compact Dot Rail shown only on Ultra-Wide (>=1536px) where margin exists outside 1440px content */}
+      {path === '/' && !open && (
+        <aside
+          aria-label="Flight chapter progress"
+          className="pointer-events-auto fixed right-3 top-1/2 z-[110] hidden -translate-y-1/2 flex-col items-center gap-3.5 rounded-full border border-ink/10 bg-white/90 px-1.5 py-3 shadow-sm backdrop-blur-md 2xl:flex"
+        >
+          {CHAPTERS.map((ch) => {
+            const isCurrent = activeChapter === ch.id
+            return (
+              <button
+                key={ch.id}
+                onClick={() => navigate(`#${ch.id}`)}
+                aria-label={ch.label}
+                className="group relative flex items-center justify-center p-0.5"
+              >
+                <span className="pointer-events-none absolute right-7 whitespace-nowrap rounded-full bg-obsidian px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-widest text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                  {ch.label}
+                </span>
+                <span
+                  className={`block rounded-full transition-all ${
+                    isCurrent
+                      ? 'h-3.5 w-2 bg-crimson'
+                      : 'h-2 w-2 bg-warmgrey/45 group-hover:scale-125 group-hover:bg-ink'
+                  }`}
+                />
+              </button>
+            )
+          })}
+        </aside>
+      )}
+
+      {/* Full-Screen Luxury Split Architectural Drawer — Viewport-Locked Fit (Zero Cut-off on 720p/768p/1080p) */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+            transition={{ duration: 0.5, ease: [0.77, 0, 0.175, 1] }}
+            className="fixed inset-0 z-[150] flex h-dvh flex-col overflow-y-auto bg-obsidian text-alabaster lg:overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="REACT Navigation Menu"
+          >
+            {/* Compact Top Drawer Header */}
+            <div className="mx-auto flex w-full max-w-[1440px] shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3 sm:px-8 sm:py-4">
+              <button onClick={() => go('/')} aria-label="REACT Home">
+                <BrandLockup dark />
+              </button>
+              <button
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white transition hover:border-crimson hover:bg-crimson sm:px-5 sm:text-[11px]"
+              >
+                CLOSE <X size={14} />
+              </button>
+            </div>
+
+            {/* Split Architectural Columns Sized Cleanly Inside Viewport */}
+            <div className="mx-auto grid w-full max-w-[1440px] flex-1 lg:min-h-0 lg:grid-cols-12">
+              {/* Left Column: All 8 Primary Links Fit Cleanly in 1 Screen */}
+              <div className="flex flex-col justify-between border-b border-white/[0.08] px-4 py-4 sm:px-8 sm:py-6 lg:col-span-5 lg:border-b-0 lg:border-r lg:py-6">
+                <ul className="divide-y divide-white/[0.06]">
+                  {PRIMARY_LINKS.map((item) => {
+                    const active =
+                      (item.to === '/' && path === '/') ||
+                      (item.to !== '/' && !item.to.includes('#') && path.startsWith(item.to))
+                    const panelActive = item.panel !== 'default' && rightPanel === item.panel
+
+                    return (
+                      <li
+                        key={item.label}
+                        onMouseEnter={() => setRightPanel(item.panel)}
+                      >
+                        <div className="flex items-center justify-between">
+                          <button
+                            onClick={() => {
+                              if (item.panel !== 'default' && window.innerWidth < 1024) {
+                                setRightPanel(rightPanel === item.panel ? 'default' : item.panel)
+                              } else {
+                                go(item.to)
+                              }
+                            }}
+                            className={`group flex flex-1 items-baseline gap-3.5 py-2 text-left transition sm:py-2.5 ${
+                              active || panelActive ? 'text-white' : 'text-silver hover:text-white'
+                            }`}
+                          >
+                            <span className="font-mono text-[11px] text-crimson">{item.num}</span>
+                            <span
+                              className="font-display font-light tracking-[-0.02em] transition-transform duration-200 group-hover:translate-x-2"
+                              style={{ fontSize: 'clamp(1.2rem, 2.7vh, 1.95rem)' }}
+                            >
+                              {item.label}
+                            </span>
+                          </button>
+
+                          {item.panel !== 'default' && (
+                            <button
+                              onClick={() => setRightPanel(item.panel)}
+                              className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest transition ${
+                                panelActive
+                                  ? 'border-crimson bg-crimson text-white'
+                                  : 'border-white/15 text-silver hover:text-white'
+                              }`}
+                            >
+                              {item.panel === 'services' ? '14' : '18'}
+                            </button>
+                          )}
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-silver">
+                  <span className="flex items-center gap-1.5 text-white">
+                    <Radio size={12} className="text-crimson" /> HYD 17.385° N / 78.487° E
+                  </span>
+                  <span>DGCA LICENSED · 24/7 OPS</span>
+                </div>
+              </div>
+
+              {/* Right Dynamic Architectural Panel */}
+              <div className="flex flex-col justify-between px-4 py-5 sm:px-8 sm:py-6 lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:p-8">
+                {rightPanel === 'services' && (
+                  <div>
+                    <div className="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-3">
+                      <div>
+                        <p className="eyebrow">14 Specialized Aeromedical Modules</p>
+                        <h3 className="mt-1 font-display text-xl font-light text-white sm:text-2xl">
+                          REACT Clinical Services
+                        </h3>
+                      </div>
+                      <button
+                        onClick={() => go('/services')}
+                        className="font-mono text-xs uppercase tracking-wider text-crimson hover:underline"
+                      >
+                        View All →
+                      </button>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {SERVICES.map((s) => (
+                        <button
+                          key={s.slug}
+                          onClick={() => go(`/services/${s.slug}`)}
+                          className="group flex items-center justify-between border border-white/[0.08] bg-obsidian-elevated px-3.5 py-2.5 text-left transition hover:border-crimson"
+                        >
+                          <div>
+                            <div className="font-mono text-[9px] uppercase tracking-widest text-silver">
+                              {s.n} · {s.group}
+                            </div>
+                            <div className="mt-0.5 text-xs font-medium text-white group-hover:text-crimson sm:text-sm">
+                              {s.title}
+                            </div>
+                          </div>
+                          <ArrowUpRight size={13} className="shrink-0 text-silver group-hover:text-crimson" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {rightPanel === 'locations' && (
+                  <div>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+                      <div>
+                        <p className="eyebrow">4 Region Corridors · 18+ Cities</p>
+                        <h3 className="mt-1 font-display text-xl font-light text-white sm:text-2xl">
+                          {activeRegion.heading}
+                        </h3>
+                      </div>
+                      <button
+                        onClick={() => go('/#coverage')}
+                        className="font-mono text-xs uppercase tracking-wider text-crimson hover:underline"
+                      >
+                        3D Global Globe →
+                      </button>
+                    </div>
+
+                    <div className="mb-4 flex flex-wrap gap-2">
+                      {LOCATION_CORRIDORS.map((c) => (
+                        <button
+                          key={c.id}
+                          onClick={() => setRegionTab(c.id)}
+                          className={`rounded-full border px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider transition ${
+                            regionTab === c.id
+                              ? 'border-crimson bg-crimson text-white'
+                              : 'border-white/15 bg-obsidian-elevated text-silver hover:text-white'
+                          }`}
+                        >
+                          {c.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+                      {activeRegion.items.map((loc) => (
+                        <button
+                          key={loc.title}
+                          onClick={() => go(`/locations/${loc.slug}`)}
+                          className="group flex items-center justify-between border border-white/[0.08] bg-obsidian-elevated px-3 py-2 text-left text-xs text-silver transition hover:border-crimson hover:text-white"
+                        >
+                          <span>{loc.title}</span>
+                          <ArrowUpRight size={12} className="shrink-0 text-crimson" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {rightPanel === 'default' && (
+                  <div className="flex flex-1 flex-col justify-between gap-5">
+                    <div>
+                      <p className="eyebrow">24 / 7 / 365 Command Centre</p>
+                      <h3
+                        className="mt-2 font-display font-light leading-[1.08] text-white"
+                        style={{ fontSize: 'clamp(1.6rem, 3.6vh, 2.75rem)' }}
+                      >
+                        Doctor-led <span className="font-bold">Flying ICU</span> readiness across India &amp; worldwide.
+                      </h3>
+                      <p className="mt-3 max-w-xl text-xs leading-relaxed text-silver sm:text-sm">
+                        Hover or select <strong className="text-white">Services</strong> for all 14 aeromedical modules, or <strong className="text-white">Our Locations</strong> for our 4 regional evacuation corridors.
+                      </p>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      <a
+                        href={PHONE_TEL}
+                        className="border border-white/[0.08] bg-obsidian-elevated p-4 transition hover:border-crimson"
+                      >
+                        <PhoneCall size={16} className="text-crimson" />
+                        <div className="mt-2 font-mono text-[9.5px] uppercase tracking-widest text-silver">
+                          Emergency Line
+                        </div>
+                        <div className="mt-0.5 font-mono text-sm font-bold text-white">{PHONE_DISPLAY}</div>
+                      </a>
+
+                      <a
+                        href={WHATSAPP}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="border border-white/[0.08] bg-obsidian-elevated p-4 transition hover:border-white/35"
+                      >
+                        <MessageCircle size={16} className="text-white" />
+                        <div className="mt-2 font-mono text-[9.5px] uppercase tracking-widest text-silver">
+                          WhatsApp Desk
+                        </div>
+                        <div className="mt-0.5 font-mono text-sm font-bold text-white">Direct Chat →</div>
+                      </a>
+
+                      <a
+                        href={`mailto:${EMAIL}`}
+                        className="border border-white/[0.08] bg-obsidian-elevated p-4 transition hover:border-white/35"
+                      >
+                        <Mail size={16} className="text-white" />
+                        <div className="mt-2 font-mono text-[9.5px] uppercase tracking-widest text-silver">
+                          Operations Email
+                        </div>
+                        <div className="mt-0.5 truncate font-mono text-xs font-bold text-white">{EMAIL}</div>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-silver">
+                    1,800+ MISSIONS · OWN FLEET · ZERO BROKERS
+                  </span>
+                  <button onClick={() => go('/contact')} className="btn-crimson !px-5 !py-2.5 !text-[11px]">
+                    Request Quote <ArrowUpRight size={13} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
