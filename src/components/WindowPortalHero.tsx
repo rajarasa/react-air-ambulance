@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowRight, PhoneCall, Plane, RotateCcw } from 'lucide-react'
@@ -7,6 +7,8 @@ import { useRouter } from '../hooks/useRouter'
 import { MagneticWrap } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const HeroVolumetricClouds = lazy(() => import('./HeroVolumetricClouds'))
 
 const HERO_BACKUP_KEY = 'react_hero_v1_backup'
 const HERO_MODE_KEY = 'react_hero_mode'
@@ -25,22 +27,21 @@ type HeroMode = 'v2' | 'v1'
 export default function WindowPortalHero() {
   const containerRef = useRef<HTMLElement>(null)
   const parallaxRef = useRef<HTMLDivElement>(null)
-  const skyRef = useRef<HTMLImageElement>(null)
-  const cloudMidRef = useRef<HTMLDivElement>(null)
-  const cloudForeRef = useRef<HTMLDivElement>(null)
+  const v1WallRef = useRef<HTMLDivElement>(null)
+  const v1EllipseRef = useRef<SVGEllipseElement>(null)
   const aircraftLayerRef = useRef<HTMLDivElement>(null)
   const aircraftImgRef = useRef<HTMLImageElement>(null)
   const jetWindowMaskRef = useRef<SVGEllipseElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
-  const cabinWallRef = useRef<HTMLDivElement>(null)
-  const cutoutEllipseRef = useRef<SVGEllipseElement>(null)
   const windowFrameRef = useRef<HTMLDivElement>(null)
   const flLabelRef = useRef<HTMLSpanElement>(null)
   const leftTextRef = useRef<HTMLDivElement>(null)
   const rightTextRef = useRef<HTMLDivElement>(null)
   const emergedRef = useRef<HTMLDivElement>(null)
   const scrollHintRef = useRef<HTMLDivElement>(null)
+
   const scrollProgressRef = useRef(0)
+  const mouseRef = useRef({ x: 0, y: 0 })
   const { navigate } = useRouter()
 
   const [heroMode, setHeroMode] = useState<HeroMode>(() => {
@@ -52,7 +53,7 @@ export default function WindowPortalHero() {
     }
   })
 
-  // Automatically store immutable v1 hero snapshot in localStorage on mount
+  // Store immutable v1 backup snapshot automatically on mount
   useEffect(() => {
     try {
       if (!localStorage.getItem(HERO_BACKUP_KEY)) {
@@ -77,82 +78,102 @@ export default function WindowPortalHero() {
     setHeroMode(next)
   }
 
-  // Subtle 3D mouse parallax on desktop pointer-fine devices
+  // Subtle 3D mouse-parallax for desktop pointer-fine users
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const el = parallaxRef.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!window.matchMedia('(pointer: fine)').matches) return
     const rect = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
     const ny = (e.clientY - rect.top) / rect.height - 0.5
-    const rx = (-ny * 1.6).toFixed(2)
-    const ry = (nx * 2.0).toFixed(2)
-    const tx = (-nx * 10).toFixed(1)
-    const ty = (-ny * 8).toFixed(1)
-    el.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(${tx}px, ${ty}px, 0)`
+    mouseRef.current = { x: nx, y: ny }
+
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    const rx = (-ny * 1.3).toFixed(2)
+    const ry = (nx * 1.6).toFixed(2)
+    el.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`
   }
 
   const handleMouseLeave = () => {
+    mouseRef.current = { x: 0, y: 0 }
     if (parallaxRef.current) {
-      parallaxRef.current.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)'
+      parallaxRef.current.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)'
     }
   }
 
   useLayoutEffect(() => {
     const container = containerRef.current
-    const sky = skyRef.current
-    const cloudMid = cloudMidRef.current
-    const cloudFore = cloudForeRef.current
+    const v1Wall = v1WallRef.current
+    const v1Ellipse = v1EllipseRef.current
     const aircraftLayer = aircraftLayerRef.current
     const aircraftImg = aircraftImgRef.current
     const jetHole = jetWindowMaskRef.current
     const scrim = scrimRef.current
-    const wall = cabinWallRef.current
-    const ellipse = cutoutEllipseRef.current
     const win = windowFrameRef.current
     const flLabel = flLabelRef.current
     const left = leftTextRef.current
     const right = rightTextRef.current
     const emerged = emergedRef.current
     const hint = scrollHintRef.current
-    if (!container || !sky || !wall || !ellipse || !win || !left || !right || !emerged) return
+    if (!container || !win || !left || !right || !emerged) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const syncApertureScale = (s: number, layerOpacity = 1) => {
-      const rx = win.offsetWidth * 0.5 * s
-      const ry = win.offsetHeight * 0.5 * s
-      ellipse.setAttribute('rx', `${rx.toFixed(1)}`)
-      ellipse.setAttribute('ry', `${ry.toFixed(1)}`)
-      gsap.set(win, { scale: s, opacity: layerOpacity, clearProps: 'filter' })
-      gsap.set(wall, { opacity: layerOpacity, clearProps: 'filter' })
+    // Base oval dimensions locked to windowFrameRef layout size (invariant under scale)
+    const getBaseRadii = () => ({
+      rx: Math.max(120, win.offsetWidth * 0.5),
+      ry: Math.max(160, win.offsetHeight * 0.5),
+    })
+
+    const syncV2UnifiedWindow = (rx: number, ry: number, cyPct: number, bezelOpacity: number, layerOpacity: number) => {
+      const { rx: baseRx, ry: baseRy } = getBaseRadii()
+      if (jetHole) {
+        jetHole.setAttribute('cx', '50%')
+        jetHole.setAttribute('cy', `${cyPct.toFixed(2)}%`)
+        jetHole.setAttribute('rx', `${Math.max(0, rx).toFixed(1)}`)
+        jetHole.setAttribute('ry', `${Math.max(0, ry).toFixed(1)}`)
+      }
+      if (aircraftLayer) {
+        gsap.set(aircraftLayer, { opacity: layerOpacity, clearProps: 'filter' })
+      }
+      const scaleX = rx / baseRx
+      const scaleY = ry / baseRy
+      const offsetY = ((cyPct - 50) / 100) * window.innerHeight
+      gsap.set(win, {
+        scaleX: Math.max(0.05, scaleX),
+        scaleY: Math.max(0.05, scaleY),
+        y: offsetY,
+        opacity: bezelOpacity,
+        clearProps: 'filter',
+      })
+    }
+
+    const syncV1Aperture = (s: number, layerOpacity: number) => {
+      const { rx: baseRx, ry: baseRy } = getBaseRadii()
+      if (v1Ellipse) {
+        v1Ellipse.setAttribute('rx', `${(baseRx * s).toFixed(1)}`)
+        v1Ellipse.setAttribute('ry', `${(baseRy * s).toFixed(1)}`)
+      }
+      if (v1Wall) gsap.set(v1Wall, { opacity: layerOpacity, clearProps: 'filter' })
+      gsap.set(win, { scaleX: s, scaleY: s, y: 0, opacity: layerOpacity, clearProps: 'filter' })
     }
 
     const resetInitialVisuals = () => {
       scrollProgressRef.current = 0
-      gsap.set(left, { x: 0, opacity: 1, clearProps: 'filter' })
-      gsap.set(right, { x: 0, opacity: 1, clearProps: 'filter' })
-      if (hint) gsap.set(hint, { opacity: 1, clearProps: 'filter' })
-      gsap.set(sky, { scale: 1.06, clearProps: 'filter' })
-      if (cloudMid) gsap.set(cloudMid, { opacity: 0.55 })
-      if (cloudFore) gsap.set(cloudFore, { opacity: 0.4 })
+      gsap.set(left, { y: 0, x: 0, opacity: 1, clearProps: 'filter' })
+      gsap.set(right, { y: 0, x: 0, opacity: 1, clearProps: 'filter' })
+      if (hint) gsap.set(hint, { y: 0, opacity: 1, clearProps: 'filter' })
       if (scrim) gsap.set(scrim, { opacity: 0 })
-      gsap.set(emerged, { opacity: 0, scale: 0.94, y: 16 })
+      gsap.set(emerged, { opacity: 0, scale: 0.95, y: 16 })
 
-      // Keep cabinWall & oval window SOLID (opacity: 1) behind aircraftLayer at start so
-      // cross-dissolve NEVER leaks clouds through semi-transparent wall (eliminates double exposure)
-      syncApertureScale(1, 1)
-      if (jetHole) {
-        jetHole.setAttribute('rx', '0')
-        jetHole.setAttribute('ry', '0')
-      }
       if (heroMode === 'v2') {
-        if (aircraftLayer) gsap.set(aircraftLayer, { opacity: 1, clearProps: 'filter' })
+        if (v1Wall) gsap.set(v1Wall, { opacity: 0 })
         if (aircraftImg) gsap.set(aircraftImg, { scale: 1, clearProps: 'filter' })
-        if (flLabel) gsap.set(flLabel, { opacity: 1 })
+        if (flLabel) gsap.set(flLabel, { opacity: 0 })
+        syncV2UnifiedWindow(0, 0, 54.5, 0, 1)
       } else {
         if (aircraftLayer) gsap.set(aircraftLayer, { opacity: 0 })
         if (flLabel) gsap.set(flLabel, { opacity: 1, clearProps: 'filter' })
+        syncV1Aperture(1, 1)
       }
     }
 
@@ -167,7 +188,7 @@ export default function WindowPortalHero() {
             trigger: container,
             start: 'top top',
             end: endDist,
-            scrub: 0.12,
+            scrub: 0.1,
             pin: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
@@ -179,7 +200,7 @@ export default function WindowPortalHero() {
             },
             onLeaveBack: resetInitialVisuals,
             onEnterBack: () => {
-              gsap.set([left, right, win, wall], { clearProps: 'filter' })
+              gsap.set([left, right, win], { clearProps: 'filter' })
               if (aircraftImg) gsap.set(aircraftImg, { clearProps: 'filter' })
             },
             onRefresh: (self) => {
@@ -188,30 +209,28 @@ export default function WindowPortalHero() {
           },
         })
 
-        // Phase 1 (0..0.24): Glide hero headings cleanly out as aircraft zooms in
-        tl.to(left, { x: -110, opacity: 0, ease: 'power2.in', duration: 0.2 }, 0)
-        tl.to(right, { x: 110, opacity: 0, ease: 'power2.in', duration: 0.2 }, 0)
-        if (hint) tl.to(hint, { opacity: 0, duration: 0.12 }, 0)
+        // Fast vertical lift-fade (0% - 18% scroll) so headlines never clash over zoomed fuselage
+        tl.to(left, { y: -16, opacity: 0, ease: 'power2.in', duration: 0.16 }, 0)
+        tl.to(right, { y: -16, opacity: 0, ease: 'power2.in', duration: 0.16 }, 0)
+        if (hint) tl.to(hint, { y: 8, opacity: 0, duration: 0.12 }, 0)
 
         if (heroMode === 'v2') {
           const portalState = { p: 0 }
 
-          // Phase 1 (0..0.34): Crisp push anchored straight into fuselage cabin passenger window (49.5% 54.5%)
+          // Cap jet zoom strictly <= 1.82x (razor-sharp HD, zero pixelation on hull/engines)
           if (aircraftImg) {
             tl.fromTo(
               aircraftImg,
               { scale: 1 },
-              { scale: 3.1, ease: 'power2.inOut', duration: 0.34 },
+              { scale: 1.82, ease: 'power2.inOut', duration: 0.34 },
               0
             )
           }
-          // Expand oval cutout cleanly inside the fuselage window (0.20..0.34),
-          // then crisp brief dissolve (0.30..0.35) onto already-opaque #EAE6DF interior wall (zero double-exposure ring!)
-          if (aircraftLayer) {
-            tl.fromTo(aircraftLayer, { opacity: 1 }, { opacity: 0, ease: 'power1.in', duration: 0.05 }, 0.3)
-          }
 
-          // Coordinate exact 3-Phase aperture lock & fly-through:
+          // ONE Unified Window:
+          // 0% -> 18%: Zoom approaches center passenger window (#4 at 50%, 54.5%)
+          // 18% -> 58%: Single window expands out of passenger window bezel -> cabin FL410 vista (3D Volumetric Clouds inside)
+          // 58% -> 84%: Same single window expands past screen edges and fades bezel cleanly into open 3D clouds
           tl.to(
             portalState,
             {
@@ -220,30 +239,28 @@ export default function WindowPortalHero() {
               duration: 1,
               onUpdate: () => {
                 const t = portalState.p
-                if (jetHole) {
-                  if (t < 0.2) {
-                    jetHole.setAttribute('rx', '0')
-                    jetHole.setAttribute('ry', '0')
-                  } else {
-                    const holeP = Math.min(1, (t - 0.2) / 0.14)
-                    const eased = holeP * (2 - holeP)
-                    jetHole.setAttribute('rx', `${(win.offsetWidth * 0.5 * eased).toFixed(1)}`)
-                    jetHole.setAttribute('ry', `${(win.offsetHeight * 0.5 * eased).toFixed(1)}`)
-                  }
-                }
-                if (t < 0.34) {
-                  syncApertureScale(1, 1)
-                } else if (t < 0.68) {
-                  const local = (t - 0.34) / 0.34
-                  syncApertureScale(1.0 + local * 0.12, 1)
+                const { rx: baseRx, ry: baseRy } = getBaseRadii()
+                const diag = Math.hypot(window.innerWidth, window.innerHeight) * 0.72
+
+                if (t < 0.16) {
+                  syncV2UnifiedWindow(0, 0, 54.5, 0, 1)
+                } else if (t < 0.56) {
+                  const local = (t - 0.16) / 0.4
+                  const eased = local * (2 - local)
+                  const rx = 20 + (baseRx - 20) * eased
+                  const ry = 30 + (baseRy - 30) * eased
+                  const cyPct = 54.5 - 4.5 * eased
+                  const bezelAlpha = Math.min(1, local * 2.2)
+                  syncV2UnifiedWindow(rx, ry, cyPct, bezelAlpha, 1)
                 } else if (t < 0.84) {
-                  const local = (t - 0.68) / 0.16
+                  const local = (t - 0.56) / 0.28
                   const eased = local * local
-                  const s = 1.12 + eased * 6.0
-                  const fade = Math.max(0, 1 - local * 1.15)
-                  syncApertureScale(s, fade)
+                  const rx = baseRx + (diag - baseRx) * eased
+                  const ry = baseRy + (diag * 1.15 - baseRy) * eased
+                  const fade = local > 0.42 ? Math.max(0, 1 - (local - 0.42) / 0.45) : 1
+                  syncV2UnifiedWindow(rx, ry, 50, fade, fade)
                 } else {
-                  syncApertureScale(7.1, 0)
+                  syncV2UnifiedWindow(diag, diag * 1.15, 50, 0, 0)
                 }
               },
             },
@@ -251,45 +268,38 @@ export default function WindowPortalHero() {
           )
 
           if (flLabel) {
-            tl.to(flLabel, { opacity: 0, duration: 0.08 }, 0.62)
+            tl.fromTo(flLabel, { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.34)
+            tl.to(flLabel, { opacity: 0, duration: 0.08 }, 0.58)
           }
         } else {
-          // v1 Reverted Mode: Classic stationary oval sky window fly-through
+          // v1 Classic Reverted Snapshot Mode: Expanding stationary cabin window into 3D clouds
           const apertureState = { t: 0 }
-          if (flLabel) tl.to(flLabel, { opacity: 0, duration: 0.12 }, 0.4)
+          if (flLabel) tl.to(flLabel, { opacity: 0, duration: 0.12 }, 0.38)
 
           tl.to(
             apertureState,
             {
               t: 1,
               ease: 'power2.inOut',
-              duration: 0.66,
+              duration: 0.68,
               onUpdate: () => {
                 const p = apertureState.t
-                const s = 1 + p * 5.8
+                const s = 1 + p * 5.6
                 const fade = p > 0.68 ? Math.max(0, 1 - (p - 0.68) / 0.32) : 1
-                syncApertureScale(s, fade)
+                syncV1Aperture(s, fade)
               },
             },
             0.05
           )
         }
 
-        // Scroll-boosted multi-layer cloud acceleration through Phase 2 -> Phase 3
-        tl.fromTo(sky, { scale: 1.06 }, { scale: 1.28, ease: 'none', duration: 1 }, 0)
-        if (cloudMid) {
-          tl.fromTo(cloudMid, { yPercent: 0, opacity: 0.55 }, { yPercent: -6, opacity: 0.75, ease: 'none', duration: 1 }, 0)
-        }
-        if (cloudFore) {
-          tl.fromTo(cloudFore, { yPercent: 2, opacity: 0.4 }, { yPercent: -10, opacity: 0.6, ease: 'none', duration: 1 }, 0)
-        }
-        if (scrim) tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'power2.out', duration: 0.16 }, 0.72)
+        if (scrim) tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'power2.out', duration: 0.18 }, 0.72)
 
         tl.fromTo(
           emerged,
           { opacity: 0, scale: 0.95, y: 16 },
           { opacity: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.18 },
-          0.8
+          0.78
         )
       }
 
@@ -323,124 +333,62 @@ export default function WindowPortalHero() {
         onMouseLeave={handleMouseLeave}
         className="relative h-dvh w-full overflow-hidden bg-obsidian text-ink"
       >
-        {/* Subtle 3D Mouse-Parallax Atmospheric Stage */}
         <div
           ref={parallaxRef}
           style={{ transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)' }}
           className="absolute inset-0 will-change-transform"
         >
-          {/* Multi-Layer Cloud Deck 1: Continuous High-Altitude Sea of Clouds */}
-          <div className="cloud-drift-slow pointer-events-none absolute -inset-4">
-            <img
-              ref={skyRef}
-              src={img('sky-clouds.jpg')}
-              alt="High-altitude sunlit clouds view from inside REACT Air Ambulance cabin window"
-              decoding="sync"
-              className="img-hi-dpi h-full w-full object-cover will-change-transform"
-            />
-          </div>
+          {/* Real Three.js 3D Volumetric Sunlit Clouds Moving in Z-Space */}
+          <Suspense
+            fallback={
+              <div
+                className="pointer-events-none absolute inset-0 z-[1]"
+                style={{
+                  background: 'linear-gradient(180deg, #27364A 0%, #8BA2B9 48%, #F3DEC2 100%)',
+                }}
+              />
+            }
+          >
+            <HeroVolumetricClouds scrollProgressRef={scrollProgressRef} mouseRef={mouseRef} />
+          </Suspense>
 
-          {/* Multi-Layer Cloud Deck 2: Soft Drifting Cumulus Mist Bands */}
-          <div
-            ref={cloudMidRef}
-            className="cloud-drift-fast pointer-events-none absolute -inset-x-24 inset-y-0 opacity-55 will-change-transform"
-            style={{
-              background:
-                'radial-gradient(ellipse 46% 24% at 32% 44%, rgba(255,252,245,0.42) 0%, transparent 70%), radial-gradient(ellipse 52% 28% at 72% 58%, rgba(255,246,232,0.36) 0%, transparent 72%)',
-            }}
-          />
-
-          {/* Multi-Layer Cloud Deck 3: Upper Horizon Sun Glint & Stratosphere Haze */}
-          <div
-            ref={cloudForeRef}
-            className="pointer-events-none absolute -inset-12 opacity-40 will-change-transform"
-            style={{
-              background:
-                'radial-gradient(circle at 65% 32%, rgba(255,238,205,0.45) 0%, transparent 55%)',
-            }}
-          />
-
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/15 via-transparent to-ink/35" />
-
-          {/* Dark Sky Readability Scrim Revealed Smoothly After Window Opens */}
+          {/* Dark Sky Readability Scrim Revealed Smoothly After Flying Through Window */}
           <div
             ref={scrimRef}
-            className="pointer-events-none absolute inset-0 z-[8] bg-gradient-to-b from-obsidian/65 via-obsidian/45 to-obsidian/70 opacity-0"
+            className="pointer-events-none absolute inset-0 z-[8] bg-gradient-to-b from-obsidian/55 via-obsidian/35 to-obsidian/65 opacity-0"
           />
 
-          {/* Vector SVG Cabin Wall Cutout Mask (Always solid opaque behind v2 aircraft handoff!) */}
-          <div ref={cabinWallRef} className="pointer-events-none absolute inset-0 z-10">
+          {/* v1 Backup Wall Mode (Used ONLY when user switches via Revert Hero v1) */}
+          <div
+            ref={v1WallRef}
+            className={`pointer-events-none absolute inset-0 z-10 ${
+              isRealJetStart ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
             <svg className="h-full w-full" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <mask id="react-window-aperture-mask">
+                <mask id="react-v1-window-mask">
                   <rect width="100%" height="100%" fill="white" />
-                  <ellipse
-                    ref={cutoutEllipseRef}
-                    cx="50%"
-                    cy="50%"
-                    rx="14%"
-                    ry="27%"
-                    fill="black"
-                  />
+                  <ellipse ref={v1EllipseRef} cx="50%" cy="50%" rx="14%" ry="27%" fill="black" />
                 </mask>
               </defs>
-              <rect
-                width="100%"
-                height="100%"
-                fill="#EAE6DF"
-                mask="url(#react-window-aperture-mask)"
-              />
+              <rect width="100%" height="100%" fill="#EAE6DF" mask="url(#react-v1-window-mask)" />
             </svg>
           </div>
 
-          {/* Crisp Oval Cabin Window Bezel Frame */}
-          <div className="pointer-events-none absolute inset-0 z-[12] flex items-center justify-center overflow-hidden">
-            <div
-              ref={windowFrameRef}
-              className="relative h-[34dvh] max-h-[460px] w-[56vw] max-w-[340px] rounded-[9999px] will-change-transform sm:h-[44dvh] md:h-[54dvh] md:w-[350px]"
-              style={{
-                boxShadow:
-                  'inset 0 22px 44px rgba(17,17,19,0.28), inset 0 -10px 24px rgba(255,255,255,0.42)',
-              }}
-            >
-              <div className="absolute -inset-2.5 rounded-[9999px] border-[10px] border-[#F6F3EE] shadow-[0_10px_32px_rgba(17,17,19,0.16)] sm:-inset-3 sm:border-[12px]" />
-              <div className="absolute -inset-0.5 rounded-[9999px] border border-[#C9C1B5]" />
-              <div
-                className="absolute inset-0 rounded-[9999px]"
-                style={{
-                  background:
-                    'linear-gradient(128deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 36%, transparent 58%)',
-                }}
-              />
-              <div className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#D8D1C6]/80" />
-              <div className="absolute bottom-3.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-ink/35" />
-              <div className="flex h-full items-center justify-center">
-                <span
-                  ref={flLabelRef}
-                  className="font-mono text-[9.5px] font-medium uppercase tracking-[0.34em] text-white/95 drop-shadow"
-                >
-                  REACT · FL410
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Real HD Aircraft Initial Layer with Clean Iris Cutout (Zero Double-Exposure Washout) */}
+          {/* Unified Real Aircraft Visual (<= 1.82x HD Zoom) with Integrated Fuselage Window Opening */}
           <div
             ref={aircraftLayerRef}
             data-cursor="FLY"
-            className={`pointer-events-none absolute inset-0 z-[15] overflow-hidden ${
+            className={`pointer-events-none absolute inset-0 z-[12] overflow-hidden ${
               isRealJetStart ? 'opacity-100' : 'opacity-0'
             }`}
-            style={{
-              WebkitMaskImage: 'none',
-            }}
           >
             <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
               <defs>
                 <mask id="jet-fuselage-window-mask">
                   <rect width="100%" height="100%" fill="white" />
-                  <ellipse ref={jetWindowMaskRef} cx="50%" cy="50%" rx="0" ry="0" fill="black" />
+                  <ellipse ref={jetWindowMaskRef} cx="50%" cy="54.5%" rx="0" ry="0" fill="black" />
                 </mask>
               </defs>
             </svg>
@@ -459,7 +407,7 @@ export default function WindowPortalHero() {
                 fetchPriority="high"
                 className="img-hi-dpi h-full w-full object-cover will-change-transform"
                 style={{
-                  transformOrigin: '49.5% 54.5%',
+                  transformOrigin: '50% 54.5%',
                   filter: 'contrast(1.04) saturate(1.06)',
                 }}
               />
@@ -467,11 +415,45 @@ export default function WindowPortalHero() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/40 via-transparent to-obsidian/65" />
             </div>
           </div>
+
+          {/* Single Unified Cabin Window Bezel Hugging Exact Opening Rim */}
+          <div className="pointer-events-none absolute inset-0 z-[14] flex items-center justify-center overflow-hidden">
+            <div
+              ref={windowFrameRef}
+              className={`relative h-[34dvh] max-h-[460px] w-[56vw] max-w-[340px] rounded-[9999px] will-change-transform sm:h-[44dvh] md:h-[54dvh] md:w-[350px] ${
+                isRealJetStart ? 'opacity-0' : 'opacity-100'
+              }`}
+              style={{
+                boxShadow:
+                  'inset 0 20px 40px rgba(17,17,19,0.28), inset 0 -10px 24px rgba(255,255,255,0.42)',
+              }}
+            >
+              <div className="absolute -inset-2.5 rounded-[9999px] border-[10px] border-[#F6F3EE] shadow-[0_10px_32px_rgba(17,17,19,0.22)] sm:-inset-3 sm:border-[12px]" />
+              <div className="absolute -inset-0.5 rounded-[9999px] border border-[#C9C1B5]" />
+              <div
+                className="absolute inset-0 rounded-[9999px]"
+                style={{
+                  background:
+                    'linear-gradient(128deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.05) 36%, transparent 56%)',
+                }}
+              />
+              <div className="absolute left-1/2 top-3 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#D8D1C6]/80" />
+              <div className="absolute bottom-3.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-ink/35" />
+              <div className="flex h-full items-center justify-center">
+                <span
+                  ref={flLabelRef}
+                  className="font-mono text-[9.5px] font-medium uppercase tracking-[0.34em] text-white/95 drop-shadow"
+                >
+                  REACT · FL410
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="film-grain pointer-events-none absolute inset-0 z-[16]" />
 
-        {/* Initial Split Editorial Typography */}
+        {/* Initial Split Editorial Headlines (Lift cleanly upward 0% -> 18% scroll) */}
         <div
           className={`pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1440px] flex-col justify-between px-5 pb-32 pt-20 md:flex-row md:items-center md:px-10 md:py-0 ${
             isRealJetStart ? 'text-white' : 'text-ink'
@@ -540,7 +522,7 @@ export default function WindowPortalHero() {
           </div>
         </div>
 
-        {/* Mid-Sky Emerged Statement — Revealed After Flying Through the Aircraft Window */}
+        {/* Mid-Sky Emerged Statement — Over Real 3D Volumetric Cloudscape */}
         <div
           ref={emergedRef}
           className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1320px] flex-col justify-center px-5 pb-20 opacity-0 will-change-transform sm:px-10"
