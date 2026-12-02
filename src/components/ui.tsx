@@ -63,6 +63,50 @@ export function TelemetryPulse() {
 }
 
 /**
+ * Subtle magnetic spring pull (max ~6px) on pointer-fine desktop devices for primary CTAs.
+ */
+export function MagneticWrap({
+  children,
+  strength = 0.22,
+  className = '',
+}: {
+  children: ReactNode
+  strength?: number
+  className?: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    const r = el.getBoundingClientRect()
+    const dx = Math.max(-7, Math.min(7, (e.clientX - (r.left + r.width / 2)) * strength))
+    const dy = Math.max(-6, Math.min(6, (e.clientY - (r.top + r.height / 2)) * strength))
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`
+  }
+
+  const onLeave = () => {
+    if (ref.current) {
+      ref.current.style.transform = 'translate3d(0, 0, 0)'
+    }
+  }
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={{ transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+      className={`inline-block will-change-transform ${className}`}
+    >
+      {children}
+    </div>
+  )
+}
+
+/**
  * Safe Framer-based Z-depth card reveal. Never waits on GSAP pin offsets or traps
  * inner-page content at opacity 0.
  */

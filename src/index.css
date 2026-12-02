@@ -109,7 +109,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pulse-crimson,
   .marquee,
-  .telemetry-wave {
+  .telemetry-wave,
+  .cloud-drift-slow,
+  .cloud-drift-fast {
     animation: none;
   }
 }
@@ -133,4 +135,31 @@ body {
 .telemetry-wave {
   transform-origin: bottom;
   animation: telemetry-wave 1.6s ease-in-out infinite;
+}
+
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translate3d(0%, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-2.5%, 0.6%, 0) scale(1.09);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0) scale(1.06);
+  }
+}
+.cloud-drift-slow {
+  animation: cloud-drift-slow 26s ease-in-out infinite;
+}
+
+@keyframes cloud-drift-fast {
+  0% {
+    transform: translate3d(6%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+.cloud-drift-fast {
+  animation: cloud-drift-fast 16s linear infinite alternate;
 }

@@ -1,9 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Check, Gauge, PlaneTakeoff, Wind } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Camera,
+  Check,
+  Compass,
+  Gauge,
+  PlaneTakeoff,
+  Wind,
+} from 'lucide-react'
 import { FLEET, FLEET_INTRO, img } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
+import { MagneticWrap, TelemetryPulse } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -16,203 +27,248 @@ const CORRIDOR_PASSES = [
 
 export default function TopDownJetShowcase() {
   const sectionRef = useRef<HTMLElement>(null)
-  const jetRef = useRef<HTMLDivElement>(null)
   const inflightImgRef = useRef<HTMLImageElement>(null)
   const [selectedIdx, setSelectedIdx] = useState(0)
+  const [visualView, setVisualView] = useState<'photo' | 'silhouette'>('photo')
   const [passIdx, setPassIdx] = useState(0)
   const { navigate } = useRouter()
 
   const active = FLEET[selectedIdx]
   const activePass = CORRIDOR_PASSES[passIdx]
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const sec = sectionRef.current
-    const jet = jetRef.current
     const inflight = inflightImgRef.current
-    if (!sec || !jet) return
+    if (!sec || !inflight) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const ctx = gsap.context(() => {
-      // Smooth upward glide + subtle roll of top-down photorealistic jet
       gsap.fromTo(
-        jet,
-        { y: 90, scale: 0.9, rotate: -2 },
+        inflight,
+        { scale: 1.14, xPercent: -3.5 },
         {
-          y: -45,
-          scale: 1.05,
-          rotate: 1.5,
+          scale: 1.02,
+          xPercent: 3.5,
           ease: 'none',
           scrollTrigger: {
-            trigger: sec,
-            start: 'top 85%',
-            end: 'center 20%',
+            trigger: inflight,
+            start: 'top 95%',
+            end: 'bottom 10%',
             scrub: 0.35,
           },
         }
       )
-
-      // Realistic lateral & depth flight glide on the in-flight cumulus clouds photograph
-      if (inflight) {
-        gsap.fromTo(
-          inflight,
-          { scale: 1.16, xPercent: -4 },
-          {
-            scale: 1.02,
-            xPercent: 4,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: inflight,
-              start: 'top 95%',
-              end: 'bottom 10%',
-              scrub: 0.35,
-            },
-          }
-        )
-      }
     }, sec)
 
     return () => ctx.revert()
   }, [])
 
+  const prevFleet = () => setSelectedIdx((i) => (i - 1 + FLEET.length) % FLEET.length)
+  const nextFleet = () => setSelectedIdx((i) => (i + 1) % FLEET.length)
+
   return (
     <section
       id="fleet"
       ref={sectionRef}
-      className="relative z-10 overflow-hidden bg-alabaster py-24 text-ink lg:py-28"
+      className="relative z-10 overflow-hidden bg-alabaster py-20 text-ink lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-        {/* Eyebrow & Aircraft Selector */}
-        <div className="flex flex-col items-start justify-between gap-5 border-b border-ink/10 pb-8 md:flex-row md:items-end">
+        {/* Compact Unified Header */}
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow mb-2">{FLEET_INTRO.eyebrow}</p>
-            <p className="max-w-xl text-sm text-warmgrey sm:text-base">{FLEET_INTRO.text}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {FLEET.map((f, idx) => (
-              <button
-                key={f.name}
-                onClick={() => setSelectedIdx(idx)}
-                className={`rounded-full border px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition ${
-                  selectedIdx === idx
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-ink/15 bg-white text-warmgrey hover:border-ink/40 hover:text-ink'
-                }`}
-              >
-                {f.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Split Massive Typography + Clean Feathered Top-Down Jet (Zero Box Edge, Zero Text Overlap) */}
-        <div className="relative mt-10 grid items-center gap-8 lg:grid-cols-12">
-          <div className="relative z-10 lg:col-span-4">
+            <p className="eyebrow mb-1.5 flex items-center gap-2">
+              <TelemetryPulse /> {FLEET_INTRO.eyebrow}
+            </p>
             <h2
-              className="font-display font-light leading-[0.95] tracking-[-0.04em] text-ink"
-              style={{ fontSize: 'clamp(2.5rem, 4.8vw, 4.6rem)' }}
+              className="font-display font-light leading-[1.02] tracking-[-0.03em] text-ink"
+              style={{ fontSize: 'clamp(2rem, 3.8vw, 3.4rem)' }}
             >
-              Fly in
-              <span className="mt-3 block text-sm font-normal leading-relaxed tracking-normal text-warmgrey sm:text-base">
-                Dedicated pressurized cabins engineered as flying intensive care units.
-              </span>
+              Fly in <span className="font-bold text-crimson">Critical Care</span>
             </h2>
           </div>
+          <p className="max-w-md text-xs leading-relaxed text-warmgrey sm:text-sm">
+            {FLEET_INTRO.text} Dedicated pressurized cabins engineered as flying intensive care units.
+          </p>
+        </div>
 
-          <div className="relative flex justify-center py-2 lg:col-span-4 lg:py-0">
-            <div ref={jetRef} className="relative flex w-full max-w-[340px] justify-center will-change-transform">
-              <img
-                src={img('topdown-jet-studio.jpg')}
-                alt={`${active.name} overhead studio air ambulance jet`}
-                className="max-h-[34dvh] w-auto select-none object-contain mix-blend-multiply"
-                style={{
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 68% 74% at 50% 50%, #000 45%, transparent 92%)',
-                  maskImage: 'radial-gradient(ellipse 68% 74% at 50% 50%, #000 45%, transparent 92%)',
-                }}
-              />
+        {/* Unified Attached Tab Bar + Split Aircraft Showcase Stage (All inside 1 clean frame) */}
+        <div className="mt-7 overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-[0_24px_60px_rgba(17,17,19,0.06)]">
+          {/* Attached Selector Tabs Directly Crowned Atop Showcase Card */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 bg-stone/60 px-4 py-3 sm:px-6">
+            <div className="flex flex-1 items-center gap-1.5 overflow-x-auto pb-1 sm:gap-2 sm:pb-0">
+              {FLEET.map((f, idx) => {
+                const isSelected = selectedIdx === idx
+                return (
+                  <button
+                    key={f.name}
+                    onClick={() => setSelectedIdx(idx)}
+                    data-cursor="SELECT"
+                    className={`shrink-0 rounded-full border px-3.5 py-2 font-mono text-[10.5px] font-bold uppercase tracking-wider transition sm:px-4 sm:text-[11px] ${
+                      isSelected
+                        ? 'border-ink bg-ink text-white shadow-sm'
+                        : 'border-ink/15 bg-white text-warmgrey hover:border-ink/40 hover:text-ink'
+                    }`}
+                  >
+                    <span className={isSelected ? 'text-crimson' : 'text-warmgrey/70'}>0{idx + 1} · </span>
+                    {f.name}
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <button
+                onClick={prevFleet}
+                aria-label="Previous aircraft"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-crimson hover:text-crimson"
+              >
+                <ArrowLeft size={13} />
+              </button>
+              <button
+                onClick={nextFleet}
+                aria-label="Next aircraft"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-crimson hover:text-crimson"
+              >
+                <ArrowRight size={13} />
+              </button>
             </div>
           </div>
 
-          <div className="relative z-10 text-left lg:col-span-4 lg:text-right">
-            <p
-              className="font-display font-bold leading-[0.95] tracking-[-0.04em] text-ink"
-              style={{ fontSize: 'clamp(2.5rem, 4.8vw, 4.6rem)' }}
+          {/* Unified Active Aircraft Stage */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.name}
+              initial={{ opacity: 0.25, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0.25, y: -8 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="grid lg:grid-cols-12"
             >
-              Critical
-              <span className="block text-crimson">Care</span>
-            </p>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-warmgrey lg:ml-auto lg:max-w-xs">
-              {active.cat} · {active.catSub}
-            </p>
-          </div>
-        </div>
+              {/* Visual Column: Photo + Instant Overhead Blueprint Switch */}
+              <div className="relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-stone sm:min-h-[340px] lg:col-span-5 lg:min-h-[410px]">
+                {visualView === 'photo' ? (
+                  <img
+                    src={img(active.image)}
+                    alt={active.name}
+                    className="img-hi-dpi h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-alabaster p-8">
+                    <img
+                      src={img('topdown-jet-studio.jpg')}
+                      alt={`${active.name} overhead silhouette`}
+                      className="max-h-[300px] w-auto select-none object-contain mix-blend-multiply"
+                      style={{
+                        WebkitMaskImage:
+                          'radial-gradient(ellipse 68% 74% at 50% 50%, #000 48%, transparent 92%)',
+                        maskImage: 'radial-gradient(ellipse 68% 74% at 50% 50%, #000 48%, transparent 92%)',
+                      }}
+                    />
+                  </div>
+                )}
 
-        {/* Selected Aircraft Live Specs Card */}
-        <div className="mt-12 grid overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-[0_20px_50px_rgba(17,17,19,0.05)] lg:grid-cols-12">
-          <div className="relative h-60 overflow-hidden bg-stone sm:h-72 lg:col-span-5 lg:h-auto">
-            <img src={img(active.image)} alt={active.name} className="h-full w-full object-cover" loading="lazy" />
-            <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink shadow-sm">
-              0{selectedIdx + 1} · {active.cat}
-            </span>
-          </div>
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink shadow-sm">
+                  0{selectedIdx + 1} · {active.cat}
+                </span>
 
-          <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-5">
-                <div>
-                  <span className="eyebrow">Selected Aircraft</span>
-                  <h3 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                    {active.name}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-alabaster px-3.5 py-1.5 font-mono text-xs font-bold text-ink">
-                    <Gauge size={13} className="text-crimson" /> {active.range}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-alabaster px-3.5 py-1.5 font-mono text-xs font-bold text-ink">
-                    <Wind size={13} className="text-crimson" /> {active.speed}
-                  </span>
+                {/* Photo / Top-Down Silhouette Switcher */}
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <div className="inline-flex rounded-full border border-ink/15 bg-white/95 p-1 shadow-sm">
+                    <button
+                      type="button"
+                      onClick={() => setVisualView('photo')}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition ${
+                        visualView === 'photo' ? 'bg-ink text-white' : 'text-warmgrey hover:text-ink'
+                      }`}
+                    >
+                      <Camera size={11} /> Photo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisualView('silhouette')}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition ${
+                        visualView === 'silhouette' ? 'bg-ink text-white' : 'text-warmgrey hover:text-ink'
+                      }`}
+                    >
+                      <Compass size={11} /> Silhouette
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-warmgrey sm:text-base">{active.text}</p>
+              {/* Right Telemetry & ICU Cabin Equipment Panel */}
+              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-5">
+                    <div>
+                      <span className="eyebrow">
+                        {active.cat} · {active.catSub}
+                      </span>
+                      <h3 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                        {active.name}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-alabaster px-3.5 py-1.5 font-mono text-xs font-bold text-ink">
+                        <Gauge size={13} className="text-crimson" /> {active.range}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-alabaster px-3.5 py-1.5 font-mono text-xs font-bold text-ink">
+                        <Wind size={13} className="text-crimson" /> {active.speed}
+                      </span>
+                    </div>
+                  </div>
 
-              <h4 className="mt-6 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink">
-                ICU Cabin Configuration
-              </h4>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {active.equipment.map((eq) => (
-                  <li key={eq} className="flex items-start gap-2 text-xs text-ink sm:text-sm">
-                    <Check size={14} className="mt-0.5 shrink-0 text-crimson" /> {eq}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  <p className="mt-4 text-sm leading-relaxed text-warmgrey sm:text-base">{active.text}</p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
-              <button onClick={() => navigate('/contact')} className="btn-crimson">
-                Request {active.name} <ArrowRight size={14} />
-              </button>
-              <button onClick={() => navigate('/fleet')} className="btn-outline-light">
-                Compare Full Fleet
-              </button>
-            </div>
-          </div>
+                  <h4 className="mt-5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink">
+                    ICU Cabin Configuration
+                  </h4>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {active.equipment.map((eq) => (
+                      <li key={eq} className="flex items-start gap-2 text-xs text-ink sm:text-sm">
+                        <Check size={14} className="mt-0.5 shrink-0 text-crimson" /> {eq}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
+                  <MagneticWrap>
+                    <button
+                      onClick={() => navigate('/contact')}
+                      data-cursor="EXPLORE"
+                      className="btn-crimson"
+                    >
+                      Request {active.name} <ArrowRight size={14} />
+                    </button>
+                  </MagneticWrap>
+                  <button
+                    onClick={() => navigate('/fleet')}
+                    data-cursor="VIEW"
+                    className="btn-outline-light"
+                  >
+                    Compare Full Fleet
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* NEW UNIQUE SECTION: Photorealistic In-Flight Motion + Interactive Flight Pass */}
+        {/* Photorealistic In-Flight Motion + Interactive Live Flight Corridor Pass */}
         <div className="mt-10 overflow-hidden rounded-3xl border border-ink/10 bg-obsidian text-white shadow-2xl lg:grid lg:grid-cols-12">
           <div className="relative h-56 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-[360px]">
             <img
               ref={inflightImgRef}
               src={img('inflight-jet-clouds.jpg')}
               alt="REACT Air Ambulance jet banking in flight above sunlit clouds"
-              className="h-full w-full object-cover will-change-transform"
+              className="img-hi-dpi h-full w-full object-cover will-change-transform"
               loading="lazy"
             />
             <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-transparent via-transparent to-obsidian/90 lg:block" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent lg:hidden" />
-            <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-obsidian/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-white backdrop-blur-md">
+            <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-obsidian/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-white">
               <span className="h-2 w-2 rounded-full bg-crimson pulse-crimson" /> Airborne ICU · 41,000 FT
             </div>
           </div>
@@ -278,7 +334,7 @@ export default function TopDownJetShowcase() {
             </div>
 
             <div className="mt-5 flex flex-wrap gap-3">
-              <button onClick={() => navigate('/contact')} className="btn-crimson w-full">
+              <button onClick={() => navigate('/contact')} data-cursor="EXPLORE" className="btn-crimson w-full">
                 Activate This Flight Corridor <ArrowRight size={14} />
               </button>
             </div>
