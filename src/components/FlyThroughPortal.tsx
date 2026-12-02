@@ -35,22 +35,30 @@ export default function FlyThroughPortal({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
       const setup = (endDist: string) => {
+        const resetPortal = () => {
+          gsap.set(wordEl, { scale: 0.9, opacity: 1, clearProps: 'filter' })
+          gsap.set(bgToEl, { opacity: 0 })
+          gsap.set(peekEl, { scale: 0.84, opacity: 0, clearProps: 'filter' })
+        }
+        resetPortal()
+
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: container,
             start: 'top top',
             end: endDist,
-            scrub: 0.55,
+            scrub: 0.15,
             pin: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            onLeaveBack: resetPortal,
           },
         })
 
         tl.fromTo(
           wordEl,
           { scale: 0.9, opacity: 1 },
-          { scale: 14, opacity: 0, ease: 'power2.in', duration: 0.95 },
+          { scale: 7.5, opacity: 0, ease: 'power2.in', duration: 0.95 },
           0
         )
 

@@ -34,20 +34,149 @@ const FLIGHT_TARGETS = [
   { lat: 19.076, lon: 72.8777 },
 ]
 
+function createSweptWingGeometry(span: number, rootChord: number, tipChord: number, sweepBack: number, thickness: number) {
+  const s = new THREE.Shape()
+  s.moveTo(0, rootChord * 0.5)
+  s.lineTo(span, -sweepBack + tipChord * 0.5)
+  s.lineTo(span, -sweepBack - tipChord * 0.5)
+  s.lineTo(0, -rootChord * 0.5)
+  s.lineTo(-span, -sweepBack - tipChord * 0.5)
+  s.lineTo(-span, -sweepBack + tipChord * 0.5)
+  s.closePath()
+  const geo = new THREE.ExtrudeGeometry(s, { depth: thickness, bevelEnabled: false })
+  geo.rotateX(Math.PI / 2)
+  geo.translate(0, thickness * 0.5, 0)
+  return geo
+}
+
+function createTailFinGeometry() {
+  const s = new THREE.Shape()
+  s.moveTo(0.025, 0)
+  s.lineTo(-0.045, 0)
+  s.lineTo(-0.08, 0.08)
+  s.lineTo(-0.032, 0.08)
+  s.closePath()
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false })
+  geo.rotateY(-Math.PI / 2)
+  geo.translate(0.005, 0.014, -0.075)
+  return geo
+}
+
+function GlobeAircraft({ curve, delay }: { curve: THREE.QuadraticBezierCurve3; delay: number }) {
+  const groupRef = useRef<THREE.Group>(null)
+  const beaconRef = useRef<THREE.Mesh>(null)
+
+  const { mainWingGeo, tailPlaneGeo, tailFinGeo } = useMemo(
+    () => ({
+      mainWingGeo: createSweptWingGeometry(0.145, 0.068, 0.022, 0.052, 0.008),
+      tailPlaneGeo: createSweptWingGeometry(0.052, 0.028, 0.011, 0.022, 0.006),
+      tailFinGeo: createTailFinGeometry(),
+    }),
+    []
+  )
+
+  const work = useMemo(
+    () => ({
+      tangent: new THREE.Vector3(),
+      up: new THREE.Vector3(),
+      right: new THREE.Vector3(),
+      orthoUp: new THREE.Vector3(),
+      mat: new THREE.Matrix4(),
+    }),
+    []
+  )
+
+  useLayoutEffect(() => {
+    return () => {
+      mainWingGeo.dispose()
+      tailPlaneGeo.dispose()
+      tailFinGeo.dispose()
+    }
+  }, [mainWingGeo, tailPlaneGeo, tailFinGeo])
+
+  useFrame(({ clock }) => {
+    if (!groupRef.current) return
+    const t = ((clock.elapsedTime * 0.16 + delay) % 1 + 1) % 1
+    const pos = curve.getPointAt(t)
+    work.tangent.copy(curve.getTangentAt(t)).normalize()
+    work.up.copy(pos).normalize()
+    work.right.crossVectors(work.up, work.tangent).normalize()
+    work.orthoUp.crossVectors(work.tangent, work.right).normalize()
+    work.mat.makeBasis(work.right, work.orthoUp, work.tangent)
+
+    groupRef.current.position.copy(pos)
+    groupRef.current.quaternion.setFromRotationMatrix(work.mat)
+
+    if (beaconRef.current) {
+      const pulse = 0.75 + 0.55 * Math.sin(clock.elapsedTime * 7 + delay * 12)
+      beaconRef.current.scale.setScalar(pulse)
+    }
+  })
+
+  return (
+    <group ref={groupRef} scale={0.76}>
+      {/* White pressurized cabin fuselage aligned along +Z */}
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.021, 0.018, 0.21, 14]} />
+        <meshStandardMaterial color="#FFFFFF" roughness={0.28} metalness={0.35} />
+      </mesh>
+      {/* Aerodynamic nose radome (+Z front) */}
+      <mesh position={[0, 0, 0.125]} rotation={[Math.PI / 2, 0, 0]}>
+        <coneGeometry args={[0.021, 0.05, 14]} />
+        <meshStandardMaterial color="#F4F2EE" roughness={0.28} metalness={0.3} />
+      </mesh>
+      {/* Cockpit dark windshield */}
+      <mesh position={[0, 0.012, 0.095]} rotation={[0.35, 0, 0]}>
+        <boxGeometry args={[0.022, 0.008, 0.022]} />
+        <meshBasicMaterial color="#111113" />
+      </mesh>
+      {/* Tail cone (-Z aft) */}
+      <mesh position={[0, 0.003, -0.125]} rotation={[-Math.PI / 2, 0, 0]}>
+        <coneGeometry args={[0.018, 0.045, 12]} />
+        <meshStandardMaterial color="#FFFFFF" roughness={0.3} metalness={0.35} />
+      </mesh>
+      {/* Swept main wings */}
+      <mesh position={[0, -0.004, 0.01]} geometry={mainWingGeo}>
+        <meshStandardMaterial color="#F8F7F4" roughness={0.25} metalness={0.4} side={THREE.DoubleSide} />
+      </mesh>
+      {/* Horizontal stabilizers */}
+      <mesh position={[0, 0.01, -0.105]} geometry={tailPlaneGeo}>
+        <meshStandardMaterial color="#F8F7F4" roughness={0.25} metalness={0.4} side={THREE.DoubleSide} />
+      </mesh>
+      {/* REACT Aviation Crimson vertical tail fin */}
+      <mesh geometry={tailFinGeo}>
+        <meshStandardMaterial color="#C81E1E" roughness={0.3} metalness={0.25} side={THREE.DoubleSide} />
+      </mesh>
+      {/* Twin aft fuselage turbofan pods */}
+      <mesh position={[0.029, 0.004, -0.072]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.009, 0.008, 0.044, 10]} />
+        <meshStandardMaterial color="#D9D6D0" roughness={0.35} metalness={0.55} />
+      </mesh>
+      <mesh position={[-0.029, 0.004, -0.072]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.009, 0.008, 0.044, 10]} />
+        <meshStandardMaterial color="#D9D6D0" roughness={0.35} metalness={0.55} />
+      </mesh>
+      {/* Subtle crimson dorsal anti-collision nav strobe */}
+      <mesh ref={beaconRef} position={[0, 0.026, -0.01]}>
+        <sphereGeometry args={[0.008, 8, 8]} />
+        <meshBasicMaterial color="#FF3B3B" />
+      </mesh>
+    </group>
+  )
+}
+
 function FlightArc({ to, delay }: { to: { lat: number; lon: number }; delay: number }) {
   const { curve, lineObj } = useMemo(() => {
-    const start = latLonToVec3(HUB_HYD.lat, HUB_HYD.lon, RADIUS * 1.006)
-    const end = latLonToVec3(to.lat, to.lon, RADIUS * 1.006)
+    const start = latLonToVec3(HUB_HYD.lat, HUB_HYD.lon, RADIUS * 1.008)
+    const end = latLonToVec3(to.lat, to.lon, RADIUS * 1.008)
     const dist = start.distanceTo(end)
     const mid = start.clone().add(end).multiplyScalar(0.5)
-    mid.setLength(RADIUS * (1.06 + dist * 0.14))
+    mid.setLength(RADIUS * (1.07 + dist * 0.14))
     const c = new THREE.QuadraticBezierCurve3(start, mid, end)
     const geo = new THREE.BufferGeometry().setFromPoints(c.getPoints(56))
-    const mat = new THREE.LineBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.42 })
+    const mat = new THREE.LineBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.45 })
     return { curve: c, lineObj: new THREE.Line(geo, mat) }
   }, [to.lat, to.lon])
-
-  const pulseRef = useRef<THREE.Mesh>(null)
 
   useLayoutEffect(() => {
     return () => {
@@ -56,19 +185,10 @@ function FlightArc({ to, delay }: { to: { lat: number; lon: number }; delay: num
     }
   }, [lineObj])
 
-  useFrame(({ clock }) => {
-    if (!pulseRef.current) return
-    const t = ((clock.elapsedTime * 0.24 + delay) % 1 + 1) % 1
-    pulseRef.current.position.copy(curve.getPointAt(t))
-  })
-
   return (
     <group>
       <primitive object={lineObj} />
-      <mesh ref={pulseRef}>
-        <sphereGeometry args={[0.04, 12, 12]} />
-        <meshBasicMaterial color="#C81E1E" />
-      </mesh>
+      <GlobeAircraft curve={curve} delay={delay} />
     </group>
   )
 }
@@ -148,12 +268,14 @@ function EarthSphere({
       </mesh>
       <AtmosphereRim />
       {[HUB_HYD, ...FLIGHT_TARGETS].map((pt, idx) => {
-        const pos = latLonToVec3(pt.lat, pt.lon, RADIUS * 1.008)
+        const pos = latLonToVec3(pt.lat, pt.lon, RADIUS * 1.006)
+        const up = pos.clone().normalize()
+        const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), up)
         const isHub = idx === 0
         return (
-          <mesh key={idx} position={pos}>
-            <sphereGeometry args={[isHub ? 0.058 : 0.034, 12, 12]} />
-            <meshBasicMaterial color={isHub ? '#C81E1E' : '#FFFFFF'} />
+          <mesh key={idx} position={pos} quaternion={quat}>
+            <ringGeometry args={[isHub ? 0.022 : 0.012, isHub ? 0.052 : 0.026, 20]} />
+            <meshBasicMaterial color={isHub ? '#C81E1E' : '#FFFFFF'} side={THREE.DoubleSide} transparent opacity={0.9} />
           </mesh>
         )
       })}
@@ -216,6 +338,11 @@ export default function RealisticGlobe3D() {
             scrub: 0.6,
             onUpdate: (self) => {
               zoomRef.current = self.progress
+            },
+            onLeaveBack: () => {
+              zoomRef.current = 0
+              gsap.set(titleBg, { scale: 0.9, opacity: 0.08, clearProps: 'filter' })
+              gsap.set(globeStage, { scale: 0.94, opacity: 1, clearProps: 'filter' })
             },
           },
         })

@@ -103,13 +103,13 @@ export default function LuxuryNav() {
 
   return (
     <>
-      {/* Floating Minimal Perimeter Bar — Solid 95% Frost Pill Always Legible Over Light & Obsidian */}
+      {/* Floating Minimal Perimeter Bar — Solid Pure White Pills Always Crisp Over Light & Obsidian */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-[120]">
         <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4">
           <button
             onClick={() => go('/')}
             data-cursor="HOME"
-            className="pointer-events-auto flex shrink-0 items-center rounded-full border border-ink/15 bg-white/95 py-1 pl-1.5 pr-3 shadow-[0_8px_28px_rgba(17,17,19,0.12)] backdrop-blur-md transition hover:border-ink/35 sm:py-1.5 sm:pl-2 sm:pr-4"
+            className="pointer-events-auto flex shrink-0 items-center rounded-full border border-ink/15 bg-white py-1 pl-1.5 pr-3 shadow-[0_8px_28px_rgba(17,17,19,0.12)] transition hover:border-ink/35 sm:py-1.5 sm:pl-2 sm:pr-4"
             aria-label="REACT Air Ambulance home"
           >
             <BrandLockup />
@@ -119,7 +119,7 @@ export default function LuxuryNav() {
             <a
               href={PHONE_TEL}
               data-cursor="CALL"
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/95 px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink shadow-[0_8px_28px_rgba(17,17,19,0.12)] backdrop-blur-md transition hover:border-crimson hover:bg-crimson hover:text-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink shadow-[0_8px_28px_rgba(17,17,19,0.12)] transition hover:border-crimson hover:bg-crimson hover:text-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
             >
               <span className="h-2 w-2 rounded-full bg-crimson pulse-crimson" />
               <PhoneCall size={12} />
@@ -132,10 +132,10 @@ export default function LuxuryNav() {
               data-cursor={open ? 'CLOSE' : 'MENU'}
               aria-label={open ? 'Close navigation drawer' : 'Open navigation drawer'}
               aria-expanded={open}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] shadow-[0_8px_28px_rgba(17,17,19,0.12)] backdrop-blur-md transition sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.18em] ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] shadow-[0_8px_28px_rgba(17,17,19,0.12)] transition sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.18em] ${
                 open
                   ? 'border-white/25 bg-obsidian text-white'
-                  : 'border-ink/15 bg-white/95 text-ink hover:border-ink'
+                  : 'border-ink/15 bg-white text-ink hover:border-ink'
               }`}
             >
               {open ? (
