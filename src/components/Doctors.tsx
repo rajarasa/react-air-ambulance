@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { DOCTORS, LEGAL, PHONE_DISPLAY, PHONE_TEL } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
-import { DepthReveal, Img, SectionHead } from './ui'
+import { DepthReveal, Img, SectionHead, TelemetryPulse, TiltCard } from './ui'
 
 type SelectedPerson = {
   initials: string
@@ -53,7 +53,7 @@ export default function Doctors({
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredDoctors.map((d, i) => (
             <DepthReveal key={d.name} delay={(i % 3) * 0.06}>
-              <article
+              <TiltCard
                 onClick={() =>
                   setSelected({
                     initials: d.initials,
@@ -65,7 +65,8 @@ export default function Doctors({
                     tags: d.tags,
                   })
                 }
-                className="card-light group flex h-full cursor-pointer flex-col justify-between p-6 transition hover:border-crimson/50"
+                dataCursor="PROFILE"
+                className="card-light group flex h-full cursor-pointer flex-col justify-between p-6 transition-colors hover:border-crimson/50"
               >
                 <div>
                   <div className="flex items-start gap-4">
@@ -76,8 +77,8 @@ export default function Doctors({
                       fallback={d.initials}
                     />
                     <div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-crimson">
-                        {d.exp}
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-crimson">
+                        <TelemetryPulse /> {d.exp}
                       </span>
                       <h3 className="mt-1 font-display text-lg font-bold leading-tight text-ink">
                         {d.name}
@@ -99,7 +100,7 @@ export default function Doctors({
                     View Full Profile <ArrowUpRight size={13} />
                   </span>
                 </div>
-              </article>
+              </TiltCard>
             </DepthReveal>
           ))}
         </div>

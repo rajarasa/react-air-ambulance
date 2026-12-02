@@ -108,7 +108,29 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .pulse-crimson,
-  .marquee {
+  .marquee,
+  .telemetry-wave {
     animation: none;
   }
+}
+
+.img-hi-dpi {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+
+@keyframes telemetry-wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.telemetry-wave {
+  transform-origin: bottom;
+  animation: telemetry-wave 1.6s ease-in-out infinite;
 }

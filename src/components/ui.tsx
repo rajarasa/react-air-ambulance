@@ -1,6 +1,66 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { img } from '../data/content'
+
+/**
+ * 60fps subtle 3D perspective tilt wrapper on pointer-fine devices.
+ */
+export function TiltCard({
+  children,
+  className = '',
+  onClick,
+  dataCursor,
+}: {
+  children: ReactNode
+  className?: string
+  onClick?: () => void
+  dataCursor?: string
+}) {
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    const r = el.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width - 0.5
+    const py = (e.clientY - r.top) / r.height - 0.5
+    const rx = (-py * 5.2).toFixed(2)
+    const ry = (px * 6.2).toFixed(2)
+    el.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, -2px, 0)`
+  }
+
+  const handleLeave = () => {
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)'
+    }
+  }
+
+  return (
+    <div
+      ref={cardRef}
+      onClick={onClick}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      data-cursor={dataCursor}
+      style={{ transition: 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function TelemetryPulse() {
+  return (
+    <span className="inline-flex items-end gap-[2px] h-3" aria-hidden="true">
+      <span className="telemetry-wave w-[2px] h-2 bg-crimson rounded-full" style={{ animationDelay: '0s' }} />
+      <span className="telemetry-wave w-[2px] h-3 bg-crimson rounded-full" style={{ animationDelay: '0.22s' }} />
+      <span className="telemetry-wave w-[2px] h-1.5 bg-crimson rounded-full" style={{ animationDelay: '0.45s' }} />
+    </span>
+  )
+}
 
 /**
  * Safe Framer-based Z-depth card reveal. Never waits on GSAP pin offsets or traps

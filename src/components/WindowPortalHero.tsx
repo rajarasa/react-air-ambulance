@@ -24,6 +24,7 @@ type HeroMode = 'v2' | 'v1'
 export default function WindowPortalHero() {
   const containerRef = useRef<HTMLElement>(null)
   const skyRef = useRef<HTMLImageElement>(null)
+  const cloudVeilRef = useRef<HTMLDivElement>(null)
   const aircraftLayerRef = useRef<HTMLDivElement>(null)
   const aircraftImgRef = useRef<HTMLImageElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
@@ -75,6 +76,7 @@ export default function WindowPortalHero() {
   useLayoutEffect(() => {
     const container = containerRef.current
     const sky = skyRef.current
+    const cloudVeil = cloudVeilRef.current
     const aircraftLayer = aircraftLayerRef.current
     const aircraftImg = aircraftImgRef.current
     const scrim = scrimRef.current
@@ -103,18 +105,17 @@ export default function WindowPortalHero() {
       gsap.set(left, { x: 0, opacity: 1, clearProps: 'filter' })
       gsap.set(right, { x: 0, opacity: 1, clearProps: 'filter' })
       if (hint) gsap.set(hint, { opacity: 1, clearProps: 'filter' })
-      gsap.set(sky, { scale: 1, clearProps: 'filter' })
+      gsap.set(sky, { scale: 1, xPercent: 0, clearProps: 'filter' })
+      if (cloudVeil) gsap.set(cloudVeil, { xPercent: 0, opacity: 0.45 })
       if (scrim) gsap.set(scrim, { opacity: 0 })
       gsap.set(emerged, { opacity: 0, scale: 0.94, y: 16 })
 
       if (heroMode === 'v2') {
-        // Real aircraft fully visible upfront; oval window vignette hidden until zooming into cabin
         if (aircraftLayer) gsap.set(aircraftLayer, { opacity: 1, clearProps: 'filter' })
         if (aircraftImg) gsap.set(aircraftImg, { scale: 1, clearProps: 'filter' })
         if (flLabel) gsap.set(flLabel, { opacity: 0 })
         syncApertureScale(1, 0)
       } else {
-        // Reverted v1 classic circular window over sunlit clouds
         if (aircraftLayer) gsap.set(aircraftLayer, { opacity: 0 })
         if (flLabel) gsap.set(flLabel, { opacity: 1, clearProps: 'filter' })
         syncApertureScale(1, 1)
@@ -153,90 +154,107 @@ export default function WindowPortalHero() {
           },
         })
 
-        tl.to(left, { x: -110, opacity: 0, ease: 'power2.in', duration: 0.22 }, 0)
-        tl.to(right, { x: 110, opacity: 0, ease: 'power2.in', duration: 0.22 }, 0)
+        // Phase 1 (0 -> 0.35): Push smoothly toward passenger cabin window of real aircraft
+        tl.to(left, { x: -110, opacity: 0, ease: 'power2.in', duration: 0.2 }, 0)
+        tl.to(right, { x: 110, opacity: 0, ease: 'power2.in', duration: 0.2 }, 0)
         if (hint) tl.to(hint, { opacity: 0, duration: 0.12 }, 0)
 
         if (heroMode === 'v2') {
           const portalState = { p: 0 }
 
-          // Beat 1 -> Beat 2: Zoom smoothly into the real aircraft's cabin window (centered ~49% 54%)
           if (aircraftImg) {
             tl.fromTo(
               aircraftImg,
               { scale: 1 },
-              { scale: 3.4, ease: 'power2.in', duration: 0.42 },
+              { scale: 2.55, ease: 'power2.inOut', duration: 0.35 },
               0
             )
           }
+          if (aircraftLayer) {
+            tl.fromTo(aircraftLayer, { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 0.16 }, 0.2)
+          }
 
-          // Cross-fade seamlessly into interior cabin window looking out at real high-altitude clouds
+          // Coordinate exact 3-Phase aperture lock & fly-through:
+          // Phase 1 (0..0.35): Real aircraft pushes in toward cabin window; window cross-fades centered
+          // Phase 2 (0.35..0.68): Cabin window FL410 locks cleanly over drifting clouds
+          // Phase 3 (0.68..0.84): Window expands past screen & fades completely away BEFORE white KPIs appear
           tl.to(
             portalState,
             {
               p: 1,
-              ease: 'power2.inOut',
-              duration: 0.64,
+              ease: 'none',
+              duration: 1,
               onUpdate: () => {
                 const t = portalState.p
-                // Fade window portal frame in during mid-dive (0.14..0.34), then open through it (0.34..1)
-                let opacity = 0
-                if (t < 0.12) opacity = 0
-                else if (t < 0.34) opacity = (t - 0.12) / 0.22
-                else if (t < 0.78) opacity = 1
-                else opacity = Math.max(0, 1 - (t - 0.78) / 0.22)
-
-                const openProgress = Math.max(0, (t - 0.32) / 0.68)
-                const s = 1 + openProgress * 5.2
-                syncApertureScale(s, opacity)
+                if (t < 0.2) {
+                  syncApertureScale(0.94, 0)
+                } else if (t < 0.35) {
+                  const local = (t - 0.2) / 0.15
+                  syncApertureScale(0.94 + local * 0.06, local)
+                } else if (t < 0.68) {
+                  const local = (t - 0.35) / 0.33
+                  syncApertureScale(1.0 + local * 0.12, 1)
+                } else if (t < 0.84) {
+                  const local = (t - 0.68) / 0.16
+                  const eased = local * local
+                  const s = 1.12 + eased * 6.0
+                  const fade = Math.max(0, 1 - local * 1.1)
+                  syncApertureScale(s, fade)
+                } else {
+                  syncApertureScale(7.1, 0)
+                }
               },
             },
             0
           )
 
-          if (aircraftLayer) {
-            tl.fromTo(aircraftLayer, { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 0.22 }, 0.24)
-          }
-
           if (flLabel) {
-            tl.fromTo(flLabel, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.2)
-            tl.to(flLabel, { opacity: 0, duration: 0.1 }, 0.38)
+            tl.fromTo(flLabel, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.28)
+            tl.to(flLabel, { opacity: 0, duration: 0.08 }, 0.62)
           }
         } else {
-          // v1 Classic: Expand SVG oval aperture from initial frame into sunlit sky
           const apertureState = { t: 0 }
-          if (flLabel) tl.to(flLabel, { opacity: 0, duration: 0.12 }, 0)
+          if (flLabel) tl.to(flLabel, { opacity: 0, duration: 0.12 }, 0.4)
 
           tl.to(
             apertureState,
             {
               t: 1,
               ease: 'power2.inOut',
-              duration: 0.58,
+              duration: 0.66,
               onUpdate: () => {
                 const p = apertureState.t
-                const s = 1 + p * 5.2
-                const fade = p > 0.72 ? Math.max(0, 1 - (p - 0.72) / 0.28) : 1
+                const s = 1 + p * 5.8
+                const fade = p > 0.68 ? Math.max(0, 1 - (p - 0.68) / 0.32) : 1
                 syncApertureScale(s, fade)
               },
             },
-            0.02
+            0.05
           )
         }
 
-        tl.fromTo(sky, { scale: 1.0 }, { scale: 1.24, ease: 'none', duration: 1 }, 0)
-        if (scrim) tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'power2.out', duration: 0.3 }, 0.44)
+        // Drifting high-altitude clouds depth across Phase 2 -> Phase 3
+        tl.fromTo(sky, { scale: 1.0, xPercent: 0 }, { scale: 1.22, xPercent: -2.2, ease: 'none', duration: 1 }, 0)
+        if (cloudVeil) {
+          tl.fromTo(
+            cloudVeil,
+            { xPercent: 4, opacity: 0.45 },
+            { xPercent: -6, opacity: 0.15, ease: 'none', duration: 1 },
+            0
+          )
+        }
+        if (scrim) tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'power2.out', duration: 0.16 }, 0.72)
 
         tl.fromTo(
           emerged,
-          { opacity: 0, scale: 0.92, y: 18 },
-          { opacity: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.34 },
-          0.54
+          { opacity: 0, scale: 0.95, y: 16 },
+          { opacity: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.18 },
+          0.8
         )
       }
 
-      mm.add('(min-width: 768px)', () => setup('+=165%'))
-      mm.add('(max-width: 767px)', () => setup('+=95%'))
+      mm.add('(min-width: 768px)', () => setup('+=185%'))
+      mm.add('(max-width: 767px)', () => setup('+=105%'))
     }, containerRef)
 
     const onResize = () => {
@@ -263,12 +281,21 @@ export default function WindowPortalHero() {
         ref={containerRef}
         className="relative h-dvh w-full overflow-hidden bg-obsidian text-ink"
       >
-        {/* Background Layer 1: High-Altitude Sunlit Clouds Revealed Through the Cabin Window */}
+        {/* Background Layer 1: High-Altitude Sunlit Clouds + Drifting Atmospheric Haze Veil */}
         <img
           ref={skyRef}
           src={img('sky-clouds.jpg')}
           alt="High-altitude sunlit clouds view from inside REACT Air Ambulance cabin window"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover will-change-transform"
+          decoding="sync"
+          className="img-hi-dpi pointer-events-none absolute inset-0 h-full w-full object-cover will-change-transform"
+        />
+        <div
+          ref={cloudVeilRef}
+          className="pointer-events-none absolute -inset-x-16 inset-y-0 opacity-45 will-change-transform"
+          style={{
+            background:
+              'radial-gradient(ellipse 55% 42% at 62% 48%, rgba(255,250,240,0.42) 0%, transparent 72%)',
+          }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/15 via-transparent to-ink/35" />
 
@@ -351,8 +378,10 @@ export default function WindowPortalHero() {
             ref={aircraftImgRef}
             src={img('inflight-jet-clouds.jpg')}
             alt="REACT Air Ambulance medical jet flying above clouds"
-            className="h-full w-full object-cover will-change-transform"
-            style={{ transformOrigin: '49% 54%' }}
+            decoding="sync"
+            fetchPriority="high"
+            className="img-hi-dpi h-full w-full object-cover will-change-transform"
+            style={{ transformOrigin: '49.5% 54.5%' }}
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/70 via-obsidian/15 to-obsidian/70" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/40 via-transparent to-obsidian/65" />

@@ -1,11 +1,13 @@
 import { Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, Globe2 } from 'lucide-react'
 import { COVERAGE, LOCATIONS, LOCATION_CORRIDORS, img } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
+import MedicalJetMesh from './MedicalJetMesh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,46 +36,8 @@ const FLIGHT_TARGETS = [
   { lat: 19.076, lon: 72.8777 },
 ]
 
-function createSweptWingGeometry(span: number, rootChord: number, tipChord: number, sweepBack: number, thickness: number) {
-  const s = new THREE.Shape()
-  s.moveTo(0, rootChord * 0.5)
-  s.lineTo(span, -sweepBack + tipChord * 0.5)
-  s.lineTo(span, -sweepBack - tipChord * 0.5)
-  s.lineTo(0, -rootChord * 0.5)
-  s.lineTo(-span, -sweepBack - tipChord * 0.5)
-  s.lineTo(-span, -sweepBack + tipChord * 0.5)
-  s.closePath()
-  const geo = new THREE.ExtrudeGeometry(s, { depth: thickness, bevelEnabled: false })
-  geo.rotateX(Math.PI / 2)
-  geo.translate(0, thickness * 0.5, 0)
-  return geo
-}
-
-function createTailFinGeometry() {
-  const s = new THREE.Shape()
-  s.moveTo(0.025, 0)
-  s.lineTo(-0.045, 0)
-  s.lineTo(-0.08, 0.08)
-  s.lineTo(-0.032, 0.08)
-  s.closePath()
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false })
-  geo.rotateY(-Math.PI / 2)
-  geo.translate(0.005, 0.014, -0.075)
-  return geo
-}
-
 function GlobeAircraft({ curve, delay }: { curve: THREE.QuadraticBezierCurve3; delay: number }) {
   const groupRef = useRef<THREE.Group>(null)
-  const beaconRef = useRef<THREE.Mesh>(null)
-
-  const { mainWingGeo, tailPlaneGeo, tailFinGeo } = useMemo(
-    () => ({
-      mainWingGeo: createSweptWingGeometry(0.145, 0.068, 0.022, 0.052, 0.008),
-      tailPlaneGeo: createSweptWingGeometry(0.052, 0.028, 0.011, 0.022, 0.006),
-      tailFinGeo: createTailFinGeometry(),
-    }),
-    []
-  )
 
   const work = useMemo(
     () => ({
@@ -85,14 +49,6 @@ function GlobeAircraft({ curve, delay }: { curve: THREE.QuadraticBezierCurve3; d
     }),
     []
   )
-
-  useLayoutEffect(() => {
-    return () => {
-      mainWingGeo.dispose()
-      tailPlaneGeo.dispose()
-      tailFinGeo.dispose()
-    }
-  }, [mainWingGeo, tailPlaneGeo, tailFinGeo])
 
   useFrame(({ clock }) => {
     if (!groupRef.current) return
@@ -106,61 +62,11 @@ function GlobeAircraft({ curve, delay }: { curve: THREE.QuadraticBezierCurve3; d
 
     groupRef.current.position.copy(pos)
     groupRef.current.quaternion.setFromRotationMatrix(work.mat)
-
-    if (beaconRef.current) {
-      const pulse = 0.75 + 0.55 * Math.sin(clock.elapsedTime * 7 + delay * 12)
-      beaconRef.current.scale.setScalar(pulse)
-    }
   })
 
   return (
-    <group ref={groupRef} scale={0.76}>
-      {/* White pressurized cabin fuselage aligned along +Z */}
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.021, 0.018, 0.21, 14]} />
-        <meshStandardMaterial color="#FFFFFF" roughness={0.28} metalness={0.35} />
-      </mesh>
-      {/* Aerodynamic nose radome (+Z front) */}
-      <mesh position={[0, 0, 0.125]} rotation={[Math.PI / 2, 0, 0]}>
-        <coneGeometry args={[0.021, 0.05, 14]} />
-        <meshStandardMaterial color="#F4F2EE" roughness={0.28} metalness={0.3} />
-      </mesh>
-      {/* Cockpit dark windshield */}
-      <mesh position={[0, 0.012, 0.095]} rotation={[0.35, 0, 0]}>
-        <boxGeometry args={[0.022, 0.008, 0.022]} />
-        <meshBasicMaterial color="#111113" />
-      </mesh>
-      {/* Tail cone (-Z aft) */}
-      <mesh position={[0, 0.003, -0.125]} rotation={[-Math.PI / 2, 0, 0]}>
-        <coneGeometry args={[0.018, 0.045, 12]} />
-        <meshStandardMaterial color="#FFFFFF" roughness={0.3} metalness={0.35} />
-      </mesh>
-      {/* Swept main wings */}
-      <mesh position={[0, -0.004, 0.01]} geometry={mainWingGeo}>
-        <meshStandardMaterial color="#F8F7F4" roughness={0.25} metalness={0.4} side={THREE.DoubleSide} />
-      </mesh>
-      {/* Horizontal stabilizers */}
-      <mesh position={[0, 0.01, -0.105]} geometry={tailPlaneGeo}>
-        <meshStandardMaterial color="#F8F7F4" roughness={0.25} metalness={0.4} side={THREE.DoubleSide} />
-      </mesh>
-      {/* REACT Aviation Crimson vertical tail fin */}
-      <mesh geometry={tailFinGeo}>
-        <meshStandardMaterial color="#C81E1E" roughness={0.3} metalness={0.25} side={THREE.DoubleSide} />
-      </mesh>
-      {/* Twin aft fuselage turbofan pods */}
-      <mesh position={[0.029, 0.004, -0.072]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.009, 0.008, 0.044, 10]} />
-        <meshStandardMaterial color="#D9D6D0" roughness={0.35} metalness={0.55} />
-      </mesh>
-      <mesh position={[-0.029, 0.004, -0.072]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.009, 0.008, 0.044, 10]} />
-        <meshStandardMaterial color="#D9D6D0" roughness={0.35} metalness={0.55} />
-      </mesh>
-      {/* Subtle crimson dorsal anti-collision nav strobe */}
-      <mesh ref={beaconRef} position={[0, 0.026, -0.01]}>
-        <sphereGeometry args={[0.008, 8, 8]} />
-        <meshBasicMaterial color="#FF3B3B" />
-      </mesh>
+    <group ref={groupRef}>
+      <MedicalJetMesh scale={0.072} showContrail phaseOffset={delay * 10} />
     </group>
   )
 }
@@ -250,21 +156,29 @@ function EarthSphere({
   useFrame(({ clock }, delta) => {
     if (!globeRef.current) return
     const damp = 1 - Math.exp(-3.8 * Math.min(delta, 0.05))
-    const targetRotY = -((focusCity.lon + 90) * Math.PI) / 180 + Math.sin(clock.elapsedTime * 0.15) * 0.04
-    const targetRotX = (focusCity.lat * Math.PI) / 180
+    const targetRotY = -((focusCity.lon + 90) * Math.PI) / 180 + Math.sin(clock.elapsedTime * 0.2) * 0.055
+    const targetRotX = (focusCity.lat * Math.PI) / 180 + Math.cos(clock.elapsedTime * 0.16) * 0.02
     globeRef.current.rotation.y = THREE.MathUtils.lerp(globeRef.current.rotation.y, targetRotY, damp)
     globeRef.current.rotation.x = THREE.MathUtils.lerp(globeRef.current.rotation.x, targetRotX, damp)
 
-    // Smooth camera dive into Earth as user scrolls through Global chapter
-    const targetCamZ = 7.4 - zoomRef.current * 1.65
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetCamZ, damp)
+    // Smooth spherical distance dive preserving OrbitControls drag angle
+    const targetDist = 7.2 - zoomRef.current * 1.45
+    const currentDist = camera.position.length() || 7.2
+    const nextDist = THREE.MathUtils.lerp(currentDist, targetDist, damp)
+    camera.position.setLength(nextDist)
   })
 
   return (
     <group ref={globeRef}>
       <mesh>
         <sphereGeometry args={[RADIUS, 64, 64]} />
-        <meshStandardMaterial map={earthMap} roughness={0.58} metalness={0.12} />
+        <meshPhysicalMaterial
+          map={earthMap}
+          roughness={0.44}
+          metalness={0.18}
+          clearcoat={0.28}
+          clearcoatRoughness={0.32}
+        />
       </mesh>
       <AtmosphereRim />
       {[HUB_HYD, ...FLIGHT_TARGETS].map((pt, idx) => {
@@ -416,10 +330,11 @@ export default function RealisticGlobe3D() {
 
           {/* Spacious 2-Column Layout with min-w-0 to Prevent Mobile Clipping */}
           <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
-            {/* Photorealistic Satellite 3D Earth */}
+            {/* Photorealistic Satellite 3D Earth with Interactive Spherical Orbit */}
             <div
               ref={globeStageRef}
-              className="relative h-[300px] w-full min-w-0 will-change-transform sm:h-[400px] lg:col-span-6 lg:h-[520px]"
+              data-cursor="DRAG"
+              className="relative h-[300px] w-full min-w-0 cursor-grab active:cursor-grabbing will-change-transform sm:h-[400px] lg:col-span-6 lg:h-[520px]"
             >
               <Canvas
                 dpr={[1, 1.5]}
@@ -427,14 +342,21 @@ export default function RealisticGlobe3D() {
                 gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
               >
                 <ambientLight intensity={0.95} />
-                <directionalLight position={[6, 4, 6]} intensity={2.1} color="#FFFFFF" />
-                <directionalLight position={[-5, -3, -3]} intensity={0.65} color="#B8C4D4" />
+                <directionalLight position={[6, 4, 6]} intensity={2.2} color="#FFFFFF" />
+                <directionalLight position={[-5, -3, -3]} intensity={0.7} color="#B8C4D4" />
                 <Suspense fallback={null}>
                   <EarthSphere
                     focusCity={{ lat: selectedCity.lat, lon: selectedCity.lon }}
                     zoomRef={zoomRef}
                   />
                 </Suspense>
+                <OrbitControls
+                  enableZoom={false}
+                  enablePan={false}
+                  enableDamping
+                  dampingFactor={0.07}
+                  rotateSpeed={0.55}
+                />
               </Canvas>
 
               <div className="pointer-events-none absolute bottom-2 left-2 rounded-full border border-white/15 bg-obsidian/80 px-3.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-silver backdrop-blur-md">

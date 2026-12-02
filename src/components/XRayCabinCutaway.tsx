@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Check, Eye, Layers } from 'lucide-react'
 import { EQUIPMENT, EQUIPMENT_INTRO, EXTRA_EQUIPMENT, img } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
+import { TelemetryPulse, TiltCard } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -132,10 +133,12 @@ export default function XRayCabinCutaway() {
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-white/15 bg-obsidian-elevated p-6 sm:p-7 lg:col-span-4">
+          <TiltCard className="flex min-w-0 flex-col justify-between rounded-3xl border border-white/15 bg-obsidian-elevated p-6 sm:p-7 lg:col-span-4">
             <div>
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
-                <span className="font-bold text-crimson">{active.cat}</span>
+                <span className="inline-flex items-center gap-2 font-bold text-crimson">
+                  <TelemetryPulse /> {active.cat}
+                </span>
                 <span className="text-silver">{active.brand}</span>
               </div>
 
@@ -166,7 +169,7 @@ export default function XRayCabinCutaway() {
                 Book Flying ICU Mission
               </button>
             </div>
-          </div>
+          </TiltCard>
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-12">

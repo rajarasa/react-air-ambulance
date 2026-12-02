@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { PROCESS } from '../data/content'
 import { SectionHead } from './ui'
+import MedicalJetMesh from './MedicalJetMesh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -81,20 +82,9 @@ function TimelineFlightScene({ progressRef }: { progressRef: React.MutableRefObj
         </group>
       ))}
 
-      {/* Moving 3D Telemetry Winged Beacon flying along the spline */}
-      <group ref={beaconRef} scale={1.15}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <coneGeometry args={[0.14, 0.56, 20]} />
-          <meshPhysicalMaterial color="#FFFFFF" metalness={0.35} roughness={0.2} clearcoat={0.9} />
-        </mesh>
-        <mesh position={[0, 0, -0.06]}>
-          <boxGeometry args={[0.72, 0.025, 0.16]} />
-          <meshStandardMaterial color="#C81E1E" metalness={0.3} roughness={0.3} />
-        </mesh>
-        <mesh position={[0, 0.1, -0.2]}>
-          <boxGeometry args={[0.025, 0.2, 0.12]} />
-          <meshStandardMaterial color="#111113" metalness={0.5} roughness={0.3} />
-        </mesh>
+      {/* Sleek 3D REACT Medical Jet banking cleanly along the evacuation spline */}
+      <group ref={beaconRef}>
+        <MedicalJetMesh scale={0.28} showContrail />
       </group>
     </>
   )
@@ -137,7 +127,7 @@ export default function Timeline() {
             <div className="relative h-[380px] overflow-hidden rounded-3xl border border-ink/10 bg-alabaster shadow-sm sm:h-[480px]">
               <Canvas
                 dpr={[1, 1.5]}
-                camera={{ position: [0, 0, 6.8], fov: 42 }}
+                camera={{ position: [0, 0, 7.2], fov: 42 }}
                 gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
               >
                 <TimelineFlightScene progressRef={progressRef} />

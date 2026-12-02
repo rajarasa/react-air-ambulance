@@ -24,7 +24,7 @@ import {
   TOURISM,
 } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
-import { DepthReveal, Img, SectionHead } from './ui'
+import { DepthReveal, Img, SectionHead, TelemetryPulse, TiltCard } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -171,17 +171,18 @@ export default function Services({ compact = false }: { compact?: boolean }) {
             const Icon = ICONS[s.icon] ?? Plane
             return (
               <DepthReveal key={s.slug} delay={(i % 3) * 0.04}>
-                <article
+                <TiltCard
                   onClick={() => navigate(`/services/${s.slug}`)}
-                  data-cursor="VIEW"
-                  className="card-light group flex h-full cursor-pointer flex-col overflow-hidden transition duration-300 hover:border-crimson/50"
+                  dataCursor="VIEW"
+                  className="card-light group flex h-full cursor-pointer flex-col overflow-hidden transition-colors duration-300 hover:border-crimson/50"
                 >
                   <div className="relative h-52 overflow-hidden bg-alabaster">
                     <div data-svc-parallax className="-mt-[5%] h-[115%] w-full will-change-transform">
                       <Img name={s.image} alt={s.title} className="h-full w-full" fallback={s.group} />
                     </div>
-                    <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
-                      {s.n} · {s.group}
+                    <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
+                      <TelemetryPulse />
+                      <span>{s.n} · {s.group}</span>
                     </div>
                   </div>
 
@@ -212,7 +213,7 @@ export default function Services({ compact = false }: { compact?: boolean }) {
                       </span>
                     </div>
                   </div>
-                </article>
+                </TiltCard>
               </DepthReveal>
             )
           })}
