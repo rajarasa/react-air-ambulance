@@ -54,24 +54,58 @@ export const LEADERS = [
   {
     initials: 'NR',
     photo: 'dr-founder.jpg',
-    role: 'Founder & Medical Director',
+    role: 'Founder',
     name: 'Dr. Neel Rohith Reddy',
-    title: 'MBBS, FEM (RLA-UK), MEM (SEMI) · Aeromedical Intensivist',
-    bio: 'Prehospital Emergency Consultant & Aeromedical Intensivist leading international medical repatriations, airborne ICU strategy, and critical care clinical governance across global corridors and India.',
-    tags: ['FEM · RLA-UK', 'MEM · SEMI', 'Aviation Medicine', 'Aeromedical Intensivist'],
+    title: 'MBBS, FEM (RLA-UK), MEM (SEMI) · Prehospital Emergency Consultant & Aeromedical Intensivist · Founder & Medical Director, REACT',
+    bio: "As an Emergency Physician, I have had the privilege of caring for patients and supporting families during some of the most difficult moments of their lives. Through my experience in aeromedical transport and critical care transfers, I have witnessed how crucial timely access to the right medical care can be — and how overwhelming it is for families when a loved one needs urgent transportation.\n\nREACT was founded with a simple purpose: to bridge this gap by providing safe, dependable, and medically coordinated patient transportation services. We believe that families deserve more than just a transfer service — they deserve reassurance, clear communication, and a team they can trust during life's most critical moments.\n\nEvery mission we undertake is guided by compassion, clinical excellence, and an unwavering commitment to patient safety. We treat every patient with the same dignity, respect, and care that we would want for our own loved ones. When every second counts, we REACT.",
+    quote:
+      'Every mission we undertake is guided by compassion, clinical excellence, and an unwavering commitment to patient safety — because we treat every patient with the same care we would want for our own loved ones.',
+    tags: [
+      'Prehospital Emergency Medicine',
+      'Aeromedical Intensivist',
+      'FEM · RLA-UK',
+      'MEM · SEMI',
+      'Critical Care Transport',
+      'Retrieval Medicine',
+    ],
   },
 ]
 export const LEADERS_QUOTE = '"Every patient deserves coordinated, physician-led care from bedside to destination."'
 
-export const DOCTORS = [
+export type DoctorProfile = {
+  initials: string
+  photo: string
+  name: string
+  title: string
+  exp: string
+  location?: string
+  summary: string
+  bio: string
+  certs: string[]
+  tags: string[]
+}
+
+export const DOCTORS: DoctorProfile[] = [
   {
     initials: 'SA',
     photo: 'dr-sujender.jpg',
     name: 'Dr. Sujender Rao Arepally',
     title: 'Senior Consultant Emergency Medicine & Lead Flying Physician',
     exp: '15+ Years Experience',
-    bio: 'Senior Emergency Physician with 15+ years of experience, including 10+ years in Emergency Medicine and critical care retrieval. Led international and domestic air ambulance transfers across continents. Former ship physician aboard Norwegian Cruise Line.',
-    tags: ['ACLS Instructor', 'BLS Instructor', 'ATLS Provider', 'International Retrieval', 'Maritime Medicine'],
+    summary:
+      'Senior Emergency Physician with 15+ years of experience, including 10+ years in Emergency Medicine and critical care retrieval. Led international and domestic air ambulance transfers across continents.',
+    bio: 'Dr. Sujender Rao Arepally is an experienced Emergency Medicine Physician with over 15 years of clinical experience, including more than 10 years in emergency medicine, critical care, and pre-hospital emergency services. He has extensive expertise in managing trauma, medical, surgical, pediatric, and cardiac emergencies, with a strong focus on rapid assessment, resuscitation, and evidence-based emergency care.\n\nHe has significant experience in air ambulance and retrieval medicine, having coordinated and accompanied numerous international and domestic transfers of critically ill patients. His expertise includes advanced critical care transport, ventilator management, hemodynamic stabilization, and ensuring safe continuity of care during long-distance fixed-wing and ground ambulance missions. He also served as a physician with Norwegian Cruise Line (NCL), independently managing medical emergencies, trauma, critical care stabilization, and medical evacuations in remote maritime environments.\n\nDr. Arepally is deeply committed to medical education and has trained numerous doctors, nurses, and healthcare professionals in emergency medicine and resuscitation. He is a certified Basic Life Support (BLS) and Advanced Cardiovascular Life Support (ACLS) Instructor, as well as an Advanced Trauma Life Support (ATLS) Provider and Pediatric Advanced Life Support (PALS) Provider. Recognized for his calm leadership, sound clinical judgment, and ability to perform under pressure, he brings expertise across hospital emergency departments, pre-hospital systems, aeromedical retrieval, and maritime medicine.',
+    certs: ['ACLS Instructor', 'BLS Instructor', 'ATLS Provider', 'PALS Provider'],
+    tags: [
+      'International Air Retrieval',
+      'Maritime Medicine',
+      'Ventilator Management',
+      'Advanced Airway',
+      'Hemodynamic Stabilization',
+      'Trauma Resuscitation',
+      'Critical Care Transport',
+      'Medical Education',
+    ],
   },
   {
     initials: 'HK',
@@ -79,8 +113,24 @@ export const DOCTORS = [
     name: 'Dr. Hari Kishore',
     title: 'Consultant – Emergency Medicine',
     exp: '13+ Years Experience',
-    bio: 'Emergency Physician with 13+ years of experience in trauma care, ACLS, advanced airway management, POCUS, and aeromedical retrieval across high-acuity emergency settings.',
-    tags: ['MBBS', 'ACLS', 'POCUS', 'Aeromedical Retrieval'],
+    location: 'Nassau, Bahamas Islands 🇧🇸',
+    summary:
+      'Emergency Physician with 13+ years of experience in trauma care, ACLS, advanced airway management, POCUS, and aeromedical retrieval across high-acuity emergency settings.',
+    bio: 'Dr. Hari Kishore, MBBS, is a dedicated Emergency Physician with more than 13 years of experience in providing comprehensive emergency and critical care services. He has extensive experience in the assessment, stabilization, and management of critically ill and injured patients presenting with complex medical, surgical, and trauma-related emergencies.\n\nHis clinical practice encompasses trauma care, Advanced Cardiac Life Support (ACLS), advanced airway management, mechanical ventilation, point-of-care ultrasound (POCUS), procedural sedation, hemodynamic stabilization, and the management of patients in shock. He is also skilled in the retrieval and safe transfer of critically ill patients through ground and aeromedical transport, ensuring continuity of care throughout the transfer process.\n\nDr. Hari Kishore believes in delivering prompt, evidence-based, and patient-centered emergency care. His commitment to clinical excellence, teamwork, and patient safety enables him to provide high-quality care in fast-paced high-acuity emergency settings while maintaining the highest professional standards.',
+    certs: ['MBBS'],
+    tags: [
+      'Emergency Medicine',
+      'Trauma Care',
+      'Advanced Cardiac Life Support (ACLS)',
+      'Advanced Airway Management',
+      'Mechanical Ventilation',
+      'Point-of-Care Ultrasound (POCUS)',
+      'Procedural Sedation',
+      'Hemodynamic Stabilization',
+      'Shock Management',
+      'Ground & Aeromedical Retrieval',
+      'Critical Care Transport',
+    ],
   },
   {
     initials: 'RV',
@@ -88,8 +138,19 @@ export const DOCTORS = [
     name: 'Dr. Rahul Vantaku',
     title: 'Pediatric Emergency Physician',
     exp: '15+ Years Experience',
-    bio: 'Pediatric Emergency Physician specializing in critically ill children and trauma. Known for rapid assessment, systematic approach, and calm leadership in high-pressure environments.',
-    tags: ['Pediatric Emergency', 'Critical Care', 'Trauma Management', 'Pediatric Resuscitation'],
+    summary:
+      'Pediatric Emergency Physician specializing in critically ill children and trauma. Known for rapid assessment, systematic approach, and calm leadership in high-pressure environments.',
+    bio: 'Dr. Rahul Vantaku is a dedicated Pediatric Emergency Physician with specialized expertise in managing critically ill children and pediatric trauma. He brings a calm, systematic approach to the most high-pressure clinical environments, ensuring rapid and accurate assessment of every young patient.\n\nHis clinical strengths lie in pediatric resuscitation, critical care transport of children, trauma management, and advanced airway management tailored to pediatric anatomy. Dr. Rahul is known for his child-centered care philosophy — treating each patient with precision and empathy while maintaining clear communication with families during emergencies.\n\nAs part of the REACT air ambulance medical team, Dr. Rahul ensures that pediatric patients receive the highest standard of in-flight critical care, from initial stabilization through safe delivery to definitive care facilities.',
+    certs: [],
+    tags: [
+      'Pediatric Emergency',
+      'Critical Care',
+      'Trauma Management',
+      'Rapid Assessment',
+      'Pediatric Resuscitation',
+      'Advanced Airway (Pediatric)',
+      'Critical Care Transport',
+    ],
   },
   {
     initials: 'ST',
@@ -97,8 +158,19 @@ export const DOCTORS = [
     name: 'Dr. Syed Thameez',
     title: 'Pediatric Emergency & ECMO Specialist',
     exp: '15+ Years Experience',
-    bio: 'Decisive Pediatric Emergency Physician and ECMO Specialist known for managing critically ill children and trauma cases with speed, precision, and calm under pressure.',
-    tags: ['Pediatric ECMO', 'Pediatric Emergency', 'Trauma Resuscitation', 'Critical Care Transport'],
+    summary:
+      'Decisive Pediatric Emergency Physician and ECMO Specialist known for managing critically ill children and trauma cases with speed, precision, and calm under pressure.',
+    bio: "In pediatric emergencies, every second counts. Dr. Syed Thameez is known for his decisive clinical approach to critically ill children and trauma cases, managing emergencies with speed, precision, and responsibility.\n\nHis strength lies in rapid assessment, sound clinical judgment, and timely intervention. Dr. Thameez follows a focused, systematic approach to emergency pediatric care, ensuring that every child receives prompt evaluation and evidence-based treatment.\n\nAs a Pediatric ECMO specialist, he has expertise in managing children with severe heart and lung failure who require advanced life support. His experience with Extracorporeal Membrane Oxygenation (ECMO) enables him to provide highly specialised care for the most critically ill pediatric patients while coordinating seamlessly with multidisciplinary intensive care teams. He is widely trusted for staying calm under pressure while acting swiftly when a child's condition demands it — every child is closely monitored and treated promptly, with every decision driven by clinical evidence and compassionate care.",
+    certs: [],
+    tags: [
+      'Pediatric ECMO',
+      'Pediatric Emergency Medicine',
+      'Trauma Resuscitation',
+      'Advanced Airway (Pediatric)',
+      'Rapid Clinical Assessment',
+      'Multidisciplinary ICU Coordination',
+      'Critical Care Transport',
+    ],
   },
   {
     initials: 'TS',
@@ -106,8 +178,17 @@ export const DOCTORS = [
     name: 'Dr. Tejasai',
     title: 'Emergency Physician',
     exp: '6+ Years Experience',
-    bio: 'Emergency Physician specializing in Emergency Medicine, Critical Care, and Transport Medicine. Expert in rapid decision-making and evidence-based critical care across medical, surgical, and traumatic emergencies in aeromedical settings.',
-    tags: ['ACLS', 'Advanced Airway', 'Mechanical Ventilation', 'Bedside Ultrasound'],
+    summary:
+      'Emergency Physician specializing in Emergency Medicine, Critical Care, and Transport Medicine across medical, surgical, and traumatic emergencies.',
+    bio: 'Dr. Tejasai is an experienced Emergency Physician with more than 6 years of expertise in Emergency Medicine, Critical Care, and Transport Medicine. He has managed a broad spectrum of life-threatening medical, surgical, and traumatic emergencies, with a strong emphasis on rapid decision-making and evidence-based critical care.\n\nHis clinical expertise includes advanced cardiac life support (ACLS), trauma resuscitation, advanced airway management, mechanical ventilation, bedside ultrasound, procedural sedation, shock management, and the safe transport of critically ill patients. Passionate about delivering excellence in emergency care, Dr. Tejasai is committed to ensuring the highest standards of patient safety, clinical excellence, and continuity of care during aeromedical evacuations and inter-facility transfers.',
+    certs: ['ACLS'],
+    tags: [
+      'Advanced Airway',
+      'Mechanical Ventilation',
+      'Bedside Ultrasound',
+      'Trauma Resuscitation',
+      'Shock Management',
+    ],
   },
   {
     initials: 'AK',
@@ -115,8 +196,25 @@ export const DOCTORS = [
     name: 'Dr. Ashok Kumar Surampalli',
     title: 'Emergency Physician',
     exp: '5+ Years Experience',
-    bio: 'Dedicated Emergency Physician with expertise in Emergency Medicine and Critical Care across leading tertiary care centres and aeromedical transport. Experienced in adult and paediatric emergencies, trauma, and critically ill patients in high-acuity settings.',
-    tags: ['Fellowship EM', 'POCUS', 'Advanced Airway & RSI', 'Aero Medical Transport'],
+    summary:
+      'Dedicated Emergency Physician experienced in adult and paediatric emergencies, trauma, and critically ill patients across tertiary centres and aeromedical transport.',
+    bio: 'Dr. Ashok Kumar Surampalli is a dedicated Emergency Physician with over 5 years of experience in Emergency Medicine and Critical Care across leading tertiary care centres and aeromedical transport. He is experienced in the comprehensive assessment, stabilisation, and management of adult and paediatric emergencies, trauma, and critically ill patients in high-acuity settings.\n\nHis clinical expertise spans advanced airway management and rapid sequence intubation (RSI), point-of-care ultrasound (POCUS), mechanical ventilation, trauma resuscitation, procedural sedation, central venous catheter insertion, arterial line cannulation, and advanced cardiac life support. He has extensive experience in aeromedical transport and the inter-facility transfer of critically ill patients, ensuring continuity of care and patient safety throughout every mission.\n\nDr. Ashok is committed to multidisciplinary emergency and critical care coordination, bringing precision, composure, and evidence-based practice to every case — from ground stabilisation to in-flight critical care.',
+    certs: ['MBBS', 'Fellowship EM'],
+    tags: [
+      'Adult & Paediatric Emergency Medicine',
+      'Critical Care Management',
+      'Trauma Resuscitation',
+      'Advanced Airway & RSI',
+      'POCUS',
+      'Procedural Sedation & Analgesia',
+      'Central Line Insertion',
+      'Arterial Line Cannulation',
+      'Mechanical Ventilation',
+      'Advanced Cardiac Resuscitation',
+      'Aero Medical Transport',
+      'Inter-facility Critical Care Transfer',
+      'Multidisciplinary Care Coordination',
+    ],
   },
   {
     initials: 'HK',
@@ -124,8 +222,17 @@ export const DOCTORS = [
     name: 'Dr. Hari Krishna Reddy',
     title: 'Emergency Physician & Former Head of ED',
     exp: '5+ Years Experience',
-    bio: 'Former Team Lead and Head of Emergency Department with expertise in multidisciplinary emergency management across medical, surgical, paediatric, and traumatic cases. Extensive experience in inter-facility critical care transfers and aeromedical evacuations.',
-    tags: ['ACLS', 'POCUS', 'Advanced Airway', 'Critical Care Transport'],
+    summary:
+      'Former Team Lead and Head of Emergency Department experienced in multidisciplinary resuscitation and inter-facility critical care and aeromedical transfers.',
+    bio: 'Dr. Hari Krishna Reddy is an experienced Emergency Physician with over 5 years of expertise in Emergency Medicine, Critical Care, and Transport Medicine. As a former Team Lead and Head of the Emergency Department, he has led multidisciplinary teams in managing a broad spectrum of medical, surgical, pediatric, and traumatic emergencies, with a strong emphasis on rapid decision-making, evidence-based resuscitation, and high-quality patient care.\n\nHis clinical expertise includes advanced cardiac life support (ACLS), trauma resuscitation, advanced airway management, mechanical ventilation, point-of-care ultrasound (POCUS), procedural sedation, shock management, and the stabilization and safe transfer of critically ill patients. He has extensive experience coordinating inter-facility transfers, ensuring seamless continuity of care, and maintaining the highest standards of patient safety during critical care transport.\n\nWith a passion for emergency and retrieval medicine, Dr. Hari Krishna Reddy is committed to clinical excellence, effective team leadership, and delivering safe, timely, and compassionate care during aeromedical evacuations and ground critical care transfers.',
+    certs: ['ACLS'],
+    tags: [
+      'POCUS',
+      'Advanced Airway',
+      'Mechanical Ventilation',
+      'Trauma Resuscitation',
+      'Critical Care Transport',
+    ],
   },
   {
     initials: 'OS',
@@ -133,8 +240,19 @@ export const DOCTORS = [
     name: 'Dr. Om Sagar',
     title: 'Emergency Physician',
     exp: '5+ Years Experience',
-    bio: 'Experienced Emergency Physician with more than 5 years of expertise in Emergency Medicine, Critical Care, and Transport Medicine — managing life-threatening emergencies with rapid decision-making and evidence-based critical care.',
-    tags: ['ACLS', 'Trauma Resuscitation', 'Procedural Sedation', 'Critical Care Transport'],
+    summary:
+      'Experienced Emergency Physician managing life-threatening emergencies with rapid decision-making and evidence-based critical care transport.',
+    bio: 'Dr. Om Sagar is an experienced Emergency Physician with more than 5 years of expertise in Emergency Medicine, Critical Care, and Transport Medicine. He has managed a broad spectrum of life-threatening medical, surgical, and traumatic emergencies, with a strong emphasis on rapid decision-making and evidence-based critical care.\n\nHis clinical expertise includes advanced cardiac life support (ACLS), trauma resuscitation, advanced airway management, mechanical ventilation, bedside ultrasound, procedural sedation, shock management, and the safe transport of critically ill patients. Passionate about delivering excellence in emergency care, Dr. Om Sagar is committed to ensuring the highest standards of patient safety, clinical excellence, and continuity of care during aeromedical evacuations and inter-facility transfers.',
+    certs: ['ACLS'],
+    tags: [
+      'Trauma Resuscitation',
+      'Advanced Airway',
+      'Mechanical Ventilation',
+      'Bedside Ultrasound',
+      'Procedural Sedation',
+      'Shock Management',
+      'Critical Care Transport',
+    ],
   },
   {
     initials: 'KA',
@@ -142,8 +260,21 @@ export const DOCTORS = [
     name: 'Dr. Koppela Aravind Reddy',
     title: 'Emergency & Critical Care Physician',
     exp: '5+ Years Experience',
-    bio: 'Emergency and Critical Care Physician with expertise in rapid assessment, resuscitation, and management of medical, cardiac, trauma, pediatric, and surgical emergencies in high-acuity settings.',
-    tags: ['ACLS', 'RSI', 'POCUS', 'Air & Ground Retrieval'],
+    summary:
+      'Emergency and Critical Care Physician proficient in rapid assessment, resuscitation, RSI, POCUS, and safe air & ground critical care retrieval.',
+    bio: 'Dr. Koppela Aravind Reddy is an Emergency and Critical Care Physician with over 5 years of clinical experience in Emergency Medicine, Critical Care, and the transport of critically ill patients. He has extensive expertise in the rapid assessment, resuscitation, stabilization, and management of medical, cardiac, trauma, pediatric, and surgical emergencies in high-acuity emergency and intensive care settings.\n\nHe is proficient in advanced airway management, rapid sequence intubation (RSI), mechanical ventilation, point-of-care ultrasound (POCUS), Advanced Cardiac Life Support (ACLS), trauma resuscitation, procedural sedation, hemodynamic monitoring, and the management of critically ill patients requiring advanced life support. He is experienced in coordinating and escorting critically ill patients during ground and air ambulance transfers, ensuring safe transport, continuity of critical care, and seamless communication throughout retrieval.\n\nPassionate about emergency retrieval medicine and aeromedical services, Dr. Aravind Reddy is committed to delivering safe, timely, evidence-based, and compassionate care while maintaining the highest standards of patient safety during critical care transport and aeromedical evacuations.',
+    certs: ['ACLS'],
+    tags: [
+      'Advanced Airway Management',
+      'Rapid Sequence Intubation (RSI)',
+      'Mechanical Ventilation',
+      'POCUS',
+      'Trauma Resuscitation',
+      'Procedural Sedation',
+      'Hemodynamic Monitoring',
+      'Critical Care Transport',
+      'Ground & Air Retrieval',
+    ],
   },
 ]
 
@@ -152,8 +283,17 @@ export const LEGAL = {
   photo: 'advisor-rohit.jpg',
   name: 'Isaac Rohit Satyavarapu',
   title: 'Aviation Attorney & Legal Counsel',
-  bio: 'Aviation Attorney based in India specializing in DGCA regulatory compliance, AOC/NSOP establishment, aircraft acquisition & leasing, aviation contracts, and operational risk management for air ambulance operators across India and internationally.',
-  tags: ['DGCA Compliance', 'AOC / NSOP', 'Aviation Law', 'Aircraft Leasing', 'Charter Agreements', 'Operational Risk'],
+  bio: 'Aviation Attorney based in India specializing in aviation law, regulatory compliance, and policy advisory for airlines, business aviation operators, helicopter services, air ambulance operators, aircraft owners, and aviation investors.\n\nHis practice covers DGCA regulatory compliance, AOC/NSOP establishment, aircraft acquisition, financing and leasing, aircraft registration and deregistration, aviation contracts, employment law for flight and ground crew, accident and incident legal support, and operational risk management. He also advises on charter agreements, wet and dry leasing, MRO, airport and ground handling contracts, and the establishment of aviation businesses in India.\n\nWith a strong understanding of Indian and international aviation regulations, Isaac provides practical legal and strategic solutions that help clients operate efficiently while maintaining full regulatory compliance.',
+  certs: ['Aviation Regulatory & Policy', 'Business Aviation Advisor'],
+  tags: [
+    'DGCA Compliance',
+    'AOC / NSOP',
+    'Aircraft Acquisition & Leasing',
+    'Aviation Contracts',
+    'Operational Risk Management',
+    'Charter Agreements',
+    'MRO Contracts',
+  ],
 }
 
 export const HOSPITALS = [

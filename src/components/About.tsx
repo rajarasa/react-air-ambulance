@@ -85,7 +85,16 @@ export default function About({ hidePageLink = false }: { hidePageLink?: boolean
                         <p className="mt-0.5 font-mono text-xs font-medium text-warmgrey">{l.title}</p>
                       </div>
                     </div>
-                    <p className="mt-5 text-sm leading-relaxed text-warmgrey sm:text-base">{l.bio}</p>
+                    <div className="mt-5 space-y-3 text-sm leading-relaxed text-ink/85 sm:text-base">
+                      {l.bio.split('\n\n').map((para, idx) => (
+                        <p key={idx}>{para}</p>
+                      ))}
+                    </div>
+                    {l.quote && (
+                      <blockquote className="mt-5 border-l-2 border-crimson bg-stone/70 p-4 text-sm italic leading-relaxed text-ink">
+                        &ldquo;{l.quote}&rdquo;
+                      </blockquote>
+                    )}
                   </div>
                   <div className="mt-6 flex flex-wrap gap-2 border-t border-ink/10 pt-4">
                     {l.tags.map((t) => (
