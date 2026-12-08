@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import PageBanner from './PageBanner'
 import Doctors from '../components/Doctors'
+import ProfileModal, { type ProfileModalPerson } from '../components/ProfileModal'
 import { LEADERS, LEADERS_QUOTE } from '../data/content'
+import { useRouter } from '../hooks/useRouter'
 import { DepthReveal, Img, SectionHead } from '../components/ui'
 import Contact from '../components/Contact'
 
@@ -9,6 +12,8 @@ const SPECIALTY_FILTERS = ['All Specialists', 'Emergency Medicine', 'Pediatric &
 
 export default function DoctorsPage() {
   const [filter, setFilter] = useState('All Specialists')
+  const [selectedLeader, setSelectedLeader] = useState<ProfileModalPerson | null>(null)
+  const { navigate } = useRouter()
 
   return (
     <>
@@ -25,7 +30,23 @@ export default function DoctorsPage() {
           <div className="max-w-3xl">
             {LEADERS.map((l, i) => (
               <DepthReveal key={l.name} delay={i * 0.08}>
-                <article className="card-light flex h-full flex-col justify-between p-6 sm:p-8">
+                <article
+                  onClick={() =>
+                    setSelectedLeader({
+                      initials: l.initials,
+                      photo: l.photo,
+                      name: l.name,
+                      title: l.title,
+                      badge: l.role,
+                      quote: l.quote,
+                      bio: l.bio,
+                      certs: l.certs,
+                      tags: l.tags,
+                    })
+                  }
+                  data-cursor="PROFILE"
+                  className="card-light group flex h-full cursor-pointer flex-col justify-between p-6 transition hover:border-crimson/50 sm:p-8"
+                >
                   <div>
                     <div className="flex items-start gap-5">
                       <Img
@@ -42,23 +63,29 @@ export default function DoctorsPage() {
                         <p className="mt-0.5 font-mono text-xs font-medium text-warmgrey">{l.title}</p>
                       </div>
                     </div>
-                    <div className="mt-5 space-y-3 text-sm leading-relaxed text-ink/85 sm:text-base">
-                      {l.bio.split('\n\n').map((para, idx) => (
-                        <p key={idx}>{para}</p>
+                    <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-warmgrey sm:text-base">
+                      {l.summary}
+                    </p>
+                  </div>
+                  <div className="mt-6 border-t border-ink/10 pt-4">
+                    <div className="flex flex-wrap gap-2">
+                      {l.certs.map((c) => (
+                        <span
+                          key={c}
+                          className="inline-flex items-center rounded-full border border-emerald-700/20 bg-emerald-50 px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider text-emerald-800"
+                        >
+                          {c}
+                        </span>
+                      ))}
+                      {l.tags.map((t) => (
+                        <span key={t} className="tag-light">
+                          {t}
+                        </span>
                       ))}
                     </div>
-                    {l.quote && (
-                      <blockquote className="mt-5 border-l-2 border-crimson bg-stone/70 p-4 text-sm italic leading-relaxed text-ink">
-                        &ldquo;{l.quote}&rdquo;
-                      </blockquote>
-                    )}
-                  </div>
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-ink/10 pt-4">
-                    {l.tags.map((t) => (
-                      <span key={t} className="tag-light">
-                        {t}
-                      </span>
-                    ))}
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink transition group-hover:text-crimson">
+                      View Full Profile <ArrowUpRight size={13} />
+                    </span>
                   </div>
                 </article>
               </DepthReveal>
@@ -94,6 +121,14 @@ export default function DoctorsPage() {
 
       <Doctors hidePageLink specialtyFilter={filter} />
       <Contact />
+      <ProfileModal
+        person={selectedLeader}
+        onClose={() => setSelectedLeader(null)}
+        onConsult={() => {
+          setSelectedLeader(null)
+          navigate('/contact')
+        }}
+      />
     </>
   )
 }

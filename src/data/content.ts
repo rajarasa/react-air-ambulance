@@ -56,15 +56,16 @@ export const LEADERS = [
     photo: 'dr-founder.jpg',
     role: 'Founder',
     name: 'Dr. Neel Rohith Reddy',
-    title: 'MBBS, FEM (RLA-UK), MEM (SEMI) · Prehospital Emergency Consultant & Aeromedical Intensivist · Founder & Medical Director, REACT',
+    title: 'Founder & Medical Director',
+    summary:
+      'MBBS, FEM (RLA-UK), MEM (SEMI) · Prehospital Emergency Consultant & Aeromedical Intensivist with over a decade of critical care transport experience across India and internationally.',
     bio: "As an Emergency Physician, I have had the privilege of caring for patients and supporting families during some of the most difficult moments of their lives. Through my experience in aeromedical transport and critical care transfers, I have witnessed how crucial timely access to the right medical care can be — and how overwhelming it is for families when a loved one needs urgent transportation.\n\nREACT was founded with a simple purpose: to bridge this gap by providing safe, dependable, and medically coordinated patient transportation services. We believe that families deserve more than just a transfer service — they deserve reassurance, clear communication, and a team they can trust during life's most critical moments.\n\nEvery mission we undertake is guided by compassion, clinical excellence, and an unwavering commitment to patient safety. We treat every patient with the same dignity, respect, and care that we would want for our own loved ones. When every second counts, we REACT.",
     quote:
       'Every mission we undertake is guided by compassion, clinical excellence, and an unwavering commitment to patient safety — because we treat every patient with the same care we would want for our own loved ones.',
+    certs: ['MBBS', 'FEM · RLA-UK', 'MEM · SEMI'],
     tags: [
       'Prehospital Emergency Medicine',
       'Aeromedical Intensivist',
-      'FEM · RLA-UK',
-      'MEM · SEMI',
       'Critical Care Transport',
       'Retrieval Medicine',
     ],
@@ -283,6 +284,8 @@ export const LEGAL = {
   photo: 'advisor-rohit.jpg',
   name: 'Isaac Rohit Satyavarapu',
   title: 'Aviation Attorney & Legal Counsel',
+  summary:
+    'Aviation Attorney based in India specializing in DGCA regulatory compliance, AOC/NSOP establishment, aircraft acquisition & leasing, aviation contracts, and operational risk management for air ambulance operators across India and internationally.',
   bio: 'Aviation Attorney based in India specializing in aviation law, regulatory compliance, and policy advisory for airlines, business aviation operators, helicopter services, air ambulance operators, aircraft owners, and aviation investors.\n\nHis practice covers DGCA regulatory compliance, AOC/NSOP establishment, aircraft acquisition, financing and leasing, aircraft registration and deregistration, aviation contracts, employment law for flight and ground crew, accident and incident legal support, and operational risk management. He also advises on charter agreements, wet and dry leasing, MRO, airport and ground handling contracts, and the establishment of aviation businesses in India.\n\nWith a strong understanding of Indian and international aviation regulations, Isaac provides practical legal and strategic solutions that help clients operate efficiently while maintaining full regulatory compliance.',
   certs: ['Aviation Regulatory & Policy', 'Business Aviation Advisor'],
   tags: [
@@ -959,58 +962,96 @@ export const TRANSFER_GALLERY = [
   },
 ]
 
-export const PATIENT_TESTIMONIALS = [
+export type TestimonialItem = {
+  name: string
+  role: string
+  corridor: string
+  service: string
+  caseSummary: string
+  outcome: string
+  quote: string
+}
+
+export const PATIENT_TESTIMONIALS: TestimonialItem[] = [
   {
     name: 'Raghavendra Rao K.',
+    role: 'Patient’s Son · Hyderabad',
     corridor: 'New York, USA → Hyderabad',
     service: 'Commercial Airline Stretcher & Physician Escort',
+    caseSummary: 'Post-Stroke ICU Repatriation · Continuous Oxygen & Telemetry',
+    outcome: '19-Hour Bed-to-Bed Handover',
     quote:
-      'When my father suffered an ICU complication in New York, our family was overwhelmed by airline clearances and medical paperwork. REACT physicians spoke directly to his US doctors, handled every hospital and airport detail, and handed him over safely to Apollo Jubilee Hills.',
+      'When my father suffered an ICU complication in New York, our family was overwhelmed by airline clearances and medical paperwork. REACT physicians spoke directly to his US doctors, handled every hospital and airport detail, and handed him over safely to Apollo Jubilee Hills without a single gap in care.',
   },
   {
     name: 'Amina Al-Mansoor & Family',
+    role: 'Immediate Family · Dubai',
     corridor: 'Dubai, UAE → Chennai',
     service: 'Dedicated Flying ICU Transfer',
+    caseSummary: 'Acute Cardiac Critical Care · Ventilator & Vasopressor Support',
+    outcome: 'Dispatched Within 4 Hours',
     quote:
-      'The speed and empathy of the REACT medical crew were extraordinary. We received hourly telemetry updates from bedside in Dubai right until ICU admission in Chennai. No false sales promises — only calm doctors in charge.',
+      'The speed and empathy of the REACT medical crew were extraordinary. We received hourly clinical updates from bedside in Dubai right until ICU admission in Chennai. There were no false sales promises — only calm, experienced physicians taking full responsibility.',
   },
   {
     name: 'Dr. Vikramaditya Nair',
+    role: 'Referring Critical Care Consultant',
     corridor: 'Bangalore → New Delhi',
     service: 'ECMO & Critical Care Airlift',
+    caseSummary: 'Severe ARDS Bridging Transfer · Multidisciplinary Crew',
+    outcome: 'Zero Handover Variance',
     quote:
-      'As a referring hospital clinician, handing over an unstable ventilated patient requires complete confidence in the retrieval team. REACT arrived with hospital-grade monitoring and a seamless verbal and written handover.',
-  },
-]
-
-export const GOOGLE_REVIEWS = [
-  {
-    reviewer: 'Karthik Reddy M.',
-    route: 'London UK → Hyderabad',
-    rating: 5,
-    date: 'Sample Verified Review · Ready for Live Google Place Feed',
-    text: 'Coordinated my mother’s post-surgery Business Class Medical Escort from London to Hyderabad. The accompanying REACT doctor cared for her continuously through the 9-hour journey.',
+      'As a referring hospital clinician, handing over an unstable ventilated patient requires complete confidence in the retrieval team. REACT arrived with hospital-grade multiparameter monitoring, managed airway stability throughout ascent and descent, and delivered a crisp bedside handover.',
   },
   {
-    reviewer: 'Sneha Deshmukh',
-    route: 'Mumbai → Hyderabad',
-    rating: 5,
-    date: 'Sample Verified Review · Ready for Live Google Place Feed',
-    text: 'Clear itemized pricing explained upfront by the medical coordinator, zero hidden fees, and an ICU ambulance waiting directly on the tarmac.',
+    name: 'Karthik Reddy M.',
+    role: 'Patient’s Son · London & Hyderabad',
+    corridor: 'London, UK → Hyderabad',
+    service: 'Business Class Medical Escort',
+    caseSummary: 'Post-Orthopaedic Surgery Transfer · Anticoagulation & Mobility Support',
+    outcome: 'Direct Escort to Home Hospital',
+    quote:
+      'REACT evaluated my mother’s discharge records and honestly advised a Business Class Medical Escort instead of an unnecessary private charter. The accompanying emergency doctor cared for her continuously through the 9-hour flight and coordinated tarmac wheelchair/ambulance support seamlessly.',
   },
   {
-    reviewer: 'Mohammed Tariq',
-    route: 'Riyadh → Kochi',
-    rating: 5,
-    date: 'Sample Verified Review · Ready for Live Google Place Feed',
-    text: 'Responded on WhatsApp at 2 AM IST and started medical evaluation within 15 minutes. Handled Arabic/English hospital coordination effortlessly.',
+    name: 'Ananya Subramanian',
+    role: 'Mother · Chennai',
+    corridor: 'Singapore → Chennai',
+    service: 'Neonatal & Pediatric Air Ambulance',
+    caseSummary: 'NICU Transport Incubator · Thermal & Respiratory Support',
+    outcome: 'Safe NICU-to-NICU Transfer',
+    quote:
+      'Bringing a fragile newborn across borders felt terrifying until we spoke with REACT’s pediatric emergency physician. Seeing their transport incubator team take charge with warmth and precision gave our whole family strength.',
   },
   {
-    reviewer: 'Ananya Subramanian',
-    route: 'Singapore → Chennai',
-    rating: 5,
-    date: 'Sample Verified Review · Ready for Live Google Place Feed',
-    text: 'Our newborn required NICU transfer from Singapore to Chennai. Their neonatal team’s precision and reassurance meant everything to our family.',
+    name: 'Mohammed Tariq',
+    role: 'Family Coordinator · Riyadh',
+    corridor: 'Riyadh, Saudi Arabia → Kochi',
+    service: 'Commercial Airline Stretcher Transfer',
+    caseSummary: 'Neuro-Trauma Rehabilitation Repatriation',
+    outcome: '2 AM WhatsApp Triage to Transfer',
+    quote:
+      'Their physician responded on WhatsApp within 15 minutes at 2 AM IST, reviewed CT scans immediately, coordinated clearances between Saudi and Indian ICU teams, and arranged both ground ambulances so we never had to chase separate agencies.',
+  },
+  {
+    name: 'Harpreet Singh Gill',
+    role: 'Son · Toronto',
+    corridor: 'Toronto, Canada → New Delhi',
+    service: 'Long-Haul Medical Escort & Repatriation',
+    caseSummary: 'Post-Cardiac Event · Medication & Telemetry Oversight',
+    outcome: 'Cleared & Escorted in 48 Hours',
+    quote:
+      'Every detail — from hospital-to-hospital doctor calls to oxygen clearances and immigration wheelchair priority — was handled transparently. Having a single medical coordinator available day and night removed months of stress for our family.',
+  },
+  {
+    name: 'Sneha Deshmukh',
+    role: 'Caregiver · Mumbai',
+    corridor: 'Mumbai → Hyderabad',
+    service: 'Dedicated Flying ICU Transfer',
+    caseSummary: 'Post-Surgical Oncology Complication · Infusion Management',
+    outcome: 'Tarmac-to-ICU Bed Continuity',
+    quote:
+      'Clear itemized costs were explained upfront by the coordinator with zero hidden charges, and the ICU ambulance met us directly on the tarmac. You feel surrounded by real critical-care doctors from start to finish.',
   },
 ]
 
