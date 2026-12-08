@@ -96,15 +96,11 @@ export default function Doctors({
                       )}
                     </div>
                   </div>
-                  <div className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink/85">
-                    {d.bio.split('\n\n').map((para, idx) => (
-                      <p key={idx}>{para}</p>
-                    ))}
-                  </div>
+                  <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-warmgrey">{d.summary}</p>
                 </div>
                 <div className="mt-5 border-t border-ink/10 pt-4">
                   <div className="flex flex-wrap gap-1.5">
-                    {d.certs.map((c) => (
+                    {d.certs.slice(0, 3).map((c) => (
                       <span
                         key={c}
                         className="inline-flex items-center rounded-full border border-emerald-700/20 bg-emerald-50 px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider text-emerald-800"
@@ -112,14 +108,14 @@ export default function Doctors({
                         {c}
                       </span>
                     ))}
-                    {d.tags.map((t) => (
+                    {d.tags.slice(0, Math.max(2, 5 - Math.min(3, d.certs.length))).map((t) => (
                       <span key={t} className="tag-light">
                         {t}
                       </span>
                     ))}
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink transition group-hover:text-crimson">
-                    Open Clinical Dossier <ArrowUpRight size={13} />
+                    View Full Profile <ArrowUpRight size={13} />
                   </span>
                 </div>
               </TiltCard>
