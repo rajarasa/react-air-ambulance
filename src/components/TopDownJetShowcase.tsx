@@ -19,10 +19,10 @@ import { MagneticWrap, TelemetryPulse } from './ui'
 gsap.registerPlugin(ScrollTrigger)
 
 const CORRIDOR_PASSES = [
-  { id: 'del', from: 'HYD', to: 'DEL', route: 'Hyderabad → New Delhi', duration: '02h 10m', aircraft: 'King Air B200', crew: 'Flight Physician + ICU Nurse' },
-  { id: 'dxb', from: 'HYD', to: 'DXB', route: 'Hyderabad → Dubai', duration: '03h 45m', aircraft: 'Learjet 45', crew: 'Intensivist + Paramedic' },
-  { id: 'lhr', from: 'BOM', to: 'LHR', route: 'Mumbai → London Heathrow', duration: '09h 15m', aircraft: 'Gulfstream', crew: 'Full ICU + ECMO Ready' },
-  { id: 'sin', from: 'MAA', to: 'SIN', route: 'Chennai → Singapore', duration: '04h 05m', aircraft: 'Hawker', crew: 'Pediatric / Cardiac ICU' },
+  { id: 'jfk', from: 'JFK', to: 'HYD', route: 'New York → Hyderabad', duration: '15h 30m', aircraft: 'Transcontinental ICU', crew: 'Two-Physician ICU + Stretcher' },
+  { id: 'dxb', from: 'DXB', to: 'DEL', route: 'Dubai → New Delhi', duration: '03h 30m', aircraft: 'Medium-Range Jet ICU', crew: 'Intensivist + Critical Care Nurse' },
+  { id: 'lhr', from: 'LHR', to: 'BOM', route: 'London → Mumbai', duration: '09h 10m', aircraft: 'Extended-Range Cabin ICU', crew: 'Full ICU + ECMO Ready' },
+  { id: 'del', from: 'BLR', to: 'DEL', route: 'Bangalore → New Delhi', duration: '02h 35m', aircraft: 'Regional ICU Configuration', crew: 'Emergency Physician + Paramedic' },
 ]
 
 export default function TopDownJetShowcase() {
@@ -240,7 +240,7 @@ export default function TopDownJetShowcase() {
                       data-cursor="EXPLORE"
                       className="btn-crimson"
                     >
-                      Request {active.name} <ArrowRight size={14} />
+                      Request Medical Guidance <ArrowRight size={14} />
                     </button>
                   </MagneticWrap>
                   <button
@@ -248,7 +248,7 @@ export default function TopDownJetShowcase() {
                     data-cursor="VIEW"
                     className="btn-outline-light"
                   >
-                    Compare Full Fleet
+                    Compare ICU Configurations
                   </button>
                 </div>
               </div>
@@ -322,7 +322,7 @@ export default function TopDownJetShowcase() {
                     <div className="mt-0.5 font-bold text-crimson">{activePass.duration}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase text-silver">Aircraft</div>
+                    <div className="text-[10px] uppercase text-silver">ICU Capability</div>
                     <div className="mt-0.5 font-bold text-white">{activePass.aircraft}</div>
                   </div>
                   <div>
@@ -335,7 +335,7 @@ export default function TopDownJetShowcase() {
 
             <div className="mt-5 flex flex-wrap gap-3">
               <button onClick={() => navigate('/contact')} data-cursor="EXPLORE" className="btn-crimson w-full">
-                Activate This Flight Corridor <ArrowRight size={14} />
+                Coordinate This Medical Transfer <ArrowRight size={14} />
               </button>
             </div>
           </div>

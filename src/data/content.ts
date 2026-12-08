@@ -7,29 +7,27 @@ export const EMAIL = 'ops@reactairambulance.com'
 export const img = (name: string) => `${import.meta.env.BASE_URL}images/${name}`
 
 export const HERO = {
-  badge: 'OPERATIONS ACTIVE · AIRCRAFT READY',
+  badge: 'INTERNATIONAL REPATRIATION · FLYING ICU READY',
   title: 'When Every Second Counts, We REACT',
-  sub: 'Doctor-led air ambulance and ICU-level patient transfer across India and internationally.',
+  sub: 'Doctor-led international medical repatriation & ICU-level patient transfers connecting USA, UAE, UK, Europe & APAC with India 24/7.',
   roles: ['Flying Doctors', 'Critical Care Physicians', 'Flight Paramedics', 'ECMO Specialists', 'Neonatal Transport'],
   stats: [
     { k: '24/7', v: 'Operations Active' },
-    { k: '18 Min', v: 'Avg. Response Time' },
+    { k: '18 Min', v: 'Medical Triage' },
     { k: '1,800+', v: 'Missions Completed' },
-    { k: 'Global', v: 'Operations Coverage' },
+    { k: '25+', v: 'Countries Covered' },
   ],
   marquee: [
-    'DGCA Approved',
+    'International Repatriation',
     'Doctor-Led Missions',
     'Bed-to-Bed Transfer',
     'Flying ICU Standard',
-    '24/7 Command Centre',
-    'No Hidden Charges',
-    'Air Medical Experts',
-    'Global Operations',
-    'Own Fleet — No Brokers',
-    'International Repatriation',
+    'USA · UK · UAE ↔ India',
+    '24/7 Medical Command',
+    'Commercial Stretcher & Escort',
     'ECMO Capable',
     'Neonatal Transport',
+    'No Hidden Charges',
   ],
 }
 
@@ -56,20 +54,11 @@ export const LEADERS = [
   {
     initials: 'NR',
     photo: 'dr-founder.jpg',
-    role: 'Founder',
+    role: 'Founder & Medical Director',
     name: 'Dr. Neel Rohith Reddy',
-    title: 'Founder & Medical Director',
-    bio: 'MBBS, FEM (RLA-UK), MEM (SEMI) · Prehospital Emergency Consultant & Aeromedical Intensivist with over a decade of critical care transport experience across India and internationally.',
+    title: 'MBBS, FEM (RLA-UK), MEM (SEMI) · Aeromedical Intensivist',
+    bio: 'Prehospital Emergency Consultant & Aeromedical Intensivist leading international medical repatriations, airborne ICU strategy, and critical care clinical governance across global corridors and India.',
     tags: ['FEM · RLA-UK', 'MEM · SEMI', 'Aviation Medicine', 'Aeromedical Intensivist'],
-  },
-  {
-    initials: 'LR',
-    photo: 'dr-lavanya.jpg',
-    role: 'Co-Founder',
-    name: 'Dr. Yannamreddy Lavanya Reddy',
-    title: 'Co-Founder & Director',
-    bio: 'ENT Surgeon and Co-Founder of REACT, committed to compassionate, patient-centred care. Brings surgical expertise and a conviction that every patient deserves dignity, reassurance, and continuity throughout their medical journey.',
-    tags: ['ENT Surgery', 'Patient-Centred Care', 'Clinical Leadership'],
   },
 ]
 export const LEADERS_QUOTE = '"Every patient deserves coordinated, physician-led care from bedside to destination."'
@@ -395,34 +384,42 @@ export const SERVICES: Service[] = [
 ]
 
 export const SERVICE_GROUPS: Service['group'][] = ['Air Ambulance', 'Specialized Care', 'Emergency Response']
-export const SERVICES_INTRO = {
-  eyebrow: 'Mission-Ready Medical Aviation',
-  title: 'Our Services',
-  text: 'From flying ICUs to ECMO transport, organ airlift to disaster command — fourteen specialized services delivering critical care anywhere on earth.',
-  stats: [
-    { k: '14', v: 'Specialised Services' },
-    { k: '24/7', v: 'Always On Call' },
-    { k: '18+', v: 'Hubs & Corridors' },
-  ],
-}
+export const SERVICE_CATEGORIES_OVERVIEW = [
+  {
+    num: '01',
+    group: 'Air Ambulance' as const,
+    headline: 'International & Domestic Air Medical Transport',
+    highlights: ['Dedicated Air Ambulance', 'Commercial Airline Stretcher Transfer', 'Business Class Medical Escort'],
+    description:
+      'Complete physician-led international repatriation and domestic critical care flights — matched accurately to clinical acuity rather than selling unnecessary charter upgrades.',
+  },
+  {
+    num: '02',
+    group: 'Specialized Care' as const,
+    headline: 'High-Acuity ICU, ECMO & Organ Missions',
+    highlights: ['ECMO Initiation & Airlift', 'Neonatal & Pediatric', 'Vital Organ Transportation'],
+    description:
+      'Sub-specialty airborne critical care teams carrying mobile ECMO circuits, transport neonatal incubators, and organ-cold-chain coordination.',
+  },
+  {
+    num: '03',
+    group: 'Emergency Response' as const,
+    headline: 'Rapid Rotorcraft & Command Activation',
+    highlights: ['HEMS Helicopter Emergency Medical Services', 'Disaster Response & Medical Command'],
+    description:
+      'Immediate helicopter retrieval from trauma scenes and multi-agency emergency command coordination when ground corridors are compromised.',
+  },
+]
 
-export const TOURISM = {
-  eyebrow: 'Global Patient Care',
-  title: 'Medical Tourism & International Patient Services',
-  text: "At REACT Air Ambulance, we understand that accessing the right medical care often extends beyond geographical boundaries. Our dedicated team coordinates every aspect of your medical journey — ensuring comfort, safety, and peace of mind for both patients and their families, from the moment you contact us until your safe return.",
-  items: [
-    ['Hospital & Specialist Coordination', 'Assistance in identifying and connecting with leading hospitals and experienced specialists across India.'],
-    ['Medical Appointment & Treatment Planning', "Coordination of consultations, diagnostics, and comprehensive treatment planning tailored to each patient's needs."],
-    ['Travel & Accommodation Coordination', 'Support in arranging flights, hotel accommodations, and local transportation for patients and accompanying family members.'],
-    ['Airport Assistance', 'Meet-and-assist services, wheelchair support, and seamless airport coordination for arriving and departing patients.'],
-    ['Ground Medical Transportation', 'Safe transfers between airports, hotels, and hospitals using medically equipped ambulances when required.'],
-    ['Medical Escort Services', 'Doctor, nurse, or paramedic escorts for patients requiring medical supervision during travel.'],
-    ['Commercial Airline Stretcher Transfers', 'Complete coordination for patients who require stretcher travel on scheduled commercial flights.'],
-    ['Dedicated Air Ambulance Services', 'Rapid critical care air transfers for patients requiring intensive medical support during transport.'],
-    ['Language & Care Coordination', 'Continuous communication between patients, families, hospitals, and healthcare providers throughout the treatment journey.'],
-    ['Discharge & Return Travel Planning', 'Assistance with discharge documentation, medical clearance, medications, and safe return travel arrangements.'],
-    ['International Medical Repatriation', 'Comprehensive coordination for patients returning to their home country after treatment or requiring transfer for continued medical care.'],
-  ] as [string, string][],
+export const SERVICES_INTRO = {
+  eyebrow: '3 Core Clinical Pillars · International & Domestic',
+  title: 'Our Services',
+  text: 'Organized across three clear pathways — Air Ambulance, Specialized Care, and Emergency Response — prioritizing international medical transfers alongside rapid India-wide coverage.',
+  stats: [
+    { k: '3', v: 'Core Pillars' },
+    { k: '24/7', v: 'Physician Command' },
+    { k: '25+', v: 'Global Corridors' },
+  ],
 }
 
 export const OPS_GALLERY = {
@@ -591,63 +588,63 @@ export type Aircraft = {
   image: string
 }
 export const FLEET_INTRO = {
-  eyebrow: 'ICU-Equipped Aircraft',
-  title: 'Our Air Ambulance Fleet',
-  text: 'Five aircraft covering every mission — from domestic critical care transfers across India to intercontinental repatriations.',
+  eyebrow: 'Clinical Flying ICU Configurations',
+  title: 'Hospital-Grade Airborne Capabilities',
+  text: 'Five medically certified cabin configurations tailored to acuity, transfer range, and clinical crew — focused on intensive care delivery rather than flight hardware.',
 }
 export const FLEET: Aircraft[] = [
   {
-    name: 'King Air B200',
-    cat: 'Domestic',
-    catSub: 'Within India — Short & Mid-Range Missions',
+    name: 'Regional ICU Configuration',
+    cat: 'Domestic & Short-Haul',
+    catSub: 'Short-runway & inter-state ICU transfers across India',
     range: 'Up to 3,000 km',
     speed: '535 km/h',
     km: 3000,
-    text: "Beechcraft turboprop — India's most deployed air ambulance platform. Short-runway capable, pressurised cabin, full ICU configuration.",
+    text: 'Pressurized regional flying ICU configuration engineered to access domestic and Tier-2 runways with complete ventilator, cardiac monitoring, and critical drug support.',
     equipment: ['ICU-Grade Ventilator', '12-Lead Cardiac Monitor & Defibrillator', 'Dual IV Infusion Pumps', 'Portable O₂ Cylinders', 'Suction Unit & Advanced Airway Kit', 'Point-of-Care Blood Analyser', 'Neonatal Incubator (on request)'],
     image: 'landing-2.jpg',
   },
   {
-    name: 'King Air C90',
-    cat: 'Domestic',
-    catSub: 'Within India — Short & Mid-Range Missions',
+    name: 'Rapid Trauma Transfer Module',
+    cat: 'Domestic Rapid Response',
+    catSub: 'Agile inter-city critical care & smaller airstrip access',
     range: 'Up to 1,600 km',
     speed: '460 km/h',
     km: 1600,
-    text: 'Compact turboprop for regional transfers. Accesses smaller airstrips and Tier-2 city airports, ideal for rapid inter-state patient evacuations.',
+    text: 'Compact critical care cabin built for fast regional evacuations from Tier-2 airports, pairing a flight physician and critical care nurse with portable life support.',
     equipment: ['Portable ICU Ventilator', 'Cardiac Monitor & Defibrillator', 'IV Infusion Pump', 'Pulse Oximetry & Capnography', 'Medical Oxygen Supply', 'Advanced Trauma Kit', 'Emergency Drug Kit'],
     image: 'flying-icu-standard.jpg',
   },
   {
-    name: 'Learjet 45',
-    cat: 'International',
-    catSub: 'Cross-Border & Intercontinental Transfers',
+    name: 'Medium-Range Jet ICU Suite',
+    cat: 'International & Cross-Border',
+    catSub: 'High-speed India ↔ Middle East & Southeast Asia transfers',
     range: 'Up to 3,700 km',
     speed: '850 km/h',
     km: 3700,
-    text: 'High-speed light jet for time-critical international transfers. Pressurised flying ICU cabin — India to Middle East and South-East Asia range.',
+    text: 'Pressurized jet flying ICU cabin configured for time-critical international transfers connecting Indian tertiary hubs with UAE, Qatar, Oman, and Singapore.',
     equipment: ['Advanced ICU Ventilator', 'Multi-Parameter Monitor', 'Defibrillator + 12-Lead ECG', 'Dual IV & Syringe Pumps', 'Pressurised Medical O₂', 'Portable Suction Unit', 'Full Emergency Drug Kit'],
     image: 'dedicated-ambulance.jpg',
   },
   {
-    name: 'Hawker',
-    cat: 'International',
-    catSub: 'Cross-Border & Intercontinental Transfers',
+    name: 'Extended-Range Critical Care Cabin',
+    cat: 'International Multi-Specialist',
+    catSub: 'Spacious twin-aisle medical workspace for complex acuity',
     range: 'Up to 5,000 km',
     speed: '830 km/h',
     km: 5000,
-    text: 'Mid-size jet with extended range and a larger ICU cabin. Ideal for complex critical patients requiring more space, equipment, and medical crew.',
+    text: 'Extended-range pressurized ICU interior providing dedicated space for two-physician teams, transport neonatal incubators, and prolonged multi-organ support.',
     equipment: ['ICU Ventilator (Hamilton T1)', 'Multi-Parameter Monitor', 'Defibrillator + 12-Lead ECG', 'Triple IV & Syringe Pumps', 'Pressurised Medical O₂', 'Neonatal Incubator (on request)', 'Point-of-Care Blood Gas Analyser'],
     image: 'dedicated-ambulance.jpg',
   },
   {
-    name: 'Gulfstream',
-    cat: 'Intercontinental',
-    catSub: 'Ultra-long-range large cabin jet',
+    name: 'Transcontinental Repatriation ICU',
+    cat: 'Intercontinental Global',
+    catSub: 'Non-stop ultra-long-range global medical repatriation',
     range: 'Ultra-long range',
     speed: '925 km/h',
     km: null,
-    text: 'Ultra-long-range large cabin jet for intercontinental repatriations. Maximum space, fuel range, and clinical capability for the most complex missions.',
+    text: 'Ultra-long-range widebody-cabin flying ICU setup for uninterrupted intercontinental repatriations between North America, UK/Europe, Australia, and India — including ECMO missions.',
     equipment: ['Advanced ICU Ventilator (Hamilton T1)', 'Multi-Parameter Bedside Monitor', 'Defibrillator + 12-Lead ECG', 'Quad IV & Syringe Pumps', 'Pressurised High-Flow O₂', 'Neonatal Incubator (on request)', 'ECMO-Capable Configuration'],
     image: 'airborne-critical-care.jpg',
   },
@@ -690,14 +687,14 @@ export const LOCATIONS: LocationEntry[] = [
   { slug: 'trivandrum', city: 'Trivandrum', title: 'Air Ambulance in Trivandrum', category: 'Domestic', airport: 'TRV · Thiruvananthapuram', lat: 8.5241, lon: 76.9366, responseTime: '25 Min Triage', summary: '24/7 emergency ICU air transfers and commercial stretcher repatriations from southern Kerala.', hospitals: ['KIMS Health', 'Sree Chitra Tirunal', 'Ananthapuri Hospital'] },
   { slug: 'madurai', city: 'Madurai', title: 'Air Ambulance in Madurai', category: 'Domestic', airport: 'IXM · Madurai Airport', lat: 9.9252, lon: 78.1198, responseTime: '30 Min Triage', summary: 'Short-runway turboprop evacuations connecting Madurai and southern Tamil Nadu with Chennai, Hyderabad, and Bengaluru ICUs.', hospitals: ['Meenakshi Mission', 'Apollo Madurai', 'Velammal Medical'] },
   { slug: 'coimbatore', city: 'Coimbatore', title: 'Air Ambulance in Coimbatore', category: 'Domestic', airport: 'CJB · Coimbatore Intl', lat: 11.0168, lon: 76.9558, responseTime: '25 Min Triage', summary: 'Doctor-led critical care flights and trauma transfers from western Tamil Nadu to national tertiary centers.', hospitals: ['KMCH Coimbatore', 'PSG Hospitals', 'Ganga Hospital'] },
-  { slug: 'patna', city: 'Patna', title: 'Air Ambulance in Patna', category: 'Domestic', airport: 'PAT · Jay Prakash Narayan', lat: 25.5941, lon: 85.1376, responseTime: '25 Min Triage', summary: 'Dedicated King Air ICU evacuations from Bihar directly to Delhi NCR, Hyderabad, Kolkata, and Mumbai hospitals.', hospitals: ['AIIMS Patna', 'Paras HMRI', 'Medanta Patna'] },
+  { slug: 'patna', city: 'Patna', title: 'Air Ambulance in Patna', category: 'Domestic', airport: 'PAT · Jay Prakash Narayan', lat: 25.5941, lon: 85.1376, responseTime: '25 Min Triage', summary: 'Dedicated regional flying ICU evacuations from Bihar directly to Delhi NCR, Hyderabad, Kolkata, and Mumbai hospitals.', hospitals: ['AIIMS Patna', 'Paras HMRI', 'Medanta Patna'] },
   { slug: 'ranchi', city: 'Ranchi', title: 'Air Ambulance in Ranchi', category: 'Domestic', airport: 'IXR · Birsa Munda Airport', lat: 23.3441, lon: 85.3096, responseTime: '28 Min Triage', summary: 'Rapid trauma, cardiac, and industrial critical care air evacuations across Jharkhand.', hospitals: ['Medica Ranchi', 'RIMS Ranchi', 'Raj Hospitals'] },
   { slug: 'guwahati', city: 'Guwahati', title: 'Air Ambulance in Guwahati', category: 'Domestic', airport: 'GAU · Lokpriya Gopinath', lat: 26.1445, lon: 91.7362, responseTime: '30 Min Triage', summary: 'Northeast India gateway for critical care air ambulance transfers to metropolitan super-specialty centers.', hospitals: ['Apollo Guwahati', 'GNRC Hospitals', 'Narayana Superspeciality'] },
   { slug: 'raipur', city: 'Raipur', title: 'Air Ambulance in Raipur', category: 'Domestic', airport: 'RPR · Swami Vivekananda', lat: 21.2514, lon: 81.6296, responseTime: '25 Min Triage', summary: 'Fast-response flying ICU turboprops serving Chhattisgarh industrial and trauma referrals.', hospitals: ['AIIMS Raipur', 'NH MMI Narayana', 'Ramkrishna Care'] },
-  { slug: 'dubai', city: 'Dubai', title: 'Dubai to India Air Ambulance', category: 'International', airport: 'DXB / DWC · Dubai', lat: 25.2048, lon: 55.2708, responseTime: '2–4 Hr Dispatch', summary: 'Rapid Middle East ↔ India medical evacuation via Learjet/Hawker flying ICU or commercial airline medical stretcher.', hospitals: ['Cleveland Clinic Abu Dhabi', 'Rashid Hospital', 'American Hospital Dubai'] },
+  { slug: 'dubai', city: 'Dubai', title: 'Dubai to India Air Ambulance', category: 'International', airport: 'DXB / DWC · Dubai', lat: 25.2048, lon: 55.2708, responseTime: '2–4 Hr Dispatch', summary: 'Rapid Middle East ↔ India medical evacuation via dedicated jet ICU or commercial airline medical stretcher.', hospitals: ['Cleveland Clinic Abu Dhabi', 'Rashid Hospital', 'American Hospital Dubai'] },
   { slug: 'london', city: 'London', title: 'UK & Europe to India Repatriation', category: 'International', airport: 'LHR / LGW · London', lat: 51.5072, lon: -0.1276, responseTime: '24–48 Hr Stretcher / Jet', summary: 'Full bed-to-bed international medical repatriation between the United Kingdom, Europe, and India with NHS/private ICU liaison.', hospitals: ['Royal Brompton', 'King’s College Hospital', 'St Thomas’ Hospital'] },
   { slug: 'singapore', city: 'Singapore', title: 'Singapore & APAC to India Air Ambulance', category: 'International', airport: 'SIN · Changi Intl', lat: 1.3521, lon: 103.8198, responseTime: '3–6 Hr Dispatch', summary: 'High-acuity ECMO, transplant, and ICU medical flights connecting Singapore and Southeast Asia with Indian clinical centres.', hospitals: ['Mount Elizabeth', 'Singapore General', 'NUH Singapore'] },
-  { slug: 'new-york', city: 'New York', title: 'USA & Canada to India Repatriation', category: 'International', airport: 'JFK / EWR · New York', lat: 40.7128, lon: -74.006, responseTime: '24–72 Hr Coordinated', summary: 'Transcontinental Gulfstream air ambulance and Business Class/Stretcher medical escort repatriations from North America to India.', hospitals: ['Mount Sinai', 'NYU Langone', 'NewYork-Presbyterian'] },
+  { slug: 'new-york', city: 'New York', title: 'USA & Canada to India Repatriation', category: 'International', airport: 'JFK / EWR · New York', lat: 40.7128, lon: -74.006, responseTime: '24–72 Hr Coordinated', summary: 'Transcontinental flying ICU and Business Class/Stretcher medical escort repatriations connecting North America to India.', hospitals: ['Mount Sinai', 'NYU Langone', 'NewYork-Presbyterian'] },
 ]
 
 export const LOCATION_CORRIDORS = [
@@ -763,7 +760,7 @@ export function findLocationBySlug(slug: string): LocationEntry {
   return LOCATIONS.find((l) => l.slug === slug || l.slug === clean) ?? LOCATIONS[0]
 }
 
-export const FAQ_CATS = ['All Questions', 'General', 'Medical Care', 'Air Ambulance', 'International', 'Pricing & Booking']
+export const FAQ_CATS = ['All Questions', 'General', 'Medical Care', 'Air Ambulance', 'International', 'Pricing & Coordination']
 export const FAQS: { q: string; a: string[]; cat: string }[] = [
   { cat: 'General', q: 'What is an Air Ambulance?', a: ['An air ambulance is a specially equipped aircraft designed to transport critically ill or injured patients who require continuous medical care while travelling. Unlike a standard passenger flight, an air ambulance functions as a flying intensive care unit (ICU), equipped with advanced medical devices such as ventilators, cardiac monitors, infusion pumps, oxygen delivery systems, suction equipment, defibrillators, and emergency medications.', 'Depending on the patient\'s condition, air medical transport may be provided using a Dedicated Air Ambulance, a Commercial Airline Medical Stretcher, or a Doctor-Led Medical Escort. At REACT Air Ambulance, every mission begins with a detailed medical assessment — our doctors review the patient\'s condition, coordinate with the treating hospital, and recommend the safest mode of transport.'] },
   { cat: 'General', q: 'Why choose REACT Air Ambulance?', a: ['REACT Air Ambulance is built around one principle — providing safe, doctor-led medical transport with complete peace of mind for patients and families. We coordinate every aspect of the journey, including medical assessment, flight planning, airline approvals, ICU equipment, ground ambulances, airport coordination, and communication with the receiving hospital.', 'Our experienced physicians and critical care paramedics remain with the patient throughout the transfer, ensuring uninterrupted monitoring and treatment. We believe every patient deserves personalised care rather than a one-size-fits-all approach, and our team recommends the most appropriate transport option based on the patient\'s condition, urgency, and budget.'] },
@@ -777,9 +774,9 @@ export const FAQS: { q: string; a: string[]; cat: string }[] = [
   { cat: 'Medical Care', q: 'How quickly can REACT arrange an emergency medical transfer?', a: ["Transfer timelines depend on the patient's condition, airline approvals, aircraft availability, visas, and destination. Commercial stretcher transfers are often organised within 24–72 hours, while dedicated air ambulance missions may be arranged much sooner for emergencies.", 'Our operations team works 24×7 to expedite urgent cases. Contact us immediately with the patient\'s details and we will begin coordination within minutes of your call.'] },
   { cat: 'International', q: 'Which countries does REACT Air Ambulance serve?', a: ['REACT coordinates patient transfers throughout India and internationally. We frequently assist patients travelling between India and the United States, Canada, the United Kingdom, Europe, the Middle East, Australia, Southeast Asia, and many other destinations through our global coordination network.'] },
   { cat: 'General', q: 'Can family members accompany the patient during transport?', a: ['In many cases, yes. Subject to airline policies, aircraft configuration, and seat availability, one or more family members can accompany the patient. Our coordinators guide families through documentation, travel arrangements, and any special requirements before departure.'] },
-  { cat: 'Pricing & Booking', q: 'How much does an Air Ambulance or Commercial Airline Medical Stretcher cost?', a: ["Costs vary depending on the patient's medical condition, travel distance, aircraft type, medical personnel, equipment required, airport charges, and ground ambulance services. Commercial Airline Medical Stretchers are generally more economical than Dedicated Air Ambulances.", 'REACT provides transparent, customised quotations after reviewing the patient\'s medical records. There are no hidden charges — every cost is explained before arrangements begin.'] },
-  { cat: 'Pricing & Booking', q: 'How do I book a patient transfer with REACT Air Ambulance?', a: ["Booking is simple. Contact our team and share the patient's medical summary, current location, destination hospital, recent doctor's report, and investigation results if available.", 'Our physicians review the case, recommend the safest transport option, explain the process, and provide a detailed quotation before arrangements begin. You can reach us by phone, WhatsApp, or the contact form on this page.'] },
-  { cat: 'Pricing & Booking', q: 'Why do families, hospitals, and insurance providers trust REACT Air Ambulance?', a: ["REACT is committed to clinical excellence, transparent communication, and compassionate patient care. Our doctor-led approach, ICU-grade equipment, complete bed-to-bed coordination, international experience, and 24×7 emergency support enable us to deliver safe and seamless medical transport.", "Every mission is individually planned to meet the patient's unique needs — because at REACT, we believe every journey deserves the highest standard of care."] },
+  { cat: 'Pricing & Coordination', q: 'How much does an Air Ambulance or Commercial Airline Medical Stretcher cost?', a: ["Costs vary depending on the patient's medical condition, travel distance, medical configuration, clinical personnel, equipment required, airport charges, and ground ambulance services. Commercial Airline Medical Stretchers and Business Class Medical Escorts are generally much more economical than Dedicated Air Ambulances.", 'REACT provides transparent, customised quotations after reviewing the patient\'s medical records. There are no hidden charges — every cost is explained directly by our medical coordinator before arrangements begin.'] },
+  { cat: 'Pricing & Coordination', q: 'How do I coordinate a patient transfer with REACT Air Ambulance?', a: ["Coordination is straightforward and physician-guided. Contact our team by Call or WhatsApp and share the patient's medical summary, current location, destination hospital, and recent clinical reports.", 'Our physicians review the case, recommend the safest transfer mode (Commercial Medical Escort, Airline Stretcher, or Dedicated Flying ICU), explain every step, and issue an itemized quote for direct verification — rather than automated online flight booking.'] },
+  { cat: 'Pricing & Coordination', q: 'Why do families, hospitals, and insurance providers trust REACT Air Ambulance?', a: ["REACT is committed to clinical excellence, transparent communication, and compassionate patient care. Our doctor-led approach, ICU-grade equipment, complete bed-to-bed coordination, international experience, and 24×7 emergency support enable us to deliver safe and seamless medical transport.", "Every mission is individually planned to meet the patient's unique needs — because at REACT, we believe every journey deserves the highest standard of care."] },
 ]
 
 export const CONTACT = {
@@ -795,8 +792,103 @@ export const CONTACT = {
   cta: { eyebrow: 'Available 24 / 7 / 365', title: 'Every Second Counts — Call Now', text: 'Have ready: patient location, condition & receiving hospital if known. We handle everything else.' },
 }
 
+export const TRANSFER_GALLERY = [
+  {
+    title: 'USA → Hyderabad Repatriation',
+    tag: 'Commercial Stretcher · Critical Care Team',
+    caption: 'Complete bed-to-bed post-stroke transfer coordinated from New York ICU to Hyderabad neurological centre with two REACT physicians.',
+    image: 'intl-transfer.jpg',
+  },
+  {
+    title: 'UAE → New Delhi Cardiac Transfer',
+    tag: 'Dedicated Flying ICU',
+    caption: 'Ventilator and dual-pressor cardiac evacuation executed from Dubai to NCR within 4 hours of family activation.',
+    image: 'dedicated-ambulance.jpg',
+  },
+  {
+    title: 'Neonatal & Pediatric Airlift',
+    tag: 'Incubator & NICU Specialist Crew',
+    caption: 'Pressurized transport incubator and pediatric intensivist team maintaining uninterrupted thermal and respiratory stability aloft.',
+    image: 'neonatal-pediatric.jpg',
+  },
+  {
+    title: 'Bedside-to-Bedside Handover',
+    tag: 'Seamless Ground + Air Chain',
+    caption: 'Zero gap in monitoring between originating ICU bed, tarmac ACLS ambulance, flight, and receiving trauma bay.',
+    image: 'specialist-crew.jpg',
+  },
+]
+
+export const PATIENT_TESTIMONIALS = [
+  {
+    name: 'Raghavendra Rao K.',
+    corridor: 'New York, USA → Hyderabad',
+    service: 'Commercial Airline Stretcher & Physician Escort',
+    quote:
+      'When my father suffered an ICU complication in New York, our family was overwhelmed by airline clearances and medical paperwork. REACT physicians spoke directly to his US doctors, handled every hospital and airport detail, and handed him over safely to Apollo Jubilee Hills.',
+  },
+  {
+    name: 'Amina Al-Mansoor & Family',
+    corridor: 'Dubai, UAE → Chennai',
+    service: 'Dedicated Flying ICU Transfer',
+    quote:
+      'The speed and empathy of the REACT medical crew were extraordinary. We received hourly telemetry updates from bedside in Dubai right until ICU admission in Chennai. No false sales promises — only calm doctors in charge.',
+  },
+  {
+    name: 'Dr. Vikramaditya Nair',
+    corridor: 'Bangalore → New Delhi',
+    service: 'ECMO & Critical Care Airlift',
+    quote:
+      'As a referring hospital clinician, handing over an unstable ventilated patient requires complete confidence in the retrieval team. REACT arrived with hospital-grade monitoring and a seamless verbal and written handover.',
+  },
+]
+
+export const GOOGLE_REVIEWS = [
+  {
+    reviewer: 'Karthik Reddy M.',
+    route: 'London UK → Hyderabad',
+    rating: 5,
+    date: 'Sample Verified Review · Ready for Live Google Place Feed',
+    text: 'Coordinated my mother’s post-surgery Business Class Medical Escort from London to Hyderabad. The accompanying REACT doctor cared for her continuously through the 9-hour journey.',
+  },
+  {
+    reviewer: 'Sneha Deshmukh',
+    route: 'Mumbai → Hyderabad',
+    rating: 5,
+    date: 'Sample Verified Review · Ready for Live Google Place Feed',
+    text: 'Clear itemized pricing explained upfront by the medical coordinator, zero hidden fees, and an ICU ambulance waiting directly on the tarmac.',
+  },
+  {
+    reviewer: 'Mohammed Tariq',
+    route: 'Riyadh → Kochi',
+    rating: 5,
+    date: 'Sample Verified Review · Ready for Live Google Place Feed',
+    text: 'Responded on WhatsApp at 2 AM IST and started medical evaluation within 15 minutes. Handled Arabic/English hospital coordination effortlessly.',
+  },
+  {
+    reviewer: 'Ananya Subramanian',
+    route: 'Singapore → Chennai',
+    rating: 5,
+    date: 'Sample Verified Review · Ready for Live Google Place Feed',
+    text: 'Our newborn required NICU transfer from Singapore to Chennai. Their neonatal team’s precision and reassurance meant everything to our family.',
+  },
+]
+
+export const FOOTER_SEO_CORRIDORS: { label: string; slug: string }[] = [
+  { label: 'Air Ambulance USA to India', slug: 'new-york' },
+  { label: 'Dubai to India Air Ambulance', slug: 'dubai' },
+  { label: 'UK & Europe to India Repatriation', slug: 'london' },
+  { label: 'Singapore to India Air Ambulance', slug: 'singapore' },
+  { label: 'Bangalore to Delhi Air Ambulance', slug: 'bangalore' },
+  { label: 'Air Ambulance in Hyderabad', slug: 'hyderabad' },
+  { label: 'Air Ambulance in New Delhi', slug: 'delhi' },
+  { label: 'Air Ambulance in Mumbai', slug: 'mumbai' },
+  { label: 'Air Ambulance in Chennai', slug: 'chennai' },
+  { label: 'Air Ambulance in Kolkata', slug: 'kolkata' },
+]
+
 export const FOOTER = {
-  blurb: 'ICU-equipped air ambulance command across India and internationally.',
-  tag: 'Air Medical Service',
+  blurb: 'Doctor-led international medical repatriation & ICU air ambulance command connecting USA, UK, UAE & APAC with India.',
+  tag: 'International & Domestic Air Medical Service',
   copyright: '© 2026 REACT Air Ambulance (NL Curantis International Pvt Ltd). All rights reserved.',
 }

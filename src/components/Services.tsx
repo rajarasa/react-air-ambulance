@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
+  MessageCircle,
   ArrowUpRight,
   Baby,
   BedDouble,
@@ -18,10 +19,11 @@ import {
 import {
   OPS_GALLERY,
   PHONE_TEL,
+  SERVICE_CATEGORIES_OVERVIEW,
   SERVICES,
   SERVICE_GROUPS,
   SERVICES_INTRO,
-  TOURISM,
+  WHATSAPP,
 } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
 import { DepthReveal, Img, SectionHead, TelemetryPulse, TiltCard } from './ui'
@@ -136,6 +138,48 @@ export default function Services({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
 
+        {/* 3 Core Service Category Pillars */}
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {SERVICE_CATEGORIES_OVERVIEW.map((cat) => {
+            const activeCat = group === cat.group
+            return (
+              <button
+                key={cat.group}
+                type="button"
+                onClick={() => setGroup(activeCat ? 'All' : cat.group)}
+                data-cursor="SELECT"
+                className={`flex h-full flex-col justify-between rounded-2xl border p-5 text-left transition sm:p-6 ${
+                  activeCat
+                    ? 'border-crimson bg-white shadow-[0_14px_34px_rgba(200,30,30,0.08)]'
+                    : 'border-ink/10 bg-white hover:border-ink/30'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-crimson">
+                      {cat.num} · {cat.group}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-warmgrey">
+                      {activeCat ? 'Active Filter' : 'Filter Category'}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-ink sm:text-xl">
+                    {cat.headline}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-warmgrey sm:text-sm">{cat.description}</p>
+                </div>
+                <ul className="mt-4 space-y-1.5 border-t border-ink/10 pt-3">
+                  {cat.highlights.map((h) => (
+                    <li key={h} className="flex items-center gap-2 font-mono text-[11px] font-medium text-ink">
+                      <Check size={12} className="shrink-0 text-crimson" /> {h}
+                    </li>
+                  ))}
+                </ul>
+              </button>
+            )
+          })}
+        </div>
+
         {/* Filter Pills */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
@@ -153,14 +197,22 @@ export default function Services({ compact = false }: { compact?: boolean }) {
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {!compact && (
               <button onClick={() => navigate('/services')} className="btn-outline-light">
                 All 14 Services <ArrowUpRight size={14} />
               </button>
             )}
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              className="whatsapp-attention inline-flex items-center justify-center gap-2 rounded-full border border-emerald-600 bg-emerald-600 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-emerald-700"
+            >
+              <MessageCircle size={14} /> WhatsApp
+            </a>
             <a href={PHONE_TEL} className="btn-crimson">
-              Emergency Activation →
+              Medical Coordination →
             </a>
           </div>
         </div>
@@ -274,35 +326,6 @@ export default function Services({ compact = false }: { compact?: boolean }) {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Medical Tourism & International Patient Services */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-        <div className="grid gap-10 border-t border-ink/10 pt-20 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-24">
-              <SectionHead eyebrow={TOURISM.eyebrow} title={TOURISM.title} text={TOURISM.text} />
-              <button onClick={() => navigate('/contact')} className="btn-crimson">
-                Coordinate International Care →
-              </button>
-            </div>
-          </div>
-          <div className="divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white lg:col-span-7">
-            {TOURISM.items.map(([title, desc], idx) => (
-              <DepthReveal key={title} delay={(idx % 4) * 0.03}>
-                <div className="grid gap-2 p-5 sm:grid-cols-12 sm:items-start sm:gap-4 sm:p-6">
-                  <span className="font-mono text-xs font-bold text-crimson sm:col-span-1">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="sm:col-span-11">
-                    <h3 className="font-display text-base font-bold text-ink sm:text-lg">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-warmgrey">{desc}</p>
-                  </div>
-                </div>
-              </DepthReveal>
-            ))}
           </div>
         </div>
       </div>

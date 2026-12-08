@@ -166,7 +166,7 @@ export default function XRayCabinCutaway() {
                 Full 47+ Devices Catalogue <ArrowRight size={14} />
               </button>
               <button onClick={() => navigate('/contact')} className="btn-crimson w-full">
-                Book Flying ICU Mission
+                Consult Flying ICU Team
               </button>
             </div>
           </TiltCard>

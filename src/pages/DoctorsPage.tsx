@@ -14,15 +14,15 @@ export default function DoctorsPage() {
     <>
       <PageBanner
         eyebrow="Medical Command & Aviation Advisory"
-        title="Founders, Flight Physicians & Legal Counsel"
-        subtitle="Every REACT mission is led by a qualified Emergency Physician trained in critical care aviation, supported by our founders and aviation legal counsel."
-        routeLabel="MEDICAL TEAM & FOUNDERS"
+        title="Medical Director, Flight Physicians & Legal Counsel"
+        subtitle="Every REACT mission is led by a qualified Emergency Physician trained in critical care aviation, guided by our Medical Director and aviation legal counsel."
+        routeLabel="MEDICAL TEAM"
       />
 
       <section className="relative z-10 border-b border-ink/10 bg-alabaster py-20 text-ink">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-          <SectionHead eyebrow="Clinical Leadership" title="Founders & Directors" />
-          <div className="grid gap-6 md:grid-cols-2">
+          <SectionHead eyebrow="Clinical Leadership" title="Founder & Medical Director" />
+          <div className="max-w-3xl">
             {LEADERS.map((l, i) => (
               <DepthReveal key={l.name} delay={i * 0.08}>
                 <article className="card-light flex h-full flex-col justify-between p-6 sm:p-8">

@@ -19,17 +19,19 @@ const PRIMARY_LINKS = [
   { num: '04', label: 'Our Locations', to: '/#coverage', panel: 'locations' as const },
   { num: '05', label: 'Flying Doctors', to: '/doctors', panel: 'default' as const },
   { num: '06', label: 'ICU Equipment', to: '/equipment', panel: 'default' as const },
-  { num: '07', label: 'Pay Online', to: '/pay-online', panel: 'default' as const },
+  { num: '07', label: 'Reviews & Stories', to: '/#reviews', panel: 'default' as const },
   { num: '08', label: 'Contact Us', to: '/contact', panel: 'default' as const },
 ]
 
 const CHAPTERS = [
   { id: 'top', label: '01 PORTAL' },
   { id: 'services', label: '02 SERVICES' },
-  { id: 'equipment', label: '03 ICU' },
-  { id: 'fleet', label: '04 FLEET' },
-  { id: 'coverage', label: '05 GLOBAL' },
-  { id: 'contact', label: '06 DISPATCH' },
+  { id: 'doctors', label: '03 DOCTORS' },
+  { id: 'equipment', label: '04 ICU' },
+  { id: 'fleet', label: '05 CAPABILITIES' },
+  { id: 'coverage', label: '06 GLOBAL' },
+  { id: 'reviews', label: '07 STORIES' },
+  { id: 'contact', label: '08 COORDINATE' },
 ]
 
 export function BrandLockup({ dark = false }: { dark?: boolean }) {
@@ -116,6 +118,18 @@ export default function LuxuryNav() {
           </button>
 
           <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="WHATSAPP"
+              aria-label="WhatsApp medical coordinator"
+              className="whatsapp-attention inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-600 px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_24px_rgba(22,163,74,0.28)] transition hover:bg-emerald-700 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-[11px]"
+            >
+              <MessageCircle size={13} />
+              <span className="hidden md:inline">WhatsApp</span>
+            </a>
+
             <a
               href={PHONE_TEL}
               data-cursor="CALL"

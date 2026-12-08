@@ -58,14 +58,14 @@ export default function About({ hidePageLink = false }: { hidePageLink?: boolean
         {/* Leadership */}
         <div className="mt-28 border-t border-ink/10 pt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHead eyebrow="Meet the Founders" title="Our Leadership" />
+            <SectionHead eyebrow="Medical Direction" title="Clinical Leadership" />
             {!hidePageLink && (
               <button onClick={() => navigate('/doctors')} className="btn-outline-light mb-12">
                 Meet Full Medical Team <ArrowUpRight size={15} />
               </button>
             )}
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="max-w-3xl">
             {LEADERS.map((l, i) => (
               <DepthReveal key={l.name} delay={i * 0.08}>
                 <article className="card-light flex h-full flex-col justify-between p-6 sm:p-8">

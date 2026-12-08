@@ -86,7 +86,7 @@ export default function Doctors({
                       <p className="mt-1 text-xs text-warmgrey">{d.title}</p>
                     </div>
                   </div>
-                  <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-warmgrey">{d.bio}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-ink/85">{d.bio}</p>
                 </div>
                 <div className="mt-5 border-t border-ink/10 pt-4">
                   <div className="flex flex-wrap gap-1.5">

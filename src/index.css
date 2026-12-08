@@ -106,8 +106,24 @@ body {
   width: max-content;
 }
 
+@keyframes whatsapp-attention {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.42);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 0 11px rgba(22, 163, 74, 0);
+    transform: translateY(-1px);
+  }
+}
+.whatsapp-attention {
+  animation: whatsapp-attention 2.2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-crimson,
+  .whatsapp-attention,
   .marquee,
   .telemetry-wave,
   .cloud-drift-slow,

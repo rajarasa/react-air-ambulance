@@ -12,6 +12,7 @@ import XRayCabinCutaway from './components/XRayCabinCutaway'
 import TopDownJetShowcase from './components/TopDownJetShowcase'
 import About from './components/About'
 import Doctors from './components/Doctors'
+import TestimonialsAndReviews from './components/TestimonialsAndReviews'
 import Timeline from './components/Timeline'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
@@ -34,30 +35,35 @@ function HomePage() {
       {/* Chapter 1: Aircraft Window Fly-Through Portal */}
       <WindowPortalHero />
 
-      {/* Chapter 2: Fly-Through Portal into Services */}
+      {/* Chapter 2: Fly-Through Portal into Services (3 Core Categories) */}
       <FlyThroughPortal
         word="CRITICAL CARE"
         eyebrow="SECTOR 02 // FLYING ICU SERVICES"
         fromTheme="light"
         toTheme="light"
-        nextTitle="14 Specialized Aeromedical Modules"
+        nextTitle="International & Domestic Critical Care Pathways"
       />
       <Services />
 
-      {/* Chapter 3: See Through It — Obsidian X-Ray Flying ICU Cutaway */}
+      {/* Chapter 3: Doctor-Led Command & Clinical Leadership Ahead of Aviation Specs */}
+      <Doctors />
+      <About />
+
+      {/* Chapter 4: See Through It — Obsidian X-Ray Flying ICU Equipment */}
       <XRayCabinCutaway />
 
-      {/* Chapter 4: Z-Depth Fleet, Leadership & Flying Doctors */}
+      {/* Chapter 5: Airborne Critical Care Capabilities & International Corridor Passes */}
       <TopDownJetShowcase />
-      <About />
-      <Doctors />
 
-      {/* Chapter 5: Photorealistic 3D Earth Global Reach */}
+      {/* Chapter 6: Photorealistic 3D Earth Global Reach */}
       <Suspense fallback={<div className="h-[520px] bg-obsidian" />}>
         <RealisticGlobe3D />
       </Suspense>
 
-      {/* Chapter 6: 3D Trajectory Timeline, FAQs & Emergency Dispatch */}
+      {/* Chapter 7: Patient Outcomes Gallery, Family Testimonials & Google Reviews */}
+      <TestimonialsAndReviews />
+
+      {/* Chapter 8: 3D Trajectory Timeline, FAQs & Emergency Dispatch */}
       <Timeline />
       <FAQ />
       <Contact />

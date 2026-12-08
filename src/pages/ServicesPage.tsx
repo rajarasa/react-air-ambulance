@@ -7,9 +7,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Mission-Ready Medical Aviation"
+        eyebrow="3 Core Clinical Pathways · International & Domestic"
         title="Air Ambulance & Critical Care Services"
-        subtitle="Fourteen specialized aeromedical services — from dedicated flying ICUs and ECMO airlifts to commercial stretchers, neonatal retrieval, organ flights, and international medical repatriation."
+        subtitle="Air Ambulance, Specialized Care, and Emergency Response — prioritizing international medical transfers alongside rapid India-wide coverage."
         routeLabel="SERVICES"
       />
       <Services compact />

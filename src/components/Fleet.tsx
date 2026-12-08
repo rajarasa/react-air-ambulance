@@ -49,7 +49,7 @@ export default function Fleet() {
                   </div>
                   <div className="mt-7 border-t border-ink/10 pt-5">
                     <button onClick={() => navigate('/contact')} className="btn-crimson">
-                      Request {a.name} <ArrowRight size={14} />
+                      Discuss Clinical Fit <ArrowRight size={14} />
                     </button>
                   </div>
                 </div>

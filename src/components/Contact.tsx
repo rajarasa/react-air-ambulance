@@ -76,7 +76,7 @@ export default function Contact() {
                 href={PHONE_TEL}
                 className="card-light flex items-center gap-4 p-4 transition hover:border-crimson"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-crimson text-white">
+                <span className="pulse-crimson flex h-11 w-11 items-center justify-center rounded-xl bg-crimson text-white">
                   <PhoneCall size={18} />
                 </span>
                 <div>
@@ -91,9 +91,9 @@ export default function Contact() {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noreferrer"
-                className="card-light flex items-center gap-4 p-4 transition hover:border-ink"
+                className="card-light flex items-center gap-4 p-4 transition hover:border-emerald-600"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white">
+                <span className="whatsapp-attention flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
                   <MessageCircle size={18} />
                 </span>
                 <div>

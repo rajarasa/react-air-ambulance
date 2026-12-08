@@ -8,10 +8,10 @@ export default function FleetPage() {
   return (
     <>
       <PageBanner
-        eyebrow="ICU-Configured Aircraft & Medical Systems"
-        title="The REACT Air Ambulance Fleet"
-        subtitle="Five dedicated fixed-wing turboprops and jets configured as flying intensive care units — ready for short-runway domestic evacuations and ultra-long-range intercontinental transfers."
-        routeLabel="FLEET & EQUIPMENT"
+        eyebrow="Flying ICU Cabin Configurations & Medical Systems"
+        title="REACT Airborne Critical Care"
+        subtitle="Five dedicated flying intensive care unit configurations — engineered around clinical acuity, medical crew ergonomics, and international medical repatriation."
+        routeLabel="FLYING ICU CAPABILITIES"
       />
       <TopDownJetShowcase />
       <XRayCabinCutaway />
