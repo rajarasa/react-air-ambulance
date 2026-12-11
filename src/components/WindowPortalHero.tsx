@@ -18,7 +18,7 @@ const HERO_V1_SNAPSHOT = {
   badge: HERO.badge,
   leftTitle: 'When Every Second',
   rightTitle: 'Counts, We REACT',
-  emergedTitle: 'Hospital-grade critical care at 41,000 feet.',
+  emergedTitle: 'Hospital-grade critical care across borders.',
   hint: 'Scroll to fly through window',
 }
 
@@ -352,10 +352,10 @@ export default function WindowPortalHero() {
             <HeroVolumetricClouds scrollProgressRef={scrollProgressRef} mouseRef={mouseRef} />
           </Suspense>
 
-          {/* Dark Sky Readability Scrim Revealed Smoothly After Flying Through Window */}
+          {/* Lightened Sky Readability Scrim Revealed Smoothly After Flying Through Window */}
           <div
             ref={scrimRef}
-            className="pointer-events-none absolute inset-0 z-[8] bg-gradient-to-b from-obsidian/55 via-obsidian/35 to-obsidian/65 opacity-0"
+            className="pointer-events-none absolute inset-0 z-[8] bg-gradient-to-b from-obsidian/28 via-obsidian/15 to-obsidian/38 opacity-0"
           />
 
           {/* v1 Backup Wall Mode (Used ONLY when user switches via Revert Hero v1) */}
@@ -408,11 +408,11 @@ export default function WindowPortalHero() {
                 className="img-hi-dpi h-full w-full object-cover will-change-transform"
                 style={{
                   transformOrigin: '50% 54.5%',
-                  filter: 'contrast(1.04) saturate(1.06)',
+                  filter: 'brightness(1.22) contrast(1.04) saturate(1.1)',
                 }}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/70 via-obsidian/15 to-obsidian/70" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/40 via-transparent to-obsidian/65" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/38 via-transparent to-obsidian/38" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/18 via-transparent to-obsidian/32" />
             </div>
           </div>
 
@@ -442,9 +442,9 @@ export default function WindowPortalHero() {
               <div className="flex h-full items-center justify-center">
                 <span
                   ref={flLabelRef}
-                  className="font-mono text-[9.5px] font-medium uppercase tracking-[0.34em] text-white/95 drop-shadow"
+                  className="font-mono text-[9.5px] font-medium uppercase tracking-[0.28em] text-white/95 drop-shadow"
                 >
-                  REACT · FL410
+                  REACT AIR AMBULANCE
                 </span>
               </div>
             </div>
@@ -461,8 +461,8 @@ export default function WindowPortalHero() {
         >
           <div ref={leftTextRef} className="max-w-xs will-change-transform lg:max-w-md">
             <div
-              className={`mb-1.5 inline-flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.2em] md:mb-2 md:text-[10px] ${
-                isRealJetStart ? 'text-white/85 drop-shadow' : 'text-warmgrey'
+              className={`mb-1.5 inline-flex items-center gap-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] md:mb-2 md:text-[10px] ${
+                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.75)]' : 'text-warmgrey'
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-crimson pulse-crimson" />
@@ -470,7 +470,7 @@ export default function WindowPortalHero() {
             </div>
             <h1
               className={`font-display font-light leading-[0.98] tracking-[-0.03em] ${
-                isRealJetStart ? 'text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]' : 'text-ink'
+                isRealJetStart ? 'text-white drop-shadow-[0_4px_18px_rgba(10,14,22,0.68)]' : 'text-ink'
               }`}
               style={{ fontSize: 'clamp(1.75rem, 4.1vw, 4.25rem)' }}
             >
@@ -478,11 +478,11 @@ export default function WindowPortalHero() {
               <span className="block font-bold">Second</span>
             </h1>
             <p
-              className={`mt-3 hidden max-w-[260px] text-xs leading-relaxed lg:block sm:text-sm ${
-                isRealJetStart ? 'text-white/90 drop-shadow' : 'text-warmgrey'
+              className={`mt-3 hidden max-w-[260px] text-xs font-medium leading-relaxed lg:block sm:text-sm ${
+                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.78)]' : 'text-warmgrey'
               }`}
             >
-              Doctor-led flying ICU evacuations across India &amp; worldwide.
+              Doctor-led medical transfers across borders.
             </p>
           </div>
 
@@ -491,30 +491,30 @@ export default function WindowPortalHero() {
             className="mb-4 self-end text-right will-change-transform md:mb-0 md:max-w-xs md:self-center lg:max-w-md"
           >
             <p
-              className={`mb-2 hidden font-mono text-[10px] uppercase tracking-[0.22em] md:block ${
-                isRealJetStart ? 'text-white/85 drop-shadow' : 'text-warmgrey'
+              className={`mb-2 hidden font-mono text-[10px] font-semibold uppercase tracking-[0.2em] md:block ${
+                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.75)]' : 'text-warmgrey'
               }`}
             >
-              HYD · DEL · BOM · GLOBAL
+              USA · UK · UAE · EUROPE · ASIA · GLOBAL
             </p>
             <p
               className={`font-display font-light leading-[0.98] tracking-[-0.03em] ${
-                isRealJetStart ? 'text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]' : 'text-ink'
+                isRealJetStart ? 'text-white drop-shadow-[0_4px_18px_rgba(10,14,22,0.68)]' : 'text-ink'
               }`}
               style={{ fontSize: 'clamp(1.75rem, 4.1vw, 4.25rem)' }}
             >
               Counts,
               <span
                 className={`block font-bold ${
-                  isRealJetStart ? 'text-[#FF4747] drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]' : 'text-crimson'
+                  isRealJetStart ? 'text-[#FF4747] drop-shadow-[0_2px_14px_rgba(0,0,0,0.72)]' : 'text-crimson'
                 }`}
               >
                 We REACT
               </span>
             </p>
             <p
-              className={`ml-auto mt-3 hidden max-w-[260px] text-xs leading-relaxed lg:block sm:text-sm ${
-                isRealJetStart ? 'text-white/90 drop-shadow' : 'text-warmgrey'
+              className={`ml-auto mt-3 hidden max-w-[260px] text-xs font-medium leading-relaxed lg:block sm:text-sm ${
+                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.78)]' : 'text-warmgrey'
               }`}
             >
               18-minute average command dispatch · Bed-to-bed critical care.
@@ -529,13 +529,13 @@ export default function WindowPortalHero() {
         >
           <div className="max-w-2xl">
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.26em] text-white/95 drop-shadow">
-              RAPID EMERGENCY AEROCARE TEAM
+              REACT AIR AMBULANCE INTERNATIONAL
             </p>
             <h2
               className="mt-2 font-display font-light leading-[1.05] tracking-[-0.03em] text-white drop-shadow-md"
               style={{ fontSize: 'clamp(1.8rem, 4.3vw, 3.65rem)' }}
             >
-              Hospital-grade <span className="font-bold">critical care</span> at 41,000 feet.
+              Hospital-grade <span className="font-bold">critical care</span> across borders.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/95 drop-shadow sm:text-base">
               {HERO.sub}

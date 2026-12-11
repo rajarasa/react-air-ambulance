@@ -10,7 +10,7 @@ export default function About({ hidePageLink = false }: { hidePageLink?: boolean
   const [selectedLeader, setSelectedLeader] = useState<ProfileModalPerson | null>(null)
 
   return (
-    <section id="about" className="relative z-10 border-t border-ink/10 bg-alabaster py-24 text-ink lg:py-32">
+    <section id="about" className="relative z-10 border-t border-ink/10 bg-white py-24 text-ink lg:py-32">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <DepthReveal className="lg:col-span-6">
@@ -143,7 +143,7 @@ export default function About({ hidePageLink = false }: { hidePageLink?: boolean
           </DepthReveal>
         </div>
 
-        {/* Referral Hospitals Monochrome Marquee + Grid */}
+        {/* Referral Hospitals Full-Color Marquee */}
         <div className="mt-28 border-t border-ink/10 pt-20">
           <SectionHead
             eyebrow="Trusted Network"
@@ -151,19 +151,23 @@ export default function About({ hidePageLink = false }: { hidePageLink?: boolean
             text="We coordinate directly with India's leading hospitals for seamless patient handover."
           />
 
-          <div className="overflow-hidden border-y border-ink/10 bg-white py-6">
-            <div className="marquee flex items-center gap-14 px-6">
+          <div className="overflow-hidden border-y border-ink/10 bg-[#FAF9F6] py-6">
+            <div className="marquee flex items-center gap-6 px-6">
               {[...HOSPITALS, ...HOSPITALS].map((h, idx) => (
-                <div key={`${h.name}-${idx}`} className="flex shrink-0 items-center justify-center">
+                <div
+                  key={`${h.name}-${idx}`}
+                  className="group flex shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-white px-6 py-3.5 shadow-sm transition hover:border-crimson/40 hover:shadow-md"
+                >
                   {h.logo ? (
                     <Img
                       name={h.logo}
                       alt={h.name}
-                      className="h-11 w-auto !object-contain opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0"
+                      className="h-11 w-auto !object-contain opacity-100 saturate-[1.22] contrast-[1.04] transition duration-200 group-hover:scale-105"
                       fallback={h.name}
                     />
                   ) : (
-                    <span className="font-display text-sm font-bold uppercase tracking-widest text-ink/70">
+                    <span className="inline-flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-widest text-[#0C4A6E]">
+                      <span className="h-2.5 w-2.5 rounded-full bg-crimson" />
                       {h.name}
                     </span>
                   )}

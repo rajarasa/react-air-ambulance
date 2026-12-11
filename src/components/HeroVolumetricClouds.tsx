@@ -9,10 +9,10 @@ function SkyAtmosphereDome({ scrollProgressRef }: { scrollProgressRef: React.Mut
       new THREE.ShaderMaterial({
         uniforms: {
           uTime: { value: 0 },
-          uTop: { value: new THREE.Color('#1B304A') },
-          uMid: { value: new THREE.Color('#6687A8') },
-          uHorizon: { value: new THREE.Color('#F3D7B4') },
-          uSun: { value: new THREE.Color('#FFF5DF') },
+          uTop: { value: new THREE.Color('#2E5682') },
+          uMid: { value: new THREE.Color('#8FB4D8') },
+          uHorizon: { value: new THREE.Color('#FAF0DF') },
+          uSun: { value: new THREE.Color('#FFFDF5') },
         },
         vertexShader: `
           varying vec2 vUv;

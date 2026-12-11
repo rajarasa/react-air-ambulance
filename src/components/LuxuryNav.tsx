@@ -275,7 +275,7 @@ export default function LuxuryNav() {
                                   : 'border-white/15 text-silver hover:text-white'
                               }`}
                             >
-                              {item.panel === 'services' ? '14' : '18'}
+                              {item.panel === 'services' ? '14' : '42'}
                             </button>
                           )}
                         </div>

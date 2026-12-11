@@ -117,7 +117,7 @@ export default function Services({ compact = false }: { compact?: boolean }) {
   }, [])
 
   return (
-    <section id="services" ref={containerRef} className="relative z-10 bg-stone py-20 text-ink lg:py-28">
+    <section id="services" ref={containerRef} className="relative z-10 bg-[#FAF9F6] py-20 text-ink lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         {/* Header + Telemetry */}
         <div className="grid items-end gap-8 border-b border-ink/10 pb-10 lg:grid-cols-12">
@@ -259,10 +259,20 @@ export default function Services({ compact = false }: { compact?: boolean }) {
                       </ul>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4">
+                    <div className="mt-6 flex items-center justify-between gap-2 border-t border-ink/10 pt-4">
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink transition group-hover:text-crimson">
-                        Open Service Page <ArrowUpRight size={14} className="text-crimson" />
+                        Learn More <ArrowUpRight size={14} className="text-crimson" />
                       </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          navigate('/contact')
+                        }}
+                        className="rounded-full border border-ink/15 bg-stone/70 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink transition hover:border-crimson hover:bg-crimson hover:text-white"
+                      >
+                        Enquire Now
+                      </button>
                     </div>
                   </div>
                 </TiltCard>

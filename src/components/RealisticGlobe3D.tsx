@@ -200,17 +200,8 @@ function EarthSphere({
   )
 }
 
-const FEATURED_CITY_SLUGS = [
-  'hyderabad',
-  'delhi',
-  'mumbai',
-  'chennai',
-  'bangalore',
-  'dubai',
-  'london',
-  'new-york',
-  'singapore',
-]
+// 3 International + 2 Indian Hubs featured up front to rotate the 3D Globe
+const FEATURED_CITY_SLUGS = ['new-york', 'london', 'dubai', 'hyderabad', 'delhi']
 
 export default function RealisticGlobe3D() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -219,19 +210,18 @@ export default function RealisticGlobe3D() {
   const contentRef = useRef<HTMLDivElement>(null)
   const zoomRef = useRef(0)
 
-  const [corridorTab, setCorridorTab] = useState<'Domestic' | 'International'>('Domestic')
-  const [selectedSlug, setSelectedSlug] = useState('hyderabad')
+  const [corridorTab, setCorridorTab] = useState<'All' | 'International' | 'Domestic'>('All')
+  const [selectedSlug, setSelectedSlug] = useState('dubai')
   const { navigate } = useRouter()
 
   const selectedCity = LOCATIONS.find((l) => l.slug === selectedSlug) ?? LOCATIONS[0]
-  const featuredCities = FEATURED_CITY_SLUGS.map(
-    (slug) => LOCATIONS.find((l) => l.slug === slug)!
-  ).filter((c) => c && c.category === corridorTab)
+  const featuredCities = FEATURED_CITY_SLUGS.map((slug) => LOCATIONS.find((l) => l.slug === slug)!).filter(
+    Boolean
+  )
 
-  const activeRoutes =
-    LOCATION_CORRIDORS.find((c) =>
-      corridorTab === 'Domestic' ? c.id === 'india' : c.id !== 'india'
-    )?.items ?? []
+  const visibleLocations = LOCATIONS.filter(
+    (l) => corridorTab === 'All' || l.category === corridorTab
+  )
 
   // Smooth Z-Depth Dive Into Global Earth without Dimming Interactive Card
   useLayoutEffect(() => {
@@ -284,7 +274,7 @@ export default function RealisticGlobe3D() {
     <div id="coverage">
       <section
         ref={sectionRef}
-        className="relative z-10 flex flex-col justify-center overflow-hidden bg-obsidian py-24 text-white lg:py-28"
+        className="relative z-10 flex flex-col justify-center overflow-hidden bg-[#12151C] py-24 text-white lg:py-28"
       >
         {/* Giant "GLOBAL" Background Typography */}
         <div
@@ -310,19 +300,25 @@ export default function RealisticGlobe3D() {
             </div>
 
             <div className="inline-flex self-start rounded-full border border-white/15 bg-obsidian-elevated p-1">
-              {(['Domestic', 'International'] as const).map((tab) => (
+              {(['All', 'International', 'Domestic'] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => {
                     setCorridorTab(tab)
-                    const first = LOCATIONS.find((l) => l.category === tab)
-                    if (first) setSelectedSlug(first.slug)
+                    if (tab !== 'All') {
+                      const first = LOCATIONS.find((l) => l.category === tab)
+                      if (first) setSelectedSlug(first.slug)
+                    }
                   }}
                   className={`rounded-full px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition ${
                     corridorTab === tab ? 'bg-white text-obsidian' : 'text-silver hover:text-white'
                   }`}
                 >
-                  {tab}
+                  {tab === 'Domestic'
+                    ? `India (${LOCATIONS.filter((l) => l.category === 'Domestic').length})`
+                    : tab === 'International'
+                      ? `Global (${LOCATIONS.filter((l) => l.category === 'International').length})`
+                      : `All Hubs (${LOCATIONS.length})`}
                 </button>
               ))}
             </div>
@@ -341,9 +337,9 @@ export default function RealisticGlobe3D() {
                 camera={{ position: [0, 0, 7.2], fov: 42 }}
                 gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
               >
-                <ambientLight intensity={0.95} />
-                <directionalLight position={[6, 4, 6]} intensity={2.2} color="#FFFFFF" />
-                <directionalLight position={[-5, -3, -3]} intensity={0.7} color="#B8C4D4" />
+                <ambientLight intensity={1.25} />
+                <directionalLight position={[6, 4, 6]} intensity={2.5} color="#FFFFFF" />
+                <directionalLight position={[-5, -3, -3]} intensity={0.9} color="#D8E6F8" />
                 <Suspense fallback={null}>
                   <EarthSphere
                     focusCity={{ lat: selectedCity.lat, lon: selectedCity.lon }}
@@ -367,8 +363,13 @@ export default function RealisticGlobe3D() {
             {/* Right Interactive City Switcher & Hub Card */}
             <div ref={contentRef} className="min-w-0 space-y-5 lg:col-span-6">
               <div>
-                <div className="mb-2.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
-                  <Globe2 size={12} className="text-crimson" /> Select hub to rotate globe
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
+                    <Globe2 size={12} className="text-crimson" /> Select hub to rotate globe
+                  </div>
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-silver/75">
+                    3 International · 2 Indian
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {featuredCities.map((c) => (
@@ -428,17 +429,42 @@ export default function RealisticGlobe3D() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {activeRoutes.slice(0, 6).map((r) => (
-                  <button
-                    key={r.title}
-                    onClick={() => navigate(`/locations/${r.slug}`)}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-obsidian-elevated px-3 py-2 text-left text-[11px] text-silver transition hover:border-crimson hover:text-white"
-                  >
-                    <span className="truncate">{r.title.replace('Air Ambulance in ', '')}</span>
-                    <ArrowUpRight size={11} className="shrink-0 text-crimson" />
-                  </button>
-                ))}
+              <div>
+                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-silver">
+                  <span>All Active Dispatch Locations ({visibleLocations.length})</span>
+                  <span>Click city to focus &amp; open page</span>
+                </div>
+                <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
+                  {visibleLocations.map((loc) => {
+                    const isActive = selectedSlug === loc.slug
+                    return (
+                      <div
+                        key={loc.slug}
+                        className={`flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-[11px] transition ${
+                          isActive
+                            ? 'border-crimson bg-crimson/20 text-white'
+                            : 'border-white/10 bg-obsidian-elevated text-silver hover:border-crimson/60 hover:text-white'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSlug(loc.slug)}
+                          className="min-w-0 flex-1 truncate text-left font-medium"
+                        >
+                          {loc.city}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/locations/${loc.slug}`)}
+                          aria-label={`Open ${loc.city} page`}
+                          className="ml-1 shrink-0 text-crimson transition hover:scale-110"
+                        >
+                          <ArrowUpRight size={12} />
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
             </div>
           </div>
