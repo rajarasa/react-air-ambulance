@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowDown, ArrowRight, PhoneCall, Plane, RotateCcw } from 'lucide-react'
+import { ArrowDown, ArrowRight, PhoneCall } from 'lucide-react'
 import { HERO, PHONE_DISPLAY, PHONE_TEL, img } from '../data/content'
 import { useRouter } from '../hooks/useRouter'
 import { MagneticWrap } from './ui'
@@ -36,7 +36,6 @@ export default function WindowPortalHero() {
   const windowFrameRef = useRef<HTMLDivElement>(null)
   const flLabelRef = useRef<HTMLSpanElement>(null)
   const leftTextRef = useRef<HTMLDivElement>(null)
-  const rightTextRef = useRef<HTMLDivElement>(null)
   const emergedRef = useRef<HTMLDivElement>(null)
   const scrollHintRef = useRef<HTMLDivElement>(null)
 
@@ -44,14 +43,7 @@ export default function WindowPortalHero() {
   const mouseRef = useRef({ x: 0, y: 0 })
   const { navigate } = useRouter()
 
-  const [heroMode, setHeroMode] = useState<HeroMode>(() => {
-    try {
-      const saved = localStorage.getItem(HERO_MODE_KEY)
-      return saved === 'v1' ? 'v1' : 'v2'
-    } catch {
-      return 'v2'
-    }
-  })
+  const [heroMode] = useState<HeroMode>('v2')
 
   // Store immutable v1 backup snapshot automatically on mount
   useEffect(() => {
@@ -62,21 +54,11 @@ export default function WindowPortalHero() {
           JSON.stringify({ ...HERO_V1_SNAPSHOT, savedAt: new Date().toISOString() })
         )
       }
+      localStorage.setItem(HERO_MODE_KEY, 'v2')
     } catch {
       // Ignore storage restrictions
     }
   }, [])
-
-  const toggleHeroVersion = () => {
-    const next: HeroMode = heroMode === 'v2' ? 'v1' : 'v2'
-    scrollProgressRef.current = 0
-    try {
-      localStorage.setItem(HERO_MODE_KEY, next)
-    } catch {
-      // Ignore storage errors
-    }
-    setHeroMode(next)
-  }
 
   // Subtle 3D mouse-parallax for desktop pointer-fine users
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
@@ -112,10 +94,9 @@ export default function WindowPortalHero() {
     const win = windowFrameRef.current
     const flLabel = flLabelRef.current
     const left = leftTextRef.current
-    const right = rightTextRef.current
     const emerged = emergedRef.current
     const hint = scrollHintRef.current
-    if (!container || !win || !left || !right || !emerged) return
+    if (!container || !win || !left || !emerged) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     // Base oval dimensions locked to windowFrameRef layout size (invariant under scale)
@@ -160,7 +141,6 @@ export default function WindowPortalHero() {
     const resetInitialVisuals = () => {
       scrollProgressRef.current = 0
       gsap.set(left, { y: 0, x: 0, opacity: 1, clearProps: 'filter' })
-      gsap.set(right, { y: 0, x: 0, opacity: 1, clearProps: 'filter' })
       if (hint) gsap.set(hint, { y: 0, opacity: 1, clearProps: 'filter' })
       if (scrim) gsap.set(scrim, { opacity: 0 })
       gsap.set(emerged, { opacity: 0, scale: 0.95, y: 16 })
@@ -200,7 +180,7 @@ export default function WindowPortalHero() {
             },
             onLeaveBack: resetInitialVisuals,
             onEnterBack: () => {
-              gsap.set([left, right, win], { clearProps: 'filter' })
+              gsap.set([left, win], { clearProps: 'filter' })
               if (aircraftImg) gsap.set(aircraftImg, { clearProps: 'filter' })
             },
             onRefresh: (self) => {
@@ -209,9 +189,8 @@ export default function WindowPortalHero() {
           },
         })
 
-        // Fast vertical lift-fade (0% - 18% scroll) so headlines never clash over zoomed fuselage
+        // Fast vertical lift-fade (0% - 18% scroll) so headline never clashes over zoomed fuselage
         tl.to(left, { y: -16, opacity: 0, ease: 'power2.in', duration: 0.16 }, 0)
-        tl.to(right, { y: -16, opacity: 0, ease: 'power2.in', duration: 0.16 }, 0)
         if (hint) tl.to(hint, { y: 8, opacity: 0, duration: 0.12 }, 0)
 
         if (heroMode === 'v2') {
@@ -411,8 +390,15 @@ export default function WindowPortalHero() {
                   filter: 'brightness(1.22) contrast(1.04) saturate(1.1)',
                 }}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/38 via-transparent to-obsidian/38" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/18 via-transparent to-obsidian/32" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/28 via-transparent to-obsidian/15" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/15 via-transparent to-obsidian/22" />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 46% 42% at 20% 24%, rgba(12,26,46,0.48) 0%, transparent 100%)',
+                }}
+              />
             </div>
           </div>
 
@@ -453,71 +439,31 @@ export default function WindowPortalHero() {
 
         <div className="film-grain pointer-events-none absolute inset-0 z-[16]" />
 
-        {/* Initial Split Editorial Headlines (Lift cleanly upward 0% -> 18% scroll) */}
-        <div
-          className={`pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1440px] flex-col justify-between px-5 pb-32 pt-20 md:flex-row md:items-center md:px-10 md:py-0 ${
-            isRealJetStart ? 'text-white' : 'text-ink'
-          }`}
-        >
-          <div ref={leftTextRef} className="max-w-xs will-change-transform lg:max-w-md">
-            <div
-              className={`mb-1.5 inline-flex items-center gap-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] md:mb-2 md:text-[10px] ${
-                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.75)]' : 'text-warmgrey'
-              }`}
-            >
-              <span className="h-2 w-2 rounded-full bg-crimson pulse-crimson" />
+        {/* Single-Side Clean Headline Placed Over Open Upper-Left Sky (Clear of Winglet) */}
+        <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1440px] flex-col justify-start px-5 pt-24 sm:px-8 md:pt-28 lg:px-10">
+          <div ref={leftTextRef} className="max-w-[330px] will-change-transform sm:max-w-[375px]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0A192F]/45 px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm sm:text-[9.5px]">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-crimson pulse-crimson" />
               <span>{HERO.badge}</span>
             </div>
             <h1
-              className={`font-display font-light leading-[0.98] tracking-[-0.03em] ${
-                isRealJetStart ? 'text-white drop-shadow-[0_4px_18px_rgba(10,14,22,0.68)]' : 'text-ink'
-              }`}
-              style={{ fontSize: 'clamp(1.75rem, 4.1vw, 4.25rem)' }}
+              className="font-display font-medium leading-[1.03] tracking-[-0.03em] text-white drop-shadow-[0_4px_18px_rgba(10,18,30,0.68)]"
+              style={{ fontSize: 'clamp(1.7rem, 2.95vw, 2.75rem)' }}
             >
-              When Every
-              <span className="block font-bold">Second</span>
+              When Every Second
+              <span className="block">
+                Counts,{' '}
+                <span className="font-extrabold text-[#FF4747] drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
+                  We REACT
+                </span>
+              </span>
             </h1>
-            <p
-              className={`mt-3 hidden max-w-[260px] text-xs font-medium leading-relaxed lg:block sm:text-sm ${
-                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.78)]' : 'text-warmgrey'
-              }`}
-            >
+            <div className="my-3 h-0.5 w-10 rounded-full bg-crimson shadow-sm" />
+            <p className="max-w-xs text-xs font-medium leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(10,18,30,0.78)] sm:text-sm">
               Doctor-led medical transfers across borders.
             </p>
-          </div>
-
-          <div
-            ref={rightTextRef}
-            className="mb-4 self-end text-right will-change-transform md:mb-0 md:max-w-xs md:self-center lg:max-w-md"
-          >
-            <p
-              className={`mb-2 hidden font-mono text-[10px] font-semibold uppercase tracking-[0.2em] md:block ${
-                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.75)]' : 'text-warmgrey'
-              }`}
-            >
+            <p className="mt-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-white/90 drop-shadow-[0_2px_8px_rgba(10,18,30,0.78)]">
               USA · UK · UAE · EUROPE · ASIA · GLOBAL
-            </p>
-            <p
-              className={`font-display font-light leading-[0.98] tracking-[-0.03em] ${
-                isRealJetStart ? 'text-white drop-shadow-[0_4px_18px_rgba(10,14,22,0.68)]' : 'text-ink'
-              }`}
-              style={{ fontSize: 'clamp(1.75rem, 4.1vw, 4.25rem)' }}
-            >
-              Counts,
-              <span
-                className={`block font-bold ${
-                  isRealJetStart ? 'text-[#FF4747] drop-shadow-[0_2px_14px_rgba(0,0,0,0.72)]' : 'text-crimson'
-                }`}
-              >
-                We REACT
-              </span>
-            </p>
-            <p
-              className={`ml-auto mt-3 hidden max-w-[260px] text-xs font-medium leading-relaxed lg:block sm:text-sm ${
-                isRealJetStart ? 'text-white drop-shadow-[0_2px_10px_rgba(10,14,22,0.78)]' : 'text-warmgrey'
-              }`}
-            >
-              18-minute average command dispatch · Bed-to-bed critical care.
             </p>
           </div>
         </div>
@@ -559,8 +505,7 @@ export default function WindowPortalHero() {
         <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex flex-col items-center gap-2 px-4 sm:bottom-6">
           <div
             ref={scrollHintRef}
-            className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.24em] text-white/90 drop-shadow"
-            style={!isRealJetStart ? { color: '#6D6962', textShadow: 'none' } : undefined}
+            className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.24em] text-white/95 drop-shadow-[0_2px_8px_rgba(10,18,30,0.75)]"
           >
             <ArrowDown size={11} className="animate-bounce text-crimson" /> Scroll to fly through window
           </div>
@@ -584,31 +529,6 @@ export default function WindowPortalHero() {
               </a>
             </MagneticWrap>
           </div>
-        </div>
-
-        {/* Subtle 1-Click First Section Backup & Revert Corner Switcher */}
-        <div className="pointer-events-auto absolute right-3 top-[64px] z-30 sm:bottom-6 sm:right-5 sm:top-auto">
-          <button
-            type="button"
-            onClick={toggleHeroVersion}
-            data-cursor="VIEW"
-            title={
-              heroMode === 'v2'
-                ? 'Revert to saved original v1 circular sky window hero'
-                : 'Restore real aircraft window fly-through hero'
-            }
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-ink shadow-sm transition hover:border-crimson hover:text-crimson"
-          >
-            {heroMode === 'v2' ? (
-              <>
-                <RotateCcw size={11} className="text-crimson" /> Revert Hero v1
-              </>
-            ) : (
-              <>
-                <Plane size={11} className="text-crimson" /> Restore Aircraft Hero
-              </>
-            )}
-          </button>
         </div>
       </section>
     </div>
