@@ -261,7 +261,7 @@ export default function RealisticGlobe3D() {
         tl.fromTo(
           globeStage,
           { scale: 0.94 },
-          { scale: 1.06, ease: 'none', duration: 1 },
+          { scale: 1, ease: 'none', duration: 1 },
           0
         )
       })
@@ -287,8 +287,8 @@ export default function RealisticGlobe3D() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6">
-          {/* Header Row */}
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          {/* Header Row with Balanced Telemetry Stats */}
+          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <p className="eyebrow mb-2">{COVERAGE.eyebrow}</p>
               <h2
@@ -297,30 +297,34 @@ export default function RealisticGlobe3D() {
               >
                 {COVERAGE.title}
               </h2>
+              <p className="mt-2.5 text-sm text-silver">{COVERAGE.text}</p>
             </div>
 
-            <div className="inline-flex self-start rounded-full border border-white/15 bg-obsidian-elevated p-1">
-              {(['All', 'International', 'Domestic'] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => {
-                    setCorridorTab(tab)
-                    if (tab !== 'All') {
-                      const first = LOCATIONS.find((l) => l.category === tab)
-                      if (first) setSelectedSlug(first.slug)
-                    }
-                  }}
-                  className={`rounded-full px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition ${
-                    corridorTab === tab ? 'bg-white text-obsidian' : 'text-silver hover:text-white'
-                  }`}
-                >
-                  {tab === 'Domestic'
-                    ? `India (${LOCATIONS.filter((l) => l.category === 'Domestic').length})`
-                    : tab === 'International'
-                      ? `Global (${LOCATIONS.filter((l) => l.category === 'International').length})`
-                      : `All Hubs (${LOCATIONS.length})`}
-                </button>
-              ))}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:shrink-0">
+              <div className="rounded-2xl border border-white/15 bg-obsidian-elevated px-4 py-3 text-center">
+                <div className="font-display text-xl font-bold text-white sm:text-2xl">
+                  {LOCATIONS.length}
+                </div>
+                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-silver">
+                  Active Hubs
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-obsidian-elevated px-4 py-3 text-center">
+                <div className="font-display text-xl font-bold text-crimson sm:text-2xl">
+                  {LOCATIONS.filter((l) => l.category === 'International').length}
+                </div>
+                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-silver">
+                  Global
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-obsidian-elevated px-4 py-3 text-center">
+                <div className="font-display text-xl font-bold text-white sm:text-2xl">
+                  {LOCATIONS.filter((l) => l.category === 'Domestic').length}
+                </div>
+                <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-silver">
+                  India Cities
+                </div>
+              </div>
             </div>
           </div>
 
@@ -334,12 +338,12 @@ export default function RealisticGlobe3D() {
             >
               <Canvas
                 dpr={[1, 1.5]}
-                camera={{ position: [0, 0, 7.2], fov: 42 }}
+                camera={{ position: [0, 0, 8.6], fov: 42 }}
                 gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
               >
-                <ambientLight intensity={1.25} />
+                <ambientLight intensity={1.55} />
                 <directionalLight position={[6, 4, 6]} intensity={2.5} color="#FFFFFF" />
-                <directionalLight position={[-5, -3, -3]} intensity={0.9} color="#D8E6F8" />
+                <directionalLight position={[-6, 2, 4]} intensity={1.35} color="#E6F0FC" />
                 <Suspense fallback={null}>
                   <EarthSphere
                     focusCity={{ lat: selectedCity.lat, lon: selectedCity.lon }}
@@ -363,28 +367,43 @@ export default function RealisticGlobe3D() {
             {/* Right Interactive City Switcher & Hub Card */}
             <div ref={contentRef} className="min-w-0 space-y-5 lg:col-span-6">
               <div>
-                <div className="mb-2.5 flex items-center justify-between gap-2">
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
-                    <Globe2 size={12} className="text-crimson" /> Select hub to rotate globe
+                    <Globe2 size={12} className="text-crimson" /> Quick rotate globe
                   </div>
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-silver/75">
-                    3 International · 2 Indian
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-silver/80">
+                    3 International · 2 India
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {featuredCities.map((c) => (
-                    <button
-                      key={c.slug}
-                      onClick={() => setSelectedSlug(c.slug)}
-                      className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition ${
-                        selectedSlug === c.slug
-                          ? 'border-crimson bg-crimson text-white'
-                          : 'border-white/15 bg-obsidian-elevated text-silver hover:border-white/40 hover:text-white'
-                      }`}
-                    >
-                      {c.city}
-                    </button>
-                  ))}
+                  {featuredCities.map((c) => {
+                    const isIntl = c.category === 'International'
+                    const active = selectedSlug === c.slug
+                    return (
+                      <button
+                        key={c.slug}
+                        onClick={() => setSelectedSlug(c.slug)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition ${
+                          active
+                            ? 'border-crimson bg-crimson text-white shadow-sm'
+                            : 'border-white/15 bg-obsidian-elevated text-silver hover:border-white/40 hover:text-white'
+                        }`}
+                      >
+                        <span
+                          className={`rounded px-1 py-[1px] text-[8.5px] font-bold ${
+                            active
+                              ? 'bg-white/20 text-white'
+                              : isIntl
+                                ? 'bg-sky-500/20 text-sky-300'
+                                : 'bg-emerald-500/20 text-emerald-300'
+                          }`}
+                        >
+                          {isIntl ? 'INTL' : 'IND'}
+                        </span>
+                        {c.city}
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -429,12 +448,36 @@ export default function RealisticGlobe3D() {
                 </div>
               </div>
 
-              <div>
-                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-silver">
-                  <span>All Active Dispatch Locations ({visibleLocations.length})</span>
-                  <span>Click city to focus &amp; open page</span>
+              <div className="rounded-2xl border border-white/10 bg-obsidian-elevated/60 p-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+                    Dispatch Directory
+                  </span>
+                  <div className="inline-flex rounded-full border border-white/15 bg-obsidian p-0.5">
+                    {(['All', 'International', 'Domestic'] as const).map((tab) => (
+                      <button
+                        key={tab}
+                        onClick={() => {
+                          setCorridorTab(tab)
+                          if (tab !== 'All') {
+                            const first = LOCATIONS.find((l) => l.category === tab)
+                            if (first) setSelectedSlug(first.slug)
+                          }
+                        }}
+                        className={`rounded-full px-3 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider transition ${
+                          corridorTab === tab ? 'bg-white text-obsidian' : 'text-silver hover:text-white'
+                        }`}
+                      >
+                        {tab === 'Domestic'
+                          ? `India (${LOCATIONS.filter((l) => l.category === 'Domestic').length})`
+                          : tab === 'International'
+                            ? `Global (${LOCATIONS.filter((l) => l.category === 'International').length})`
+                            : `All (${LOCATIONS.length})`}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
+                <div className="grid max-h-44 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
                   {visibleLocations.map((loc) => {
                     const isActive = selectedSlug === loc.slug
                     return (
@@ -443,7 +486,7 @@ export default function RealisticGlobe3D() {
                         className={`flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-[11px] transition ${
                           isActive
                             ? 'border-crimson bg-crimson/20 text-white'
-                            : 'border-white/10 bg-obsidian-elevated text-silver hover:border-crimson/60 hover:text-white'
+                            : 'border-white/10 bg-obsidian text-silver hover:border-crimson/60 hover:text-white'
                         }`}
                       >
                         <button

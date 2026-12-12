@@ -268,13 +268,13 @@ export default function WindowPortalHero() {
           )
 
           if (flLabel) {
-            tl.fromTo(flLabel, { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.34)
-            tl.to(flLabel, { opacity: 0, duration: 0.08 }, 0.58)
+            tl.fromTo(flLabel, { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.3)
+            tl.to(flLabel, { opacity: 0, duration: 0.08 }, 0.74)
           }
         } else {
           // v1 Classic Reverted Snapshot Mode: Expanding stationary cabin window into 3D clouds
           const apertureState = { t: 0 }
-          if (flLabel) tl.to(flLabel, { opacity: 0, duration: 0.12 }, 0.38)
+          if (flLabel) tl.to(flLabel, { opacity: 0, duration: 0.1 }, 0.62)
 
           tl.to(
             apertureState,
@@ -293,13 +293,13 @@ export default function WindowPortalHero() {
           )
         }
 
-        if (scrim) tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'power2.out', duration: 0.18 }, 0.72)
+        if (scrim) tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'power2.out', duration: 0.14 }, 0.82)
 
         tl.fromTo(
           emerged,
-          { opacity: 0, scale: 0.95, y: 16 },
-          { opacity: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.18 },
-          0.78
+          { opacity: 0, scale: 0.96, y: 12 },
+          { opacity: 1, scale: 1, y: 0, ease: 'power2.out', duration: 0.14 },
+          0.84
         )
       }
 
