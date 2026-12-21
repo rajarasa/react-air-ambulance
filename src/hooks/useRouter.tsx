@@ -55,7 +55,8 @@ export function useRouter() {
     }
     const [targetRoute, hashPart] = to.split('#')
     if (targetRoute === pathname && hashPart) {
-      scrollToHash('#' + hashPart)
+      ScrollTrigger.refresh()
+      window.requestAnimationFrame(() => scrollToHash('#' + hashPart))
       return
     }
     if (targetRoute === pathname && !hashPart) {
