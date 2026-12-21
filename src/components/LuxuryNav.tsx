@@ -46,7 +46,7 @@ export function BrandLockup({ dark = false }: { dark?: boolean }) {
       </div>
       <div className="text-left leading-none">
         <div
-          className={`flex items-center font-display text-base font-bold tracking-[0.14em] sm:text-lg ${
+          className={`flex items-center font-display text-[15px] font-extrabold tracking-[0.16em] sm:text-[17px] ${
             dark ? 'text-white' : 'text-ink'
           }`}
         >
@@ -54,14 +54,14 @@ export function BrandLockup({ dark = false }: { dark?: boolean }) {
           {/* Exact Logo ECG-Pulse 'A' */}
           <svg
             viewBox="0 0 28 24"
-            className="mx-[1px] -mt-[1px] h-[16px] w-[18px] shrink-0 sm:h-[18px] sm:w-[20px]"
+            className="mx-[1px] -mt-[1px] h-[16px] w-[19px] shrink-0 sm:h-[18px] sm:w-[21px]"
             fill="none"
             aria-label="A"
           >
             <path
               d="M3 21L12.6 3h2.8L25 21"
               stroke="#C81E1E"
-              strokeWidth="3.2"
+              strokeWidth="3.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />

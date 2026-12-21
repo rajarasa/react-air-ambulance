@@ -21,8 +21,8 @@ export default {
         silver: '#9FB0C7',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
-        body: ['"DM Sans"', 'sans-serif'],
+        display: ['"Orbitron"', 'sans-serif'],
+        body: ['"Exo 2"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
