@@ -37,7 +37,7 @@ const CHAPTERS = [
 export function BrandLockup({ dark = false }: { dark?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-ink/10 bg-white p-0.5 shadow-sm sm:h-9 sm:w-9">
+      <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-ink/15 bg-white p-0.5 shadow-sm sm:h-9 sm:w-9">
         <img
           src={img('react-air-ambulance-logo.png')}
           alt="REACT Air Ambulance emblem"
@@ -46,18 +46,39 @@ export function BrandLockup({ dark = false }: { dark?: boolean }) {
       </div>
       <div className="text-left leading-none">
         <div
-          className={`font-display text-sm font-extrabold tracking-[0.14em] sm:text-base ${
+          className={`flex items-center font-display text-base font-bold tracking-[0.14em] sm:text-lg ${
             dark ? 'text-white' : 'text-ink'
           }`}
         >
-          RE<span className="text-crimson">A</span>CT
+          <span>RE</span>
+          {/* Exact Logo ECG-Pulse 'A' */}
+          <svg
+            viewBox="0 0 28 24"
+            className="mx-[1px] -mt-[1px] h-[16px] w-[18px] shrink-0 sm:h-[18px] sm:w-[20px]"
+            fill="none"
+            aria-label="A"
+          >
+            <path
+              d="M3 21L12.6 3h2.8L25 21"
+              stroke="#C81E1E"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M6.5 16h3.8l1.6-4.2 2 7.2 1.9-5.2 1.3 2.2h4.2"
+              stroke="#C81E1E"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>CT</span>
         </div>
-        <div
-          className={`mt-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.2em] sm:text-[8.5px] ${
-            dark ? 'text-silver' : 'text-warmgrey'
-          }`}
-        >
-          AIR AMBULANCE
+        <div className="mt-0.5 flex items-center gap-1 font-display text-[7.5px] font-bold uppercase tracking-[0.2em] text-crimson sm:text-[8px]">
+          <span className="h-[1px] w-2 bg-crimson" />
+          <span>AIR AMBULANCE</span>
+          <span className="h-[1px] w-2 bg-crimson" />
         </div>
       </div>
     </div>
@@ -119,21 +140,9 @@ export default function LuxuryNav() {
 
           <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="WHATSAPP"
-              aria-label="WhatsApp medical coordinator"
-              className="whatsapp-attention inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-600 px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_24px_rgba(22,163,74,0.28)] transition hover:bg-emerald-700 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-[11px]"
-            >
-              <MessageCircle size={13} />
-              <span className="hidden md:inline">WhatsApp</span>
-            </a>
-
-            <a
               href={PHONE_TEL}
               data-cursor="CALL"
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink shadow-[0_8px_28px_rgba(17,17,19,0.12)] transition hover:border-crimson hover:bg-crimson hover:text-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-2.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink shadow-[0_8px_28px_rgba(11,29,58,0.12)] transition hover:border-crimson hover:bg-crimson hover:text-white sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
             >
               <span className="h-2 w-2 rounded-full bg-crimson pulse-crimson" />
               <PhoneCall size={12} />
@@ -170,6 +179,24 @@ export default function LuxuryNav() {
           </div>
         </div>
       </header>
+
+      {/* Fixed Bottom-Right WhatsApp Icon-Only Action */}
+      {!open && (
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noreferrer"
+          data-cursor="WHATSAPP"
+          aria-label="Chat on WhatsApp"
+          className="whatsapp-attention fixed bottom-5 right-5 z-[115] flex h-13 w-13 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_10px_28px_rgba(11,29,58,0.28)] transition hover:scale-105 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+        >
+          <img
+            src={img('icon-wa-logo.png')}
+            alt="WhatsApp"
+            className="h-full w-full object-cover"
+          />
+        </a>
+      )}
 
       {/* Non-intrusive Compact Dot Rail shown only on Ultra-Wide (>=1536px) where margin exists outside 1440px content */}
       {path === '/' && !open && (

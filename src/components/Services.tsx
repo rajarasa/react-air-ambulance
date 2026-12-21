@@ -207,7 +207,7 @@ export default function Services({ compact = false }: { compact?: boolean }) {
               href={WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="whatsapp-attention inline-flex items-center justify-center gap-2 rounded-full border border-emerald-600 bg-emerald-600 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-emerald-700"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:border-crimson hover:bg-crimson"
             >
               <MessageCircle size={14} /> WhatsApp
             </a>

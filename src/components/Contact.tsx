@@ -91,9 +91,9 @@ export default function Contact() {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noreferrer"
-                className="card-light flex items-center gap-4 p-4 transition hover:border-emerald-600"
+                className="card-light flex items-center gap-4 p-4 transition hover:border-crimson"
               >
-                <span className="whatsapp-attention flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white">
                   <MessageCircle size={18} />
                 </span>
                 <div>

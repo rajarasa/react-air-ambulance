@@ -4,25 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        alabaster: '#F4F2EE',
-        stone: '#E9E5DF',
-        cabin: '#E8E3DC',
+        alabaster: '#F7F9FC',
+        stone: '#EDF1F7',
+        cabin: '#E4EAF2',
         obsidian: {
-          DEFAULT: '#0A0A0C',
-          elevated: '#121216',
-          border: '#232329',
+          DEFAULT: '#071428',
+          elevated: '#0D1F3C',
+          border: '#1B3154',
         },
         crimson: {
           DEFAULT: '#C81E1E',
           dark: '#A31616',
         },
-        ink: '#111113',
-        warmgrey: '#6D6962',
-        silver: '#9A9690',
+        ink: '#0B1D3A',
+        warmgrey: '#4A5D78',
+        silver: '#9FB0C7',
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', '"Manrope"', 'sans-serif'],
-        body: ['"Manrope"', '"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
+        body: ['"DM Sans"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
     },

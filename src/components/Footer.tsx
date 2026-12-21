@@ -58,7 +58,7 @@ export default function Footer() {
             </li>
             <li>
               <a
-                className="whatsapp-attention inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3.5 py-1.5 font-mono text-xs font-bold text-white transition hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-obsidian-elevated px-3.5 py-1.5 font-mono text-xs font-bold text-white transition hover:border-crimson hover:bg-crimson"
                 href={WHATSAPP}
                 target="_blank"
                 rel="noreferrer"
