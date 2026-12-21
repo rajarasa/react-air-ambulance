@@ -180,7 +180,7 @@ export default function LuxuryNav() {
         </div>
       </header>
 
-      {/* Fixed Bottom-Right WhatsApp Icon-Only Action */}
+      {/* Fixed Bottom-Right Crisp Vector WhatsApp Icon */}
       {!open && (
         <a
           href={WHATSAPP}
@@ -188,13 +188,11 @@ export default function LuxuryNav() {
           rel="noreferrer"
           data-cursor="WHATSAPP"
           aria-label="Chat on WhatsApp"
-          className="whatsapp-attention fixed bottom-5 right-5 z-[115] flex h-13 w-13 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_10px_28px_rgba(11,29,58,0.28)] transition hover:scale-105 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+          className="whatsapp-attention fixed bottom-5 right-5 z-[115] flex h-13 w-13 items-center justify-center rounded-full border-2 border-white bg-[#25D366] text-white shadow-[0_10px_28px_rgba(11,29,58,0.28)] transition hover:scale-105 hover:bg-[#1FB858] sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
         >
-          <img
-            src={img('icon-wa-logo.png')}
-            alt="WhatsApp"
-            className="h-full w-full object-cover"
-          />
+          <svg viewBox="0 0 32 32" className="h-7 w-7 fill-current" aria-hidden="true">
+            <path d="M16.01 3.2C8.95 3.2 3.2 8.94 3.2 16c0 2.25.59 4.46 1.71 6.41L3.1 28.8l6.55-1.72A12.76 12.76 0 0 0 16.01 28.8C23.06 28.8 28.8 23.06 28.8 16S23.06 3.2 16.01 3.2Zm0 23.38c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.89 1.02 1.04-3.79-.27-.44a10.56 10.56 0 0 1-1.62-5.52c0-5.85 4.76-10.61 10.61-10.61 5.85 0 10.61 4.76 10.61 10.61 0 5.85-4.76 10.58-10.22 10.58Zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z" />
+          </svg>
         </a>
       )}
 
