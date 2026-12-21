@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Building2, HeartPulse, PhoneCall, Plane, PlaneTakeoff } from 'lucide-react'
 import { PROCESS } from '../data/content'
-import { SectionHead, TelemetryPulse } from './ui'
+import { TelemetryPulse } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -65,18 +65,26 @@ export default function Timeline() {
     <section id="process" className="relative z-10 overflow-hidden border-t border-ink/10 bg-alabaster text-ink">
       <div
         ref={pinRef}
-        className="mx-auto flex min-h-[auto] max-w-[1440px] flex-col justify-center px-4 py-16 sm:px-6 md:h-dvh md:py-20"
+        className="mx-auto flex min-h-[auto] max-w-[1440px] flex-col justify-center px-4 py-14 sm:px-6 md:h-dvh md:py-16"
       >
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <SectionHead eyebrow={PROCESS.eyebrow} title={PROCESS.title} text={PROCESS.text} />
-          <div className="mb-8 hidden items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink shadow-sm md:inline-flex">
+        <div className="mb-5 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow mb-1.5">{PROCESS.eyebrow}</p>
+            <h2 className="font-display text-3xl font-light leading-[1.06] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem]">
+              {PROCESS.title}
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-warmgrey sm:text-sm">
+              {PROCESS.text}
+            </p>
+          </div>
+          <div className="hidden items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink shadow-sm md:inline-flex">
             <TelemetryPulse />
             <span>STAGE 0{activeStep + 1} / 04 · SCROLL TO ADVANCE</span>
           </div>
         </div>
 
         {/* Horizontal Flight-Corridor Progress Track with Gliding Jet (No Rings) */}
-        <div className="relative mb-8 hidden md:block">
+        <div className="relative mb-6 hidden md:block">
           <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
             <div
               ref={progressRef}
@@ -105,7 +113,7 @@ export default function Timeline() {
               return (
                 <article
                   key={s.step}
-                  className={`flex w-[84vw] shrink-0 snap-start flex-col justify-between rounded-3xl border p-6 transition-all duration-300 sm:w-[430px] sm:p-8 lg:w-[460px] ${
+                  className={`flex w-[84vw] shrink-0 snap-start flex-col justify-between rounded-3xl border p-5 transition-all duration-300 sm:w-[410px] sm:p-6 lg:w-[440px] ${
                     active
                       ? 'border-crimson bg-white shadow-[0_20px_50px_rgba(11,29,58,0.1)]'
                       : 'border-ink/10 bg-white/85 shadow-sm'

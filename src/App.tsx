@@ -45,9 +45,9 @@ function HomePage() {
       />
       <Services />
 
-      {/* Chapter 3: Doctor-Led Command & Clinical Leadership Ahead of Aviation Specs */}
-      <Doctors />
+      {/* Chapter 3: Clinical Leadership Above Medical Team */}
       <About />
+      <Doctors />
 
       {/* Chapter 4: See Through It — Obsidian X-Ray Flying ICU Equipment */}
       <XRayCabinCutaway />

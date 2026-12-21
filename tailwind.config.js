@@ -21,9 +21,9 @@ export default {
         silver: '#9FB0C7',
       },
       fontFamily: {
-        display: ['"Outfit"', 'sans-serif'],
-        body: ['"Inter"', 'sans-serif'],
-        mono: ['"Outfit"', 'sans-serif'],
+        display: ['"Sora"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"Sora"', 'sans-serif'],
       },
     },
   },
